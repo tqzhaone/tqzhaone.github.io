@@ -12,12 +12,13 @@
  },
  {
   "slug": "2026-11-26",
-  "title": "测试",
+  "title": "看清生活的真相，依然选择热爱",
   "date": "2026-11-26",
   "tags": [
    "工作记录"
   ],
   "minutes": 1,
-  "version": "afba9214af2f17e389a020d93efd41d0bdc5b7a0"
+  "pinned": true,
+  "version": "8849900ed3a61740d3f15ef1a68a7214299ccbe1"
  }
 ]
