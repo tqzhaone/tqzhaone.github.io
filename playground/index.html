@@ -6,7 +6,7 @@
     <title>Playground | Tianqi Zhao</title>
     <meta name="description" content="Small things Tianqi Zhao made: afterglow toys from the lab, classic games in afterglow colours, a decay-fitting tool, a DOI-to-reference tool, and two animations.">
     <meta name="theme-color" content="#000000">
-    <meta name="color-scheme" content="dark">
+    <meta name="color-scheme" content="light dark">
     <link rel="canonical" href="https://tqzhaone.github.io/playground/">
     <link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
     <link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png">
@@ -21,6 +21,8 @@
     <link rel="preload" href="/assets/fonts/fira-400.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="/assets/css/site.css">
     <link rel="stylesheet" href="/assets/css/pages.css">
+    <link rel="stylesheet" href="/assets/css/theme.css">
+    <script src="/assets/js/theme.js"></script>
     <script>
       (function () {
         var lang = "en";
@@ -64,6 +66,12 @@
           <div class="nav__menu wx__panel" id="nav-weather"></div>
         </div>
       </nav>
+      <button class="theme-switch" type="button" hidden aria-label="Switch theme">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <g class="theme-switch__sun"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></g>
+          <path class="theme-switch__moon" d="M20.5 14.2A8.8 8.8 0 0 1 9.8 3.5a8.8 8.8 0 1 0 10.7 10.7Z"/>
+        </svg>
+      </button>
       <div class="lang" role="group" aria-label="Language / 语言">
         <button type="button" data-set-lang="en" lang="en" aria-pressed="true">EN</button>
         <button type="button" data-set-lang="zh" lang="zh-CN" aria-pressed="false">中文</button>
