@@ -9,6 +9,7 @@
  * and writes, inside site/:
  *
  *   blog/index.html, blog/<post>/index.html, blog/posts.json, blog/feed.xml
+ *   talks/index.html, reading/index.html (posts with the corresponding section tag)
  *   news/index.html
  *   photos/index.html
  *   publications/index.html (from papers.html and bibtex.json, which tools/build.py writes)
@@ -151,11 +152,19 @@ const LANG_BOOT = `(function () {
         if (t) document.title = t;
       })();`;
 
+const POST_SECTIONS = [
+  { key: "talks", en: "Talks and Posters", zh: "报告与海报", hintEn: "Slides and conference posters", hintZh: "报告幻灯片与会议海报",
+    leadEn: "Slides from talks and posters presented at conferences.", leadZh: "学术报告的幻灯片与会议海报。", emptyEn: "No talks or posters published yet.", emptyZh: "暂无公开的报告或海报。" },
+  { key: "reading", en: "Reading Notes", zh: "读文献", hintEn: "Notes on research papers", hintZh: "论文阅读笔记",
+    leadEn: "Notes on the questions, figures and experiments in papers I read.", leadZh: "读论文时记下的问题、关键图表和实验思路。", emptyEn: "No reading notes published yet.", emptyZh: "暂无公开的读文献笔记。" },
+];
+
 const UPDATES = [
   ["publications", "/publications/", "Publications", "论文", "Journal articles, with BibTeX", "期刊论文与引用格式"],
   ["news", "/news/", "News", "新闻", "Papers, talks, awards", "论文、会议、获奖"],
   ["blog", "/blog/", "Blog", "博客", "Long reads and notes", "长文与随笔"],
   ["photos", "/photos/", "Photos", "照片", "The lab, travel, life", "实验室、旅行与生活"],
+  ...POST_SECTIONS.map(s => [s.key, `/${s.key}/`, s.en, s.zh, s.hintEn, s.hintZh]),
 ];
 
 // A drop-down in the top bar (assets/js/nav.js); in the phone menu its links are listed.
@@ -214,7 +223,7 @@ function footer() {
       <div class="wrap footer__row">
         <span>© ${new Date().getFullYear()} ${AUTHOR}</span>
         <span class="footer__visits" data-visits data-api="${esc(API)}" hidden></span>
-        <span class="footer__links"><a href="/publications/">${bi("Publications", "论文")}</a><a href="/news/">${bi("News", "新闻")}</a><a href="/blog/">${bi("Blog", "博客")}</a><a href="/photos/">${bi("Photos", "照片")}</a><a href="/blog/feed.xml">RSS</a></span>
+        <span class="footer__links">${UPDATES.map(([, href, en, zh]) => `<a href="${href}">${bi(en, zh)}</a>`).join("")}<a href="/blog/feed.xml">RSS</a></span>
       </div>
     </footer>`;
 }
@@ -446,7 +455,11 @@ function comments(slug) {
 function postPage(post, newer, older) {
   const url = `${ORIGIN}/blog/${post.slug}/`;
   const image = post.thumb ? `${url}${encodeURI(post.thumb)}` : "";
-  const tags = post.tags.map((t) => `<a class="post__tag" href="/blog/?tag=${encodeURIComponent(t)}">${esc(t)}</a>`).join("");
+  const tags = post.tags.map(t => {
+    const section = POST_SECTIONS.find(s => s.zh === t);
+    const href = section ? `/${section.key}/` : `/blog/?tag=${encodeURIComponent(t)}`;
+    return `<a class="post__tag" href="${href}">${section ? bi(section.en, section.zh) : esc(t)}</a>`;
+  }).join("");
   const updated =
     post.updated && post.updated.iso !== post.date.iso ? `<span>${bi(`Updated ${dateEn(post.updated)}`, `更新于 ${dateZh(post.updated)}`)}</span>` : "";
   const toc =
@@ -529,7 +542,7 @@ ${comments(post.slug)}`;
   });
 }
 
-function blogPage(posts) {
+function blogPage(posts, section) {
   const order = posts.slice().sort((a, b) => (b.pinned ? 1 : 0) - (a.pinned ? 1 : 0));
   const counts = new Map();
   posts.forEach((p) => p.tags.forEach((t) => counts.set(t, (counts.get(t) || 0) + 1)));
@@ -559,26 +572,30 @@ ${order.map(card).join("\n")}
           </ol>
           <p class="page-none" data-filter-none hidden>${bi("No posts with this tag.", "这个标签下还没有文章。")}</p>`
     : `          <div class="page-empty">
-            <p class="page-empty__title">${bi("No posts yet.", "还没有文章。")}</p>
-            <p>${bi("The first one is on its way.", "第一篇正在路上。")}</p>
+            <p class="page-empty__title">${section ? bi(section.emptyEn, section.emptyZh) : bi("No posts yet.", "还没有文章。")}</p>
+            ${section ? "" : `<p>${bi("The first one is on its way.", "第一篇正在路上。")}</p>`}
           </div>`;
 
+  const heading = section || { key: "blog", en: "Blog", zh: "博客", leadEn: "Long reads, notes from the lab, and things outside it.", leadZh: "长文、实验笔记，以及实验室之外的事。" };
+  const actions = section
+    ? ownerLink(`/admin/#blog/new/${encodeURIComponent(section.zh)}`, "Add an entry", "添加内容")
+    : `${ownerLink("/admin/#blog/new", "Write a post", "写文章")}\n              <a class="chip" href="/blog/feed.xml">RSS</a>`;
   const main = `      <section class="section page blogpage" aria-labelledby="page-title">
 ${headRibbon("blog")}
         <div class="wrap">
-${pageHead({ id: "page-title", en: "Blog", zh: "博客", leadEn: "Long reads, notes from the lab, and things outside it.", leadZh: "长文、实验笔记，以及实验室之外的事。" })}
-${chips({ key: "tag", label: "Tags", total: posts.length, items: tagItems, actions: `${ownerLink("/admin/#blog/new", "Write a post", "写文章")}\n              <a class="chip" href="/blog/feed.xml">RSS</a>` })}
+${pageHead({ id: "page-title", ...heading })}
+${section ? actions : chips({ key: "tag", label: "Tags", total: posts.length, items: tagItems, actions })}
 ${body}
         </div>
       </section>`;
 
   return page({
-    titleEn: `Blog | ${AUTHOR}`,
-    titleZh: `博客 | ${AUTHOR}`,
-    ogTitle: `${AUTHOR} · Blog`,
-    description: "Long reads and notes by Tianqi Zhao: afterglow materials, the lab, and life outside it.",
-    url: `${ORIGIN}/blog/`,
-    current: "blog",
+    titleEn: `${heading.en} | ${AUTHOR}`,
+    titleZh: `${heading.zh} | ${AUTHOR}`,
+    ogTitle: `${AUTHOR} · ${heading.en}`,
+    description: section ? section.leadEn : "Long reads and notes by Tianqi Zhao: afterglow materials, the lab, and life outside it.",
+    url: `${ORIGIN}/${heading.key}/`,
+    current: heading.key,
     bodyClass: "list-page",
     head: `    <meta name="content-version" content="${crypto.createHash("sha1").update(posts.map((p) => `${p.slug}:${p.version}`).join(",")).digest("hex")}">\n`,
     main,
@@ -1064,13 +1081,14 @@ function updateSitemap(posts, news, photos) {
   if (!fs.existsSync(file)) return;
   let xml = fs
     .readFileSync(file, "utf8")
-    .replace(/\s*<url><loc>https:\/\/tqzhaone\.github\.io\/(?:blog|news|photos)\/[^<]*<\/loc>(?:<lastmod>[^<]*<\/lastmod>)?<\/url>/g, "");
+    .replace(/\s*<url><loc>https:\/\/tqzhaone\.github\.io\/(?:blog|news|photos|talks|reading)\/[^<]*<\/loc>(?:<lastmod>[^<]*<\/lastmod>)?<\/url>/g, "");
   const iso = (t) => new Date(t + 8 * 3600 * 1000).toISOString().slice(0, 10);
   const latest = (list, f) => list.reduce((m, x) => Math.max(m, f(x)), 0);
   const entry = (loc, t) => `  <url><loc>${ORIGIN}${loc}</loc>${t ? `<lastmod>${iso(t)}</lastmod>` : ""}</url>`;
   const lines = [
     entry("/news/", latest(news.items, (n) => n.when.time)),
     entry("/blog/", latest(posts, (p) => (p.updated || p.date).time)),
+    ...POST_SECTIONS.map(s => entry(`/${s.key}/`, latest(posts.filter(p => p.tags.includes(s.zh)), p => (p.updated || p.date).time))),
     entry("/photos/", latest(photos.items, (p) => (p.when ? p.when.time : 0))),
   ];
   posts.forEach((p) => lines.push(entry(`/blog/${p.slug}/`, (p.updated || p.date).time)));
@@ -1086,6 +1104,11 @@ function build() {
   const posts = readPosts();
   posts.forEach((post, i) => fs.writeFileSync(path.join(post.dir, "index.html"), postPage(post, posts[i - 1], posts[i + 1])));
   fs.writeFileSync(path.join(BLOG, "index.html"), blogPage(posts));
+  for (const section of POST_SECTIONS) {
+    const dir = path.join(SITE, section.key);
+    fs.mkdirSync(dir, { recursive: true });
+    fs.writeFileSync(path.join(dir, "index.html"), blogPage(posts.filter(p => p.tags.includes(section.zh)), section));
+  }
   fs.writeFileSync(
     path.join(BLOG, "posts.json"),
     JSON.stringify(

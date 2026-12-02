@@ -8,6 +8,8 @@ site/blog/feed.xml
 site/blog/*/index.html
 site/news/index.html
 site/photos/index.html
+site/talks/index.html
+site/reading/index.html
 site/playground/index.html
 site/publications/index.html
 
