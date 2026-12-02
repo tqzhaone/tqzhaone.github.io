@@ -160,6 +160,8 @@
   const timeOut = chamber.querySelector("[data-t]");
   const plot = chamber.querySelector(".readout__plot");
   const plotCtx = plot.getContext("2d");
+  const glowSwitch = chamber.querySelector(".glow-switch");
+  let enabled = false;
 
   // Radiance colour table, low to high (matches --lut in site.css).
   const STOPS = [
@@ -187,8 +189,8 @@
   // One pre-rendered glow sprite per colour level.
   const LEVELS = 48;
   const SPRITE = 64;
-  const sprites = [];
-  for (let i = 0; i < LEVELS; i++) {
+  let sprites;
+  function makeSprite(i) {
     const sprite = document.createElement("canvas");
     sprite.width = sprite.height = SPRITE;
     const g = sprite.getContext("2d");
@@ -200,7 +202,7 @@
     glow.addColorStop(1, `rgba(${r},${gr},${b},0)`);
     g.fillStyle = glow;
     g.fillRect(0, 0, SPRITE, SPRITE);
-    sprites.push(sprite);
+    return sprite;
   }
 
   let W = 0;
@@ -225,7 +227,7 @@
 
   /* The name, one span per letter, so each letter can charge and decay on its own. */
   const letters = [];
-  (function splitName() {
+  function splitName() {
     const text = nameEl.textContent.trim();
     nameEl.setAttribute("aria-label", text);
     const holder = document.createElement("span");
@@ -239,7 +241,7 @@
     }
     nameEl.textContent = "";
     nameEl.appendChild(holder);
-  })();
+  }
 
   function measureLetters() {
     const box = chamber.getBoundingClientRect();
@@ -536,6 +538,7 @@
   }
 
   chamber.addEventListener("pointermove", (event) => {
+    if (!enabled || glowSwitch.contains(event.target)) return;
     const [x, y] = localPoint(event);
     if (!pointer.inside) {
       pointer.lx = x;
@@ -549,6 +552,7 @@
   });
 
   chamber.addEventListener("pointerdown", (event) => {
+    if (!enabled || glowSwitch.contains(event.target)) return;
     const [x, y] = localPoint(event);
     pointer.inside = true;
     pointer.lx = pointer.x = x;
@@ -593,7 +597,7 @@
   }
 
   function updateLoop() {
-    const run = onScreen && !document.hidden && !reduceMotion.matches;
+    const run = enabled && onScreen && !document.hidden && !reduceMotion.matches;
     if (run && !raf) {
       prev = performance.now();
       raf = requestAnimationFrame(frame);
@@ -626,9 +630,6 @@
     timeOut.textContent = "1.2";
   }
 
-  build();
-  render(0, false);
-
   new IntersectionObserver(([entry]) => {
     onScreen = entry.isIntersecting;
     updateLoop();
@@ -637,41 +638,63 @@
   if (reduceMotion.addEventListener) {
     reduceMotion.addEventListener("change", () => {
       updateLoop();
-      if (reduceMotion.matches) drawStill();
+      if (enabled && reduceMotion.matches) drawStill();
     });
   }
 
-  let started = false;
-  function begin() {
-    if (started) return;
-    started = true;
-    measureLetters();
-    if (reduceMotion.matches) {
-      drawStill();
-      return;
+  if (!ctx || !plotCtx || !baseCtx) return;
+  glowSwitch.hidden = false;
+  glowSwitch.addEventListener("click", () => {
+    enabled = !enabled;
+    glowSwitch.setAttribute("aria-checked", String(enabled));
+    chamber.classList.toggle("has-afterglow", enabled);
+    if (enabled) {
+      if (!sprites) {
+        sprites = Array.from({ length: LEVELS }, (_, i) => makeSprite(i));
+        splitName();
+      }
+      build();
+      lastExcitation = lastSweepEnd = performance.now();
+      timeOut.textContent = "0.0";
+      if (reduceMotion.matches) drawStill();
+      else {
+        render(0, false);
+        startSweep("intro", lastExcitation);
+      }
+    } else {
+      pointer.inside = pointer.moved = false;
+      lamp.a = 0;
+      sweeps.length = 0;
+      history.fill(0);
+      historyClock = historyPos = 0;
+      for (const letter of letters) {
+        letter.e = letter.shown = 0;
+        letter.el.style.textShadow = "";
+      }
     }
-    startSweep("intro", performance.now());
     updateLoop();
+  });
+  function refreshLetters() {
+    if (enabled) measureLetters();
   }
-  if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => setTimeout(begin, 150));
-  setTimeout(begin, 1200); // in case font loading never settles
+  if (document.fonts) document.fonts.ready.then(refreshLetters);
 
   // Rebuild on real size changes only (phone address bars resize the window while scrolling).
-  let lastSize = [W, H];
   let resizeTimer = 0;
   window.addEventListener("resize", () => {
     clearTimeout(resizeTimer);
+    if (!enabled) return;
     resizeTimer = setTimeout(() => {
+      if (!enabled) return;
       const box = chamber.getBoundingClientRect();
-      if (Math.abs(box.width - lastSize[0]) < 2 && Math.abs(box.height - lastSize[1]) < 120) {
+      if (Math.abs(box.width - W) < 2 && Math.abs(box.height - H) < 120) {
         measureLetters();
         return;
       }
       build();
-      lastSize = [W, H];
       if (reduceMotion.matches) drawStill();
       else render(0, false);
     }, 180);
   });
-  document.addEventListener("site:lang", () => requestAnimationFrame(measureLetters));
+  document.addEventListener("site:lang", () => requestAnimationFrame(refreshLetters));
 })();

@@ -1073,11 +1073,65 @@ html[data-lang="zh"] .lede {
   letter-spacing: 0.04em;
 }
 
+.glow-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 18px;
+  margin-top: 28px;
+}
+
+.glow-switch {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  min-height: 44px;
+  padding: 4px 0;
+  border: 0;
+  background: transparent;
+  color: var(--moon-soft);
+  font: inherit;
+  font-size: 14px;
+  pointer-events: auto;
+  cursor: pointer;
+}
+
+.glow-switch__track {
+  display: flex;
+  align-items: center;
+  width: 32px;
+  height: 18px;
+  padding: 2px;
+  border: 1px solid var(--dim);
+  border-radius: 12px;
+  color: var(--dim);
+}
+
+.glow-switch__track::before {
+  content: "";
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: currentColor;
+}
+
+.glow-switch[aria-checked="true"] .glow-switch__track {
+  justify-content: flex-end;
+  background: var(--phosphor);
+  border-color: var(--phosphor);
+  color: var(--night);
+}
+
+.glow-switch[hidden],
+.chamber:not(.has-afterglow) :is(.hint, .readout, .chamber__canvas) {
+  display: none;
+}
+
 .hint {
   display: flex;
   align-items: center;
   gap: 10px;
-  margin: 36px 0 0;
+  margin: 0;
   color: var(--dim);
   font-size: 14px;
 }
