@@ -1,7 +1,6 @@
 // Apply the site palette before the browser paints the page.
 (() => {
   const root = document.documentElement;
-  const system = matchMedia("(prefers-color-scheme: dark)");
   const key = "site-theme";
   let choice = null;
   let button;
@@ -16,7 +15,7 @@
   }
 
   function refresh() {
-    const theme = choice || (system.matches ? "dark" : "light");
+    const theme = choice || "dark";
     root.dataset.theme = theme;
     const chrome = document.querySelector('meta[name="theme-color"]');
     if (chrome) chrome.content = theme === "light" ? "#f6f8fa" : "#07091a";
@@ -31,7 +30,6 @@
 
   choice = readChoice();
   refresh();
-  system.addEventListener("change", refresh);
   window.addEventListener("storage", event => {
     if (event.key === key || event.key === null) {
       choice = readChoice();
