@@ -192,6 +192,12 @@ ${link("/playground/", "Playground", "趣味", "playground")}
           <div class="nav__menu wx__panel" id="nav-weather"></div>
         </div>
       </nav>
+      <button class="theme-switch" type="button" hidden aria-label="Switch theme">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <g class="theme-switch__sun"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></g>
+          <path class="theme-switch__moon" d="M20.5 14.2A8.8 8.8 0 0 1 9.8 3.5a8.8 8.8 0 1 0 10.7 10.7Z"/>
+        </svg>
+      </button>
       <div class="lang" role="group" aria-label="Language / 语言">
         <button type="button" data-set-lang="en" lang="en" aria-pressed="true">EN</button>
         <button type="button" data-set-lang="zh" lang="zh-CN" aria-pressed="false">中文</button>
@@ -223,7 +229,7 @@ function page(o) {
     <title>${esc(o.titleEn)}</title>
     <meta name="description" content="${esc(o.description)}">
     <meta name="theme-color" content="#000000">
-    <meta name="color-scheme" content="dark">
+    <meta name="color-scheme" content="light dark">
     <link rel="canonical" href="${esc(o.url)}">
     <link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
     <link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png">
@@ -238,6 +244,8 @@ ${o.head || ""}    <link rel="preload" href="/assets/fonts/cardo-400.woff2" as="
     <link rel="preload" href="/assets/fonts/fira-400.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="/assets/css/site.css">
     <link rel="stylesheet" href="/assets/css/pages.css">
+    <link rel="stylesheet" href="/assets/css/theme.css">
+    <script src="/assets/js/theme.js"></script>
     <script>
       ${LANG_BOOT}
     </script>
