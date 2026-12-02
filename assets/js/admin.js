@@ -518,6 +518,7 @@
     tabs.hidden = false;
     logout.hidden = false;
     if (hash === "blog/new") openEditor(null);
+    else if (hash.startsWith("blog/new/")) openEditor(null, hash.slice("blog/new/".length));
     else if (hash.indexOf("blog/edit/") === 0) openEditor(hash.slice(10));
     else if (hash === "news") openNews();
     else if (hash === "photos") openPhotos();
@@ -857,7 +858,7 @@
     else delete form.dataset.ready;
   }
 
-  async function openEditor(slug) {
+  async function openEditor(slug, initialTag = "") {
     show("editor");
     resetEditor();
     ready(false);
@@ -882,12 +883,12 @@
             async () => {
               if (!(await ask("丢弃这份草稿？", "", "丢弃"))) return;
               drafts.drop("new");
-              openEditor(null);
+              openEditor(null, initialTag);
             },
           ],
         ]);
       } else {
-        fillEditor({ date: today() });
+        fillEditor({ date: today(), tags: initialTag });
       }
       if (!form.slug.value) form.slug.value = await suggestSlug(form.date.value);
       $("[data-slug-hint]").textContent = `/blog/${form.slug.value || "…"}/`;
