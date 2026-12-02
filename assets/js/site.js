@@ -160,7 +160,7 @@
   const timeOut = chamber.querySelector("[data-t]");
   const plot = chamber.querySelector(".readout__plot");
   const plotCtx = plot.getContext("2d");
-  const glowSwitch = chamber.querySelector(".glow-switch");
+  const glowSwitch = topbar.querySelector(".glow-switch");
   let enabled = false;
 
   // Radiance colour table, low to high (matches --lut in site.css).
@@ -538,7 +538,7 @@
   }
 
   chamber.addEventListener("pointermove", (event) => {
-    if (!enabled || glowSwitch.contains(event.target)) return;
+    if (!enabled) return;
     const [x, y] = localPoint(event);
     if (!pointer.inside) {
       pointer.lx = x;
@@ -552,7 +552,7 @@
   });
 
   chamber.addEventListener("pointerdown", (event) => {
-    if (!enabled || glowSwitch.contains(event.target)) return;
+    if (!enabled) return;
     const [x, y] = localPoint(event);
     pointer.inside = true;
     pointer.lx = pointer.x = x;
@@ -643,7 +643,7 @@
   }
 
   if (!ctx || !plotCtx || !baseCtx) return;
-  glowSwitch.hidden = false;
+  glowSwitch.disabled = false;
   glowSwitch.addEventListener("click", () => {
     enabled = !enabled;
     glowSwitch.setAttribute("aria-checked", String(enabled));

@@ -18,7 +18,7 @@
     <meta name="twitter:card" content="summary_large_image">
     <link rel="preload" href="assets/fonts/cardo-400.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="preload" href="assets/fonts/fira-400.woff2" as="font" type="font/woff2" crossorigin>
-    <link rel="stylesheet" href="assets/css/site.css">
+    <link rel="stylesheet" href="assets/css/site.css?v=glow-nav">
     <link rel="stylesheet" href="assets/css/theme.css">
     <script src="assets/js/theme.js"></script>
     <script>
@@ -47,8 +47,8 @@
   <body>
     <a class="skip" href="#main"><span data-l="en">Skip to content</span><span data-l="zh" lang="zh-CN">跳到正文</span></a>
 
-    <header class="topbar" data-topbar>
-      <a class="brand" href="#top"><img class="brand__seal" src="assets/img/favicon.svg" width="24" height="24" alt="">Tianqi Zhao</a>
+    <header class="topbar topbar--home" data-topbar>
+      <a class="brand" href="#top" aria-label="Tianqi Zhao"><img class="brand__seal" src="assets/img/favicon.svg" width="24" height="24" alt=""><span class="brand__name">Tianqi Zhao</span></a>
       <nav class="nav" id="site-nav" aria-label="Sections">
           <a href="#research" data-nav="research"><span data-l="en">Research</span><span data-l="zh" lang="zh-CN">研究</span></a>
           <a href="#cv" data-nav="cv"><span data-l="en">CV</span><span data-l="zh" lang="zh-CN">简历</span></a>
@@ -69,6 +69,12 @@
             <div class="nav__menu wx__panel" id="nav-weather"></div>
           </div>
       </nav>
+      <button class="glow-switch" id="glow-switch" type="button" role="switch" aria-checked="false" aria-controls="afterglow-layer" disabled>
+        <span data-l="en">Afterglow</span><span data-l="zh" lang="zh-CN">鼠标余辉</span>
+        <span class="glow-switch__track" aria-hidden="true"></span>
+        <span class="glow-switch__off" aria-hidden="true"><span data-l="en">Off</span><span data-l="zh">关</span></span>
+        <span class="glow-switch__on" aria-hidden="true"><span data-l="en">On</span><span data-l="zh">开</span></span>
+      </button>
       <button class="theme-switch" type="button" hidden aria-label="Switch theme">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
           <g class="theme-switch__sun"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></g>
@@ -92,21 +98,15 @@
           <img src="assets/img/hero/mountains.webp" width="2172" height="724" alt="" fetchpriority="high">
         </picture>
         <canvas class="chamber__sky" aria-hidden="true"></canvas>
-        <canvas class="chamber__canvas" aria-hidden="true"></canvas>
+        <canvas class="chamber__canvas" id="afterglow-layer" aria-hidden="true"></canvas>
         <div class="chamber__content">
           <h1 class="name" id="name">Tianqi Zhao</h1>
           <p class="role"><span data-l="en">Ph.D. student, School of Chemistry and Molecular Engineering, Nanjing Tech University</span><span data-l="zh" lang="zh-CN"><span class="nobr">南京工业大学化学与分子工程学院</span> <span class="nobr">博士研究生</span></span></p>
           <p class="lede"><span data-l="en">Afterglow materials for sensing, imaging and therapy.</span><span data-l="zh" lang="zh-CN"><span class="nobr">余辉发光材料：</span><span class="nobr">传感、成像与治疗。</span></span></p>
-          <div class="glow-controls">
-            <button class="glow-switch" type="button" role="switch" aria-checked="false" hidden>
-              <span class="glow-switch__track" aria-hidden="true"></span>
-              <span data-l="en">Pointer afterglow</span><span data-l="zh" lang="zh-CN">鼠标余辉</span>
-            </button>
-            <p class="hint">
-              <span class="hint__mouse"><span data-l="en">Move your pointer across the picture to excite it.</span><span data-l="zh" lang="zh-CN">在画面上移动鼠标，给材料“充能”。</span></span>
-              <span class="hint__touch"><span data-l="en">Drag a finger across the picture to excite it.</span><span data-l="zh" lang="zh-CN">用手指划过画面，给材料“充能”。</span></span>
-            </p>
-          </div>
+          <p class="hint">
+            <span class="hint__mouse"><span data-l="en">Move your pointer across the picture to excite it.</span><span data-l="zh" lang="zh-CN">在画面上移动鼠标，给材料“充能”。</span></span>
+            <span class="hint__touch"><span data-l="en">Drag a finger across the picture to excite it.</span><span data-l="zh" lang="zh-CN">用手指划过画面，给材料“充能”。</span></span>
+          </p>
           <p class="skynote" data-skynote hidden></p>
         </div>
         <div class="readout" aria-hidden="true">
@@ -379,7 +379,7 @@
     </footer>
 
     <script src="assets/js/nav.js" defer></script>
-    <script src="assets/js/site.js" defer></script>
+    <script src="assets/js/site.js?v=glow-nav" defer></script>
     <script src="assets/js/sky.js" defer></script>
     <script src="assets/js/weather.js" defer></script>
     <script src="assets/js/guestbook.js" defer></script>
