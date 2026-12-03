@@ -16,3 +16,6 @@ site/publications/index.html
 
 # Fetched by tools/citations.js on every deploy (see README)
 site/publications/citations.json
+
+# Windows desktop app build output
+desktop/sitedesk/dist/

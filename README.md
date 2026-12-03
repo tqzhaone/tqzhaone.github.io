@@ -64,6 +64,8 @@ Tianqi Zhao 的个人学术主页：<https://tqzhaone.github.io>
 万一怀疑密钥泄露，在 <https://github.com/settings/personal-access-tokens> 把它删掉，再生成一个新的；网站上被改动的内容可以从 GitHub 的提交历史里恢复。
 发布或编辑内容时，直接打开上面的后台地址，再选择博客、新闻、照片或视频。
 
+也可以不打开浏览器，在自己的 Windows 电脑上用桌面程序改同样的四样东西。程序在 `desktop/sitedesk/`，双击 `SiteDesk.exe` 即可。保存之后同样是这个仓库 `main` 上的一次提交，大约一分钟后上线。密钥记在那台电脑上，不放进仓库。下载、第一次生成密钥和它不管的内容（首页文字、论文列表），见 `desktop/sitedesk/README.md`。
+
 内容都存在 `site/` 里，也可以直接改文件：
 
 | 内容 | 文件 | 说明 |
