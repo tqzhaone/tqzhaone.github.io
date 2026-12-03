@@ -7,7 +7,7 @@
 (function () {
   "use strict";
 
-  const wide = window.matchMedia("(min-width: 981px)");
+  const wide = window.matchMedia("(min-width: 1101px)");
 
   document.querySelectorAll("[data-navgroup]").forEach((group) => {
     const button = group.querySelector(".nav__toggle");

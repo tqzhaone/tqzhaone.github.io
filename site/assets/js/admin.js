@@ -522,6 +522,7 @@
     else if (hash.indexOf("blog/edit/") === 0) openEditor(hash.slice(10));
     else if (hash === "news") openNews();
     else if (hash === "photos") openPhotos();
+    else if (hash === "videos") openVideos();
     else openBlog();
   }
 
@@ -1602,6 +1603,106 @@
       say(state, explain(error), "error");
     }
   }
+
+  /* Videos ----------------------------------------------------------------------------------------- */
+
+  const videoManifest = "site/videos/videos.json";
+  const videoForm = $("[data-video-form]");
+  const videoStatus = $("[data-video-status]");
+  const videoState = $("[data-video-state]");
+  let pendingVideoId = uid("v-");
+  let videoListRevision = 0;
+
+  function syncVideoSource() {
+    const fromFile = videoForm.source.value === "file";
+    $("[data-video-file]").hidden = !fromFile;
+    $("[data-video-url]").hidden = fromFile;
+    videoForm.videoFile.disabled = !fromFile;
+    videoForm.videoFile.required = fromFile;
+    videoForm.videoUrl.disabled = fromFile;
+    videoForm.videoUrl.required = !fromFile;
+  }
+  videoForm.source.addEventListener("change", syncVideoSource);
+  videoForm.addEventListener("input", () => { pendingVideoId = uid("v-"); });
+
+  function renderVideoList(items) {
+    videoListRevision++;
+    const list = $("[data-video-list]");
+    list.replaceChildren();
+    for (const item of items) {
+      const remove = el("button", { class: "btn btn--small btn--danger", type: "button", text: "删除" });
+      remove.addEventListener("click", async () => {
+        if (!(await ask("删除这个视频？", item.title, "删除"))) return;
+        remove.disabled = true;
+        try {
+          const result = await commit({
+            message: `视频：删除「${clip(item.title, 40)}」`,
+            remove: /^media\/[a-z0-9-]+\.(mp4|webm)$/i.test(item.file || "") ? [`site/videos/${item.file}`] : [],
+            json: [{ path: videoManifest, mutate: current => current.filter(v => v.id !== item.id) }],
+          });
+          renderVideoList(result.json[videoManifest].data);
+          announceLive("/videos/", hasVersion(result.json[videoManifest].sha), "删除视频");
+        } catch (error) {
+          say(videoState, explain(error), "error");
+          remove.disabled = false;
+        }
+      });
+      list.append(el("li", {class:"row"}, [el("span", {class:"row__title", text:item.title}), remove]));
+    }
+    say(videoState, items.length ? "" : "暂无已发布的视频。");
+  }
+
+  async function openVideos() {
+    show("videos");
+    const revision = ++videoListRevision;
+    say(videoState, "正在读取视频列表……");
+    try {
+      const items = JSON.parse(await readText(videoManifest));
+      if (revision === videoListRevision) renderVideoList(items);
+    } catch (error) {
+      if (revision === videoListRevision) say(videoState, explain(error), "error");
+    }
+  }
+
+  videoForm.addEventListener("submit", async event => {
+    event.preventDefault();
+    if (videoForm.inert) return;
+    const title = videoForm.videoTitle.value.trim();
+    if (!title) return say(videoStatus, "请填写视频标题。", "error");
+    const item = { id: pendingVideoId, title, description: videoForm.description.value.trim() };
+    const files = [];
+    if (videoForm.source.value === "file") {
+      const file = videoForm.videoFile.files[0];
+      const ext = file && /\.(mp4|webm)$/i.exec(file.name);
+      if (!ext || !file.size) return say(videoStatus, "请选择有效的 MP4 或 WebM 文件。", "error");
+      if (file.size > 100 * 1024 * 1024) return say(videoStatus, "文件超过 100 MiB，可改用视频直链。", "error");
+      item.file = `media/${item.id}.${ext[1].toLowerCase()}`;
+      files.push({path: `site/videos/${item.file}`, blob: file});
+    } else {
+      const url = videoForm.videoUrl.value.trim();
+      if (!/^https:\/\//i.test(url)) return say(videoStatus, "请填写可直接播放的 HTTPS 视频地址。", "error");
+      item.url = url;
+    }
+    videoForm.inert = true;
+    say(videoStatus, files.length ? "正在上传视频……" : "正在提交视频……");
+    try {
+      const result = await commit({
+        message: `视频：发布「${clip(title, 40)}」`, files,
+        json: [{ path: videoManifest, mutate: current => [item, ...current.filter(v => v.id !== item.id)] }],
+      });
+      const saved = result.json[videoManifest];
+      renderVideoList(saved.data);
+      videoForm.reset();
+      syncVideoSource();
+      pendingVideoId = uid("v-");
+      say(videoStatus, "已提交，正在更新视频页。", "ok");
+      announceLive("/videos/", hasVersion(saved.sha), "视频");
+    } catch (error) {
+      say(videoStatus, explain(error), "error");
+    } finally {
+      videoForm.inert = false;
+    }
+  });
 
   /* Start ------------------------------------------------------------------------------------------ */
 

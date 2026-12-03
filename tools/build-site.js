@@ -5,6 +5,7 @@
  *   site/blog/<post>/index.md   one folder per post, its pictures next to it
  *   site/news/news.json         the news items
  *   site/photos/photos.json     the photos (the files are in site/photos/img/)
+ *   site/videos/videos.json     videos with an uploaded file or an external media URL
  *
  * and writes, inside site/:
  *
@@ -12,6 +13,7 @@
  *   talks/index.html, reading/index.html (posts with the corresponding section tag)
  *   news/index.html
  *   photos/index.html
+ *   videos/index.html
  *   publications/index.html (from papers.html and bibtex.json, which tools/build.py writes)
  *   playground/index.html (the Playground page, last in the top bar)
  *   sitemap.xml (the new pages are added)
@@ -167,6 +169,11 @@ const UPDATES = [
   ...POST_SECTIONS.map(s => [s.key, `/${s.key}/`, s.en, s.zh, s.hintEn, s.hintZh]),
 ];
 
+const VIDEO_MENU = [
+  ["videos", "/videos/", "Watch videos", "观看视频", "Video library", "所有已发布的视频"],
+  ["video-publish", "/admin/#videos", "Publish a video", "发布视频", "Site owner", "站点管理"],
+];
+
 // A drop-down in the top bar (assets/js/nav.js); in the phone menu its links are listed.
 function navGroup(id, en, zh, list, current, extraClass = "") {
   const items = list
@@ -193,6 +200,7 @@ function topbar(current) {
 ${link("/#research", "Research", "研究")}
 ${link("/#cv", "CV", "简历")}
 ${navGroup("nav-updates", "Updates", "动态", UPDATES, current, " nav__menu--two")}
+${navGroup("nav-videos", "Videos", "视频", VIDEO_MENU, current, " nav__menu--two")}
 ${link("/#contact", "Contact", "联系")}
 ${link("/#guestbook", "Guestbook", "留言板")}
 ${link("/playground/", "Playground", "趣味", "playground")}
@@ -251,9 +259,9 @@ function page(o) {
     <meta name="twitter:card" content="summary_large_image">
 ${o.head || ""}    <link rel="preload" href="/assets/fonts/cardo-400.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="preload" href="/assets/fonts/fira-400.woff2" as="font" type="font/woff2" crossorigin>
-    <link rel="stylesheet" href="/assets/css/site.css">
-    <link rel="stylesheet" href="/assets/css/pages.css">
-    <link rel="stylesheet" href="/assets/css/theme.css">
+    <link rel="stylesheet" href="/assets/css/site.css?v=videos">
+    <link rel="stylesheet" href="/assets/css/pages.css?v=videos">
+    <link rel="stylesheet" href="/assets/css/theme.css?v=videos">
     <script src="/assets/js/theme.js"></script>
     <script>
       ${LANG_BOOT}
@@ -282,7 +290,7 @@ ${footer()}
       <button class="lightbox__btn lightbox__btn--close" type="button" data-lightbox-close><span class="sr-only">${bi("Close", "关闭")}</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg></button>
     </div>
     <p class="sr-only" role="status" data-status></p>
-    <script src="/assets/js/nav.js" defer></script>
+    <script src="/assets/js/nav.js?v=videos" defer></script>
     <script src="/assets/js/pages.js" defer></script>
     <script src="/assets/js/weather.js" defer></script>
 ${o.scripts || ""}    <script src="/assets/js/visits.js" defer></script>
@@ -1074,6 +1082,31 @@ ${groups}
   });
 }
 
+function videosPage(videos) {
+  const entries = videos.data.map(v => {
+    const isUpload = /^media\/[a-z0-9-]+\.(mp4|webm)$/i.test(v.file || "");
+    if (!isUpload && !/^https:\/\//i.test(v.url || "")) return "";
+    const source = isUpload ? "/videos/" + v.file : v.url;
+    return `<article class="video-entry">
+            <h2>${esc(v.title)}</h2>
+            <video controls playsinline preload="metadata" aria-label="${esc(v.title)}" src="${esc(source)}"></video>
+            ${v.description ? `<p>${esc(v.description)}</p>` : ""}
+          </article>`;
+  }).filter(Boolean);
+  const main = `<section class="section page blogpage" aria-labelledby="page-title">
+${headRibbon("blog")}
+      <div class="wrap">
+        <header class="page-head"><h1 class="section-title page-head__title" id="page-title">${bi("Videos", "视频")}</h1>
+          <a class="chip" href="/admin/#videos">${bi("Publish a video", "发布视频")}</a>
+        </header>
+        ${entries.length ? `<div class="video-grid">${entries.join("\n")}</div>` : `<div class="page-empty">${bi("No videos published yet.", "暂无已发布的视频。")}</div>`}
+      </div>
+    </section>`;
+  return page({titleEn: `Videos | ${AUTHOR}`, titleZh: `视频 | ${AUTHOR}`, description: `Videos by ${AUTHOR}.`,
+    url: `${ORIGIN}/videos/`, current: "videos", bodyClass: "list-page", main,
+    head: `    <meta name="content-version" content="${videos.version}">\n`});
+}
+
 /* Sitemap ----------------------------------------------------------------------------------------- */
 
 function updateSitemap(posts, news, photos) {
@@ -1081,11 +1114,12 @@ function updateSitemap(posts, news, photos) {
   if (!fs.existsSync(file)) return;
   let xml = fs
     .readFileSync(file, "utf8")
-    .replace(/\s*<url><loc>https:\/\/tqzhaone\.github\.io\/(?:blog|news|photos|talks|reading)\/[^<]*<\/loc>(?:<lastmod>[^<]*<\/lastmod>)?<\/url>/g, "");
+    .replace(/\s*<url><loc>https:\/\/tqzhaone\.github\.io\/(?:blog|news|photos|talks|reading|videos)\/[^<]*<\/loc>(?:<lastmod>[^<]*<\/lastmod>)?<\/url>/g, "");
   const iso = (t) => new Date(t + 8 * 3600 * 1000).toISOString().slice(0, 10);
   const latest = (list, f) => list.reduce((m, x) => Math.max(m, f(x)), 0);
   const entry = (loc, t) => `  <url><loc>${ORIGIN}${loc}</loc>${t ? `<lastmod>${iso(t)}</lastmod>` : ""}</url>`;
   const lines = [
+    entry("/videos/"),
     entry("/news/", latest(news.items, (n) => n.when.time)),
     entry("/blog/", latest(posts, (p) => (p.updated || p.date).time)),
     ...POST_SECTIONS.map(s => entry(`/${s.key}/`, latest(posts.filter(p => p.tags.includes(s.zh)), p => (p.updated || p.date).time))),
@@ -1124,6 +1158,9 @@ function build() {
 
   const photos = readPhotos();
   fs.writeFileSync(path.join(PHOTOS, "index.html"), photosPage(photos));
+  const videos = path.join(SITE, "videos");
+  fs.mkdirSync(videos, { recursive: true });
+  fs.writeFileSync(path.join(videos, "index.html"), videosPage(readJson(path.join(videos, "videos.json"), [])));
 
   fs.writeFileSync(path.join(SITE, "publications", "index.html"), publicationsPage());
   fs.writeFileSync(path.join(SITE, "playground", "index.html"), playgroundPage());
