@@ -130,15 +130,6 @@
   opacity: 0.6;
 }
 
-.chip--owner {
-  border-color: rgba(116, 247, 190, 0.5);
-  color: var(--phosphor);
-}
-
-.chip--owner:hover {
-  background: rgba(116, 247, 190, 0.1);
-}
-
 .page-empty {
   padding: clamp(40px, 6vw, 72px) 24px;
   border: 1px dashed var(--line-strong);
@@ -400,10 +391,6 @@
   content: "·";
   margin: 0 10px;
   opacity: 0.6;
-}
-
-.post__owner {
-  margin: 14px 0 0;
 }
 
 .post__cover {
