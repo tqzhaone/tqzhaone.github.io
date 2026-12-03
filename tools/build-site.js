@@ -169,11 +169,6 @@ const UPDATES = [
   ...POST_SECTIONS.map(s => [s.key, `/${s.key}/`, s.en, s.zh, s.hintEn, s.hintZh]),
 ];
 
-const VIDEO_MENU = [
-  ["videos", "/videos/", "Watch videos", "观看视频", "Video library", "所有已发布的视频"],
-  ["video-publish", "/admin/#videos", "Publish a video", "发布视频", "Site owner", "站点管理"],
-];
-
 // A drop-down in the top bar (assets/js/nav.js); in the phone menu its links are listed.
 function navGroup(id, en, zh, list, current, extraClass = "") {
   const items = list
@@ -200,7 +195,7 @@ function topbar(current) {
 ${link("/#research", "Research", "研究")}
 ${link("/#cv", "CV", "简历")}
 ${navGroup("nav-updates", "Updates", "动态", UPDATES, current, " nav__menu--two")}
-${navGroup("nav-videos", "Videos", "视频", VIDEO_MENU, current, " nav__menu--two")}
+${link("/videos/", "Videos", "视频", "videos")}
 ${link("/#contact", "Contact", "联系")}
 ${link("/#guestbook", "Guestbook", "留言板")}
 ${link("/playground/", "Playground", "趣味", "playground")}
@@ -314,6 +309,7 @@ function headRibbon(name) {
 }
 
 function chips(o) {
+  if (!o.items.length && !o.actions) return "";
   const buttons = o.items
     .map(([value, label, n]) => `<button class="chip" type="button" data-filter="${esc(value)}" aria-pressed="false">${label}${n === undefined ? "" : ` <span class="chip__n">${n}</span>`}</button>`)
     .join("\n              ");
@@ -322,13 +318,9 @@ function chips(o) {
               <button class="chip" type="button" data-filter="" aria-pressed="true">${bi("All", "全部")} <span class="chip__n">${o.total}</span></button>
               ${buttons}
             </div>
-            <div class="page-tools__actions">
-              ${o.actions || ""}
-            </div>
+            ${o.actions ? `<div class="page-tools__actions">${o.actions}</div>` : ""}
           </div>`;
 }
-
-const ownerLink = (href, en, zh) => `<a class="chip chip--owner" href="${href}" data-owner hidden>${bi(en, zh)}</a>`;
 
 /* Blog -------------------------------------------------------------------------------------------- */
 
@@ -510,7 +502,6 @@ ${post.toc.map((h) => `              <li class="toc__item toc__item--${h.level}"
             ${updated}<span>${bi(`${post.minutes} min read`, `阅读约 ${post.minutes} 分钟`)}</span>
             <span data-views hidden></span>
           </p>
-          <p class="post__owner" data-owner hidden><a class="chip chip--owner" href="/admin/#blog/edit/${post.slug}">${bi("Edit this post", "编辑这篇")}</a></p>
         </header>
 ${cover}        <div class="post__layout${toc ? " has-toc" : ""}">
 ${toc}          <div class="prose" lang="${post.lang}">
@@ -585,14 +576,12 @@ ${order.map(card).join("\n")}
           </div>`;
 
   const heading = section || { key: "blog", en: "Blog", zh: "博客", leadEn: "Long reads, notes from the lab, and things outside it.", leadZh: "长文、实验笔记，以及实验室之外的事。" };
-  const actions = section
-    ? ownerLink(`/admin/#blog/new/${encodeURIComponent(section.zh)}`, "Add an entry", "添加内容")
-    : `${ownerLink("/admin/#blog/new", "Write a post", "写文章")}\n              <a class="chip" href="/blog/feed.xml">RSS</a>`;
+  const filters = section ? "" : chips({ key: "tag", label: "Tags", total: posts.length, items: tagItems, actions: '<a class="chip" href="/blog/feed.xml">RSS</a>' });
   const main = `      <section class="section page blogpage" aria-labelledby="page-title">
 ${headRibbon("blog")}
         <div class="wrap">
 ${pageHead({ id: "page-title", ...heading })}
-${section ? actions : chips({ key: "tag", label: "Tags", total: posts.length, items: tagItems, actions })}
+${filters}
 ${body}
         </div>
       </section>`;
@@ -717,7 +706,7 @@ ${g.items.map(one).join("\n")}
 ${headRibbon("news")}
         <div class="wrap">
 ${pageHead({ id: "page-title", en: "News", zh: "新闻", leadEn: "Papers, talks, awards and other news.", leadZh: "论文、会议、获奖，和其他新消息。" })}
-${chips({ key: "kind", label: "Kind", total: items.length, items: kindItems, actions: ownerLink("/admin/#news", "Add news", "发新闻") })}
+${chips({ key: "kind", label: "Kind", total: items.length, items: kindItems })}
 ${body}
         </div>
       </section>`;
@@ -801,7 +790,7 @@ ${items.map(tile).join("\n")}
 ${headRibbon("photos")}
         <div class="wrap">
 ${pageHead({ id: "page-title", en: "Photos", zh: "照片", leadEn: "The lab, conferences, travel and everyday life.", leadZh: "实验室、会议、旅行，还有日常。" })}
-${chips({ key: "album", label: "Albums", total: items.length, items: albumItems, actions: ownerLink("/admin/#photos", "Add photos", "传照片") })}
+${chips({ key: "album", label: "Albums", total: items.length, items: albumItems })}
 ${body}
         </div>
       </section>`;
@@ -1097,7 +1086,6 @@ function videosPage(videos) {
 ${headRibbon("blog")}
       <div class="wrap">
         <header class="page-head"><h1 class="section-title page-head__title" id="page-title">${bi("Videos", "视频")}</h1>
-          <a class="chip" href="/admin/#videos">${bi("Publish a video", "发布视频")}</a>
         </header>
         ${entries.length ? `<div class="video-grid">${entries.join("\n")}</div>` : `<div class="page-empty">${bi("No videos published yet.", "暂无已发布的视频。")}</div>`}
       </div>

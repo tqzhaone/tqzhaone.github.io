@@ -2,12 +2,10 @@
  * The News, Blog and Photos pages of tqzhaone.github.io.
  *
  * 1. Language switch, top bar and phone menu (the home page has its own copy in site.js).
- * 2. The owner's buttons ("Write a post", "Add news", "Add photos", "Edit this post"), shown only in a
- *    browser that is signed in to the admin page.
- * 3. Filters: tags on the blog, kinds on the news, albums on the photos.
- * 4. Pictures open full screen; on the photos page and in a post you can go through them with the
+ * 2. Filters: tags on the blog, kinds on the news, albums on the photos.
+ * 3. Pictures open full screen; on the photos page and in a post you can go through them with the
  *    arrows, the keyboard or a swipe.
- * 5. Posts: reading progress, the contents list following the reader, copy link / share, and the
+ * 4. Posts: reading progress, the contents list following the reader, copy link / share, and the
  *    read count (kept by the same Twikoo backend as the guestbook).
  */
 (function () {
@@ -66,17 +64,7 @@
     if (status) status.textContent = lang() === "zh" ? zh : en;
   };
 
-  /* 2. Owner's buttons ---------------------------------------------------------------------------- */
-
-  let owner = false;
-  try {
-    owner = Boolean(localStorage.getItem("site-admin-token") || sessionStorage.getItem("site-admin-token"));
-  } catch (error) {
-    owner = false;
-  }
-  if (owner) document.querySelectorAll("[data-owner]").forEach((node) => (node.hidden = false));
-
-  /* 3. Filters ------------------------------------------------------------------------------------ */
+  /* 2. Filters ------------------------------------------------------------------------------------ */
 
   document.querySelectorAll("[data-filterbar]").forEach((bar) => {
     const param = bar.dataset.filterbar;
@@ -115,7 +103,7 @@
     if (asked && buttons.some((b) => b.dataset.filter === asked)) apply(asked, false);
   });
 
-  /* 4. Pictures, full screen ---------------------------------------------------------------------- */
+  /* 3. Pictures, full screen ---------------------------------------------------------------------- */
 
   const box = document.querySelector("[data-lightbox]");
   const lightbox = (function () {
@@ -273,7 +261,7 @@
     });
   }
 
-  /* 5. Posts -------------------------------------------------------------------------------------- */
+  /* 4. Posts -------------------------------------------------------------------------------------- */
 
   const post = document.querySelector("[data-post]");
   if (!post) return;
