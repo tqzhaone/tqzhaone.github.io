@@ -22,6 +22,7 @@
         <a href="#blog" data-tab="blog">博客</a>
         <a href="#news" data-tab="news">新闻</a>
         <a href="#photos" data-tab="photos">照片</a>
+        <a href="#videos" data-tab="videos">视频</a>
       </nav>
       <button class="btn btn--quiet admin-bar__out" type="button" data-logout hidden>退出</button>
     </header>
@@ -214,6 +215,33 @@
         <p class="status" data-news-state role="status"></p>
       </section>
 
+      <section class="view" data-view="videos" hidden>
+        <div class="view__head">
+          <h1 class="view__title">视频</h1>
+          <a class="btn btn--quiet" href="/videos/" target="_blank" rel="noopener">查看线上</a>
+        </div>
+        <form class="card form" data-video-form>
+          <h2 class="card__title">发布视频</h2>
+          <label class="field"><span class="field__label">标题</span><input class="input" name="videoTitle" maxlength="160" required></label>
+          <label class="field"><span class="field__label">视频来源</span>
+            <select class="input" name="source"><option value="file">上传文件</option><option value="url">使用视频直链</option></select>
+          </label>
+          <label class="field" data-video-file><span class="field__label">视频文件 <small>MP4 或 WebM，最大 100 MiB</small></span>
+            <input class="input" type="file" name="videoFile" accept=".mp4,.webm,video/mp4,video/webm" required>
+          </label>
+          <label class="field" data-video-url hidden><span class="field__label">可直接播放的 HTTPS 视频地址</span>
+            <input class="input" type="url" name="videoUrl" placeholder="https://example.com/video.mp4" disabled>
+          </label>
+          <label class="field"><span class="field__label">说明 <small>选填</small></span><textarea class="input" name="description" rows="3"></textarea></label>
+          <div class="actions">
+            <p class="status" data-video-status role="status"></p>
+            <button class="btn btn--primary" type="submit">发布视频</button>
+          </div>
+        </form>
+        <ul class="rows" data-video-list></ul>
+        <p class="status" data-video-state role="status"></p>
+      </section>
+
       <!-- Photos -->
       <section class="view" data-view="photos" hidden>
         <div class="view__head">
@@ -257,6 +285,6 @@
     <div class="toast" data-toast role="status" hidden></div>
 
     <script src="/assets/js/blog-render.js" defer></script>
-    <script src="/assets/js/admin.js" defer></script>
+    <script src="/assets/js/admin.js?v=videos" defer></script>
   </body>
 </html>

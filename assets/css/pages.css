@@ -1284,6 +1284,18 @@ body.has-lightbox {
   overflow: hidden;
 }
 
+/* Videos -------------------------------------------------------------------------------------------- */
+
+.video-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr));
+  gap: 28px;
+}
+.video-entry { min-width: 0; max-width: 760px; }
+.video-entry h2 { margin: 0 0 10px; color: var(--moon); font: 1.5rem/1.2 var(--serif); overflow-wrap: anywhere; }
+.video-entry video { display: block; width: 100%; max-height: 72vh; background: #101218; border-radius: 12px; }
+.video-entry p { margin: 10px 0 0; white-space: pre-line; overflow-wrap: anywhere; }
+
 /* Footer -------------------------------------------------------------------------------------------- */
 
 .footer__links {

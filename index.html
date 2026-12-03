@@ -18,8 +18,8 @@
     <meta name="twitter:card" content="summary_large_image">
     <link rel="preload" href="assets/fonts/cardo-400.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="preload" href="assets/fonts/fira-400.woff2" as="font" type="font/woff2" crossorigin>
-    <link rel="stylesheet" href="assets/css/site.css?v=glow-nav">
-    <link rel="stylesheet" href="assets/css/theme.css">
+    <link rel="stylesheet" href="assets/css/site.css?v=videos">
+    <link rel="stylesheet" href="assets/css/theme.css?v=videos">
     <script src="assets/js/theme.js"></script>
     <script>
       // Playground and Publications used to be sections here; old links go to their pages. (Old links
@@ -61,6 +61,13 @@
               <a href="/photos/"><span class="nav__item"><span data-l="en">Photos</span><span data-l="zh" lang="zh-CN">照片</span></span><span class="nav__hint"><span data-l="en">The lab, travel, life</span><span data-l="zh" lang="zh-CN">实验室、旅行与生活</span></span></a>
               <a href="/talks/"><span class="nav__item"><span data-l="en">Talks and Posters</span><span data-l="zh" lang="zh-CN">报告与海报</span></span><span class="nav__hint"><span data-l="en">Slides and conference posters</span><span data-l="zh" lang="zh-CN">报告幻灯片与会议海报</span></span></a>
               <a href="/reading/"><span class="nav__item"><span data-l="en">Reading Notes</span><span data-l="zh" lang="zh-CN">读文献</span></span><span class="nav__hint"><span data-l="en">Notes on research papers</span><span data-l="zh" lang="zh-CN">论文阅读笔记</span></span></a>
+            </div>
+          </div>
+          <div class="nav__group" data-navgroup>
+            <button class="nav__toggle" type="button" aria-expanded="false" aria-controls="nav-videos"><span data-l="en">Videos</span><span data-l="zh" lang="zh-CN">视频</span><svg class="nav__chev" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M3 4.5 6 7.5 9 4.5"></path></svg></button>
+            <div class="nav__menu nav__menu--two" id="nav-videos">
+              <a href="/videos/"><span class="nav__item"><span data-l="en">Watch videos</span><span data-l="zh" lang="zh-CN">观看视频</span></span><span class="nav__hint"><span data-l="en">Video library</span><span data-l="zh" lang="zh-CN">所有已发布的视频</span></span></a>
+              <a href="/admin/#videos"><span class="nav__item"><span data-l="en">Publish a video</span><span data-l="zh" lang="zh-CN">发布视频</span></span><span class="nav__hint"><span data-l="en">Site owner</span><span data-l="zh" lang="zh-CN">站点管理</span></span></a>
             </div>
           </div>
           <a href="#contact" data-nav="contact"><span data-l="en">Contact</span><span data-l="zh" lang="zh-CN">联系</span></a>
@@ -378,7 +385,7 @@
       </div>
     </footer>
 
-    <script src="assets/js/nav.js" defer></script>
+    <script src="assets/js/nav.js?v=videos" defer></script>
     <script src="assets/js/site.js?v=glow-nav" defer></script>
     <script src="assets/js/sky.js" defer></script>
     <script src="assets/js/weather.js" defer></script>
