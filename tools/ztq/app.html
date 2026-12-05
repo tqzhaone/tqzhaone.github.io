@@ -1,0 +1,792 @@
+<!doctype html>
+<html lang="zh-CN" translate="no" class="notranslate">
+  <head>
+    <meta charset="utf-8">
+    <meta name="google" content="notranslate">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>ZTQ</title>
+    <style>
+      :root {
+        --bg: #10141f;
+        --panel: #181d2c;
+        --panel-2: #202636;
+        --line: rgba(243, 236, 223, 0.1);
+        --text: #f3ecdf;
+        --muted: #a79f93;
+        --glow: #74f7be;
+        --hot: #ff6b81;
+        --warn: #f0c27a;
+      }
+      * { box-sizing: border-box; }
+      html, body { margin: 0; min-height: 100%; }
+      body {
+        display: grid;
+        grid-template-columns: 232px 1fr;
+        min-height: 100vh;
+        background: radial-gradient(1200px 500px at 10% -10%, rgba(116, 247, 190, 0.08), transparent 50%), var(--bg);
+        color: var(--text);
+        font: 16px/1.5 "Avenir Next", "Segoe UI", "PingFang SC", "Noto Sans SC", sans-serif;
+      }
+      aside {
+        position: sticky;
+        top: 0;
+        height: 100vh;
+        padding: 28px 18px;
+        border-right: 1px solid var(--line);
+        background: rgba(16, 20, 31, 0.92);
+      }
+      .mark {
+        margin: 0;
+        font: 500 2rem/1 "Iowan Old Style", Palatino, "Songti SC", serif;
+        letter-spacing: 0.04em;
+      }
+      .mark span { color: var(--glow); }
+      .sub { margin: 6px 0 22px; color: var(--muted); font-size: 0.92rem; }
+      nav { display: flex; flex-direction: column; gap: 4px; }
+      nav button, .btn, .btn-quiet, .btn-hot {
+        font: inherit;
+        cursor: pointer;
+        border-radius: 10px;
+      }
+      nav button {
+        text-align: left;
+        padding: 9px 12px;
+        color: var(--text);
+        background: transparent;
+        border: 0;
+      }
+      nav button:hover, nav button[aria-current="true"] { background: var(--panel-2); }
+      nav button[aria-current="true"] { color: var(--glow); }
+      main { padding: 28px 36px 80px; max-width: 1080px; }
+      h1 { margin: 0 0 8px; font: 500 2rem/1.2 "Iowan Old Style", Palatino, "Songti SC", serif; }
+      h2 { margin: 28px 0 10px; font: 500 1.25rem/1.3 "Iowan Old Style", Palatino, "Songti SC", serif; }
+      p.lead { margin: 0 0 18px; color: var(--muted); max-width: 68ch; }
+      #status { min-height: 1.5em; margin: 0 0 16px; }
+      #status.ok { color: var(--glow); }
+      #status.bad { color: var(--hot); }
+      .cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); gap: 12px; }
+      .card, .block, .row, .editor {
+        background: var(--panel);
+        border: 1px solid var(--line);
+        border-radius: 14px;
+      }
+      .card { padding: 16px; text-align: left; color: inherit; }
+      .card b { display: block; font: 500 1.8rem/1 "Iowan Old Style", Palatino, serif; }
+      .card span { color: var(--muted); }
+      .block { padding: 16px; margin: 12px 0; }
+      .row { display: grid; grid-template-columns: 1fr auto; gap: 12px; align-items: center; padding: 12px 14px; margin: 8px 0; }
+      button.row, button.card { color: var(--text); text-align: left; width: 100%; height: auto; }
+      button.row b, button.row small { display: block; color: inherit; }
+      button.row small { color: var(--muted); }
+      a.btn { display: inline-block; margin: 12px 8px 0 0; color: var(--text); text-decoration: none; }
+      .row small, .muted { color: var(--muted); }
+      .actions { display: flex; flex-wrap: wrap; gap: 8px; }
+      .btn, .btn-quiet, .btn-hot { border: 1px solid var(--line); padding: 8px 12px; color: var(--text); background: var(--panel-2); }
+      .btn.primary { background: #14362c; border-color: rgba(116, 247, 190, 0.45); color: var(--glow); }
+      .btn-hot { color: var(--hot); background: transparent; }
+      .btn-quiet { background: transparent; }
+      label { display: block; margin: 12px 0; }
+      label span, .field-name { display: block; margin-bottom: 4px; color: var(--muted); font-size: 0.86rem; }
+      input, textarea, select {
+        width: 100%;
+        padding: 8px 10px;
+        color: var(--text);
+        background: #10141f;
+        border: 1px solid var(--line);
+        border-radius: 10px;
+        font: inherit;
+      }
+      textarea { min-height: 88px; resize: vertical; }
+      .split { display: grid; grid-template-columns: 280px 1fr; gap: 18px; align-items: start; }
+      .check { display: flex; align-items: center; gap: 8px; }
+      .check input { width: auto; }
+      pre.git { white-space: pre-wrap; color: var(--warn); background: #10141f; padding: 12px; border-radius: 10px; }
+      .hidden-card { opacity: 0.55; }
+      @media (max-width: 860px) {
+        body { grid-template-columns: 1fr; }
+        aside { position: static; height: auto; border-right: 0; border-bottom: 1px solid var(--line); }
+        nav { flex-direction: row; flex-wrap: wrap; }
+        main { padding: 20px 16px 64px; }
+        .split, .row { grid-template-columns: 1fr; }
+      }
+    </style>
+  </head>
+  <body>
+    <aside>
+      <p class="mark">Z<span>T</span>Q</p>
+      <p class="sub">管理这个网站</p>
+      <nav id="nav"></nav>
+    </aside>
+    <main>
+      <p id="status" role="status"></p>
+      <div id="view"></div>
+    </main>
+    <script>
+      const PREVIEW = "http://127.0.0.1:8080";
+      const NAV = [
+        ["overview", "总览"],
+        ["home", "首页"],
+        ["blog", "博客"],
+        ["news", "新闻"],
+        ["photos", "照片"],
+        ["videos", "视频"],
+        ["play", "趣味"],
+        ["papers", "论文"],
+      ];
+      const HOME_GROUPS = [
+        ["抬头", [["name", "名字"], ["role.en", "抬头 · 英文"], ["role.zh.school", "抬头 · 学院"], ["role.zh.degree", "抬头 · 身份"], ["statement.en", "一句话 · 英文"], ["statement.zh.a", "一句话 · 上"], ["statement.zh.b", "一句话 · 下"]]],
+        ["关于", [["bio.en", "简介 · 英文"], ["bio.zh", "简介 · 中文"], ["fact.position.en", "身份 · 英文"], ["fact.position.zh", "身份 · 中文"], ["fact.school.en", "学院 · 英文"], ["fact.school.zh", "学院 · 中文"], ["fact.university.en", "学校 · 英文"], ["fact.university.zh", "学校 · 中文"], ["fact.since.en", "入学 · 英文"], ["fact.since.zh", "入学 · 中文"], ["motto.zh", "句子 · 中文"], ["motto.en", "句子 · 英文"]]],
+        ["研究", [["research.q.en", "研究问题 · 英文"], ["research.q.zh", "研究问题 · 中文"], ["theme.thermo.status.en", "测温 · 状态 · 英文"], ["theme.thermo.status.zh", "测温 · 状态 · 中文"], ["theme.thermo.title.en", "测温 · 标题 · 英文"], ["theme.thermo.title.zh", "测温 · 标题 · 中文"], ["theme.thermo.text.en", "测温 · 正文 · 英文"], ["theme.thermo.text.zh", "测温 · 正文 · 中文"], ["theme.thermo.link.en", "测温 · 链接文字 · 英文"], ["theme.thermo.link.zh", "测温 · 链接文字 · 中文"], ["theme.thermo.cap.en", "测温 · 图注 · 英文"], ["theme.thermo.cap.zh", "测温 · 图注 · 中文"], ["theme.organic.status.en", "有机余辉 · 状态 · 英文"], ["theme.organic.status.zh", "有机余辉 · 状态 · 中文"], ["theme.organic.title.en", "有机余辉 · 标题 · 英文"], ["theme.organic.title.zh", "有机余辉 · 标题 · 中文"], ["theme.organic.text.en", "有机余辉 · 正文 · 英文"], ["theme.organic.text.zh", "有机余辉 · 正文 · 中文"], ["theme.organic.note.en", "有机余辉 · 备注 · 英文"], ["theme.organic.note.zh", "有机余辉 · 备注 · 中文"], ["theme.organic.cap.en", "有机余辉 · 图注 · 英文"], ["theme.organic.cap.zh", "有机余辉 · 图注 · 中文"]]],
+        ["简历", [["cv.when.en", "时间 · 英文"], ["cv.when.zh", "时间 · 中文"], ["cv.what.en", "经历 · 英文"], ["cv.what.zh", "经历 · 中文"], ["interest.1.en", "兴趣 1 · 英文"], ["interest.1.zh", "兴趣 1 · 中文"], ["interest.2.en", "兴趣 2 · 英文"], ["interest.2.zh", "兴趣 2 · 中文"], ["interest.3.en", "兴趣 3 · 英文"], ["interest.3.zh", "兴趣 3 · 中文"], ["interest.4.en", "兴趣 4 · 英文"], ["interest.4.zh", "兴趣 4 · 中文"]]],
+        ["联系", [["contact.lead.en", "联系 · 英文"], ["contact.lead.zh", "联系 · 中文"], ["address.en", "地址 · 英文"], ["address.zh", "地址 · 中文"], ["guestbook.lead.en", "留言板 · 英文"], ["guestbook.lead.zh", "留言板 · 中文"]]],
+      ];
+
+      const view = document.getElementById("view");
+      const status = document.getElementById("status");
+      function say(text, kind) {
+        status.textContent = text || "";
+        status.className = kind || "";
+      }
+      async function api(url, options) {
+        const res = await fetch(url, options);
+        const data = await res.json().catch(() => ({}));
+        if (!res.ok) throw new Error(data.error || "没有完成");
+        return data;
+      }
+      function el(tag, attrs, children) {
+        const node = document.createElement(tag);
+        Object.entries(attrs || {}).forEach(([key, value]) => {
+          if (value == null || value === false) return;
+          if (key === "text") node.textContent = value;
+          else if (key === "class") node.className = value;
+          else if (key === "html") node.innerHTML = value;
+          else if (key.startsWith("on") && typeof value === "function") node.addEventListener(key.slice(2).toLowerCase(), value);
+          else node.setAttribute(key, value === true ? "" : value);
+        });
+        (children || []).forEach((child) => child && node.append(child));
+        return node;
+      }
+      function field(label, value, name, area) {
+        const input = area ? el("textarea", { name, text: value || "" }) : el("input", { name, value: value || "" });
+        if (area) input.value = value || "";
+        return el("label", {}, [el("span", { text: label }), input]);
+      }
+      function button(label, className, onClick) {
+        return el("button", { class: className || "btn", type: "button", text: label, onClick });
+      }
+      function move(list, index, delta) {
+        const next = index + delta;
+        if (next < 0 || next >= list.length) return list;
+        const copy = list.slice();
+        const [item] = copy.splice(index, 1);
+        copy.splice(next, 0, item);
+        return copy;
+      }
+
+      const nav = document.getElementById("nav");
+      NAV.forEach(([id, label]) => {
+        nav.append(el("button", { type: "button", text: label, "data-go": id, onClick: () => open(id) }));
+      });
+
+      const screens = { overview, home, blog, news, photos, videos, play, papers };
+      async function open(id) {
+        [...nav.children].forEach((button) => button.setAttribute("aria-current", button.getAttribute("data-go") === id ? "true" : "false"));
+        location.hash = id;
+        say("正在读取……");
+        view.textContent = "";
+        try {
+          await screens[id]();
+          if (status.textContent === "正在读取……") say("");
+        } catch (error) {
+          say(error.message, "bad");
+        }
+      }
+
+      async function overview() {
+        const data = await api("/api/overview");
+        view.append(
+          el("h1", { text: "总览" }),
+          el("p", { class: "lead", text: "在 Windows 上双击网站文件夹里的 ZTQ.exe，这个页面会自己打开。改动写在这台电脑的网站文件里。推送到 main 之后，网页才会更新。博客、新闻、照片和视频也可以继续用网站上的 /admin，用 GitHub 令牌直接提交。" }),
+          el("div", { class: "cards" }, [
+            ["博客", data.posts, "blog"],
+            ["草稿", data.drafts, "blog"],
+            ["新闻", data.news, "news"],
+            ["照片", data.photos, "photos"],
+            ["视频", data.videos, "videos"],
+            ["趣味卡片", data.cards, "play"],
+            ["论文", data.papers, "papers"],
+          ].map(([label, count, id]) => el("button", { class: "card", type: "button", onClick: () => open(id) }, [el("b", { text: String(count) }), el("span", { text: label })]))),
+          el("h2", { text: "本机改动" }),
+          el("p", { class: "muted", text: data.git.branch ? `当前分支 ${data.git.branch}` : "不在分支上" }),
+          el("pre", { class: "git", text: data.git.short || "工作区是干净的。" }),
+          el("div", { class: "actions" }, [
+            button("重新生成页面", "btn primary", async () => {
+              say("正在生成页面……");
+              try {
+                const built = await api("/api/build", { method: "POST" });
+                say(built.log || "页面已生成。", "ok");
+              } catch (error) {
+                say(error.message, "bad");
+              }
+            }),
+            el("a", { class: "btn", href: PREVIEW + "/", target: "_blank", rel: "noopener", text: "打开网站预览" }),
+          ]),
+          el("p", { class: "muted", text: "预览地址是 " + PREVIEW + " 。如果打不开，在 site 目录运行 python3 -m http.server 8080。" })
+        );
+      }
+
+      async function home() {
+        const data = await api("/api/home");
+        const byKey = new Map(data.fields.map((item) => [item.key, item]));
+        const form = el("form", {});
+        form.append(el("h1", { text: "首页" }), el("p", { class: "lead", text: "这里改的是首页上的正文。带链接的那句论文介绍仍在 site/index.html 里。地址和座右铭可以换行。" }));
+        if (data.email) {
+          form.append(el("h2", { text: "邮箱" }), field("邮箱名", data.email.user, "emailUser"), field("域名", data.email.domain, "emailDomain"));
+        }
+        const used = new Set();
+        HOME_GROUPS.forEach(([title, rows]) => {
+          form.append(el("h2", { text: title }));
+          rows.forEach(([key, label]) => {
+            const item = byKey.get(key);
+            if (!item || item.rich) return;
+            used.add(key);
+            form.append(field(label, item.text, key, item.br || item.text.length > 48));
+          });
+        });
+        const rest = data.fields.filter((item) => !used.has(item.key) && !item.rich);
+        if (rest.length) {
+          form.append(el("h2", { text: "其他" }));
+          rest.forEach((item) => form.append(field(item.key, item.text, item.key, item.br || item.text.length > 48)));
+        }
+        const save = button("保存首页", "btn primary");
+        save.type = "submit";
+        form.append(el("div", { class: "actions" }, [save, el("a", { class: "btn", href: PREVIEW + "/", target: "_blank", rel: "noopener", text: "看首页" })]));
+        form.addEventListener("submit", async (event) => {
+          event.preventDefault();
+          const fields = {};
+          new FormData(form).forEach((value, key) => {
+            if (key !== "emailUser" && key !== "emailDomain") fields[key] = value;
+          });
+          say("正在保存……");
+          try {
+            await api("/api/home", {
+              method: "PUT",
+              headers: { "Content-Type": "application/json" },
+              body: JSON.stringify({ fields, email: { user: form.emailUser.value.trim(), domain: form.emailDomain.value.trim() } }),
+            });
+            say("首页已保存。刷新预览就能看到。", "ok");
+          } catch (error) {
+            say(error.message, "bad");
+          }
+        });
+        view.append(form);
+      }
+
+      async function blog() {
+        const posts = await api("/api/blog");
+        let current = null;
+        const list = el("div");
+        const editor = el("form", { class: "editor" });
+        editor.style.padding = "16px";
+        function fill(post) {
+          current = post;
+          editor.textContent = "";
+          editor.append(
+            el("h1", { text: post && post.slug ? "修改文章" : "新文章" }),
+            field("标题", post && post.title, "title"),
+            field("日期", post && post.date, "date"),
+            field("网址", post && post.slug, "slug"),
+            field("标签，用逗号分开", post && post.tags ? post.tags.join(", ") : "", "tags"),
+            field("摘要", post && post.summary, "summary", true),
+            field("封面文件名", post && post.cover, "cover"),
+            field("正文", post && post.body, "body", true)
+          );
+          editor.querySelector("[name=date]").type = "date";
+          editor.querySelector("[name=body]").style.minHeight = "280px";
+          if (post && post.slug) editor.querySelector("[name=slug]").readOnly = true;
+          const lang = el("select", { name: "lang" }, [el("option", { value: "zh", text: "中文" }), el("option", { value: "en", text: "English" })]);
+          lang.value = (post && post.lang) || "zh";
+          editor.append(
+            el("label", {}, [el("span", { text: "语言" }), lang]),
+            el("label", { class: "check" }, [el("input", { type: "checkbox", name: "pinned" }), el("span", { text: "置顶" })]),
+            el("label", { class: "check" }, [el("input", { type: "checkbox", name: "draft" }), el("span", { text: "草稿（网站上不显示）" })])
+          );
+          editor.querySelector("[name=pinned]").checked = Boolean(post && post.pinned);
+          editor.querySelector("[name=draft]").checked = Boolean(post && post.draft);
+          const save = button(post && post.slug ? "保存" : "发布", "btn primary");
+          save.type = "submit";
+          const actions = [save];
+          if (post && post.slug) {
+            actions.push(el("a", { class: "btn", href: `${PREVIEW}/blog/${post.slug}/`, target: "_blank", rel: "noopener", text: "看这篇文章" }));
+            actions.push(button("删除", "btn-hot", async () => {
+              if (!confirm(`删除《${post.title || post.slug}》？文章文件夹会一起去掉。`)) return;
+              say("正在删除……");
+              try {
+                await api(`/api/blog/${post.slug}`, { method: "DELETE" });
+                say("已删除。", "ok");
+                open("blog");
+              } catch (error) {
+                say(error.message, "bad");
+              }
+            }));
+          }
+          editor.append(el("div", { class: "actions" }, actions));
+          if (post && post.slug) {
+            editor.append(el("h2", { text: "图片" }), el("p", { class: "muted", text: "正文里写成 ![](文件名.webp)。" }));
+            (post.images || []).forEach((name) => {
+              editor.append(el("div", { class: "row" }, [
+                el("span", { text: name }),
+                button("删除图片", "btn-quiet", async () => {
+                  if (!confirm(`删除图片 ${name}？`)) return;
+                  await api(`/api/blog/${post.slug}/image/${encodeURIComponent(name)}`, { method: "DELETE" });
+                  say("图片已删除。", "ok");
+                  const fresh = await api(`/api/blog/${post.slug}`);
+                  fill(fresh);
+                }),
+              ]));
+            });
+            const file = el("input", { type: "file", accept: "image/*" });
+            file.addEventListener("change", async () => {
+              const image = file.files[0];
+              if (!image) return;
+              say("正在上传图片……");
+              try {
+                await api(`/api/blog/${post.slug}/image`, { method: "POST", headers: { "x-filename": image.name }, body: image });
+                say("图片已放进这篇文章。", "ok");
+                fill(await api(`/api/blog/${post.slug}`));
+              } catch (error) {
+                say(error.message, "bad");
+              }
+            });
+            editor.append(file);
+          }
+        }
+        editor.addEventListener("submit", async (event) => {
+          event.preventDefault();
+          const data = Object.fromEntries(new FormData(editor).entries());
+          data.pinned = editor.querySelector("[name=pinned]").checked;
+          data.draft = editor.querySelector("[name=draft]").checked;
+          data.lang = editor.querySelector("[name=lang]").value;
+          say("正在保存……");
+          try {
+            if (current && current.slug) await api(`/api/blog/${current.slug}`, { method: "PUT", headers: { "Content-Type": "application/json" }, body: JSON.stringify(data) });
+            else await api("/api/blog", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(data) });
+            say("文章已保存，页面已重新生成。", "ok");
+            open("blog");
+          } catch (error) {
+            say(error.message, "bad");
+          }
+        });
+        function drawList() {
+          list.textContent = "";
+          list.append(button("写新文章", "btn primary", () => fill({ date: new Date(Date.now() + 8 * 3600 * 1000).toISOString().slice(0, 10), lang: "zh", tags: [], body: "" })));
+          posts.forEach((post) => {
+            list.append(el("button", { class: "row", type: "button", onClick: async () => fill(await api(`/api/blog/${post.slug}`)) }, [
+              el("span", {}, [el("b", { text: post.title }), el("br"), el("small", { text: `${post.date}  /blog/${post.slug}/  ${post.draft ? "草稿" : ""} ${post.pinned ? "置顶" : ""}` })]),
+            ]));
+          });
+        }
+        drawList();
+        fill(null);
+        view.append(el("div", { class: "split" }, [list, editor]));
+      }
+
+      async function news() {
+        let items = await api("/api/news");
+        const form = el("form", { class: "block" });
+        let editing = null;
+        function draw() {
+          view.textContent = "";
+          form.textContent = "";
+          form.append(
+            el("h1", { text: editing ? "修改新闻" : "发一条新闻" }),
+            field("日期", (editing && editing.date) || new Date(Date.now() + 8 * 3600 * 1000).toISOString().slice(0, 10), "date"),
+            el("label", {}, [el("span", { text: "类型" }), el("select", { name: "kind" }, [["paper", "论文"], ["talk", "会议"], ["award", "获奖"], ["other", "其他"]].map(([value, label]) => el("option", { value, text: label })))]),
+            field("中文", editing && editing.text, "text", true),
+            field("英文", editing && editing.text_en, "text_en", true),
+            field("链接", editing && editing.link, "link"),
+            field("配图路径", editing && editing.image, "image")
+          );
+          form.querySelector("[name=date]").type = "date";
+          form.querySelector("[name=kind]").value = (editing && editing.kind) || "other";
+          const file = el("input", { type: "file", accept: "image/*" });
+          file.addEventListener("change", async () => {
+            const image = file.files[0];
+            if (!image) return;
+            say("正在处理图片……");
+            try {
+              const saved = await api("/api/news/image", { method: "POST", headers: { "x-filename": image.name }, body: image });
+              form.querySelector("[name=image]").value = saved.image;
+              say("配图已准备好，保存新闻后会用上。", "ok");
+            } catch (error) {
+              say(error.message, "bad");
+            }
+          });
+          const save = button(editing ? "保存修改" : "发布", "btn primary");
+          save.type = "submit";
+          const actions = [save];
+          if (editing) actions.push(button("取消", "btn-quiet", () => { editing = null; draw(); }));
+          form.append(file, el("div", { class: "actions" }, actions));
+          const list = el("div");
+          items.forEach((item, index) => {
+            list.append(el("div", { class: "row" }, [
+              el("div", {}, [el("b", { text: item.text || item.text_en }), el("br"), el("small", { text: `${item.date} · ${item.kind}` })]),
+              el("div", { class: "actions" }, [
+                button("上移", "btn-quiet", () => persist(move(items, index, -1))),
+                button("下移", "btn-quiet", () => persist(move(items, index, 1))),
+                button("编辑", "btn", () => { editing = item; draw(); }),
+                button("删除", "btn-hot", () => {
+                  if (!confirm("删除这条新闻？")) return;
+                  persist(items.filter((row) => row.id !== item.id), "已删除。");
+                }),
+              ]),
+            ]));
+          });
+          view.append(form, el("h2", { text: "已有新闻" }), items.length ? list : el("p", { class: "muted", text: "还没有新闻。" }), el("a", { class: "btn", href: PREVIEW + "/news/", target: "_blank", rel: "noopener", text: "看新闻页" }));
+        }
+        async function persist(next, message) {
+          say("正在保存……");
+          try {
+            const saved = await api("/api/news", { method: "PUT", headers: { "Content-Type": "application/json" }, body: JSON.stringify(next) });
+            items = saved.items;
+            editing = null;
+            say(message || "新闻已保存。", "ok");
+            draw();
+          } catch (error) {
+            say(error.message, "bad");
+          }
+        }
+        form.addEventListener("submit", (event) => {
+          event.preventDefault();
+          const data = Object.fromEntries(new FormData(form).entries());
+          const item = { id: editing ? editing.id : `n-${Date.now().toString(36)}`, date: data.date, kind: data.kind, text: data.text, text_en: data.text_en, link: data.link, image: data.image };
+          const next = editing ? items.map((row) => (row.id === editing.id ? item : row)) : [item, ...items];
+          persist(next);
+        });
+        draw();
+      }
+
+      async function photos() {
+        let items = await api("/api/photos");
+        view.append(el("h1", { text: "照片" }), el("p", { class: "lead", text: "上传后会做成两张 webp：一张原图宽度不超过 2000，一张缩略图。" }));
+        const file = el("input", { type: "file", accept: "image/*" });
+        file.addEventListener("change", async () => {
+          const image = file.files[0];
+          if (!image) return;
+          say("正在处理照片……");
+          try {
+            await api("/api/photos/upload", { method: "POST", headers: { "x-filename": image.name }, body: image });
+            say("照片已加入。", "ok");
+            open("photos");
+          } catch (error) {
+            say(error.message, "bad");
+          }
+        });
+        view.append(file);
+        items.forEach((item) => {
+          const form = el("form", { class: "block" });
+          form.append(
+            el("img", { src: `/files/photos/${item.thumb || item.file}`, alt: "", style: "max-width:240px;border-radius:10px" }),
+            field("说明", item.caption, "caption"),
+            field("English", item.caption_en, "caption_en"),
+            field("地点", item.place, "place"),
+            field("日期", item.date, "date"),
+            field("相册", item.album, "album")
+          );
+          form.querySelector("[name=date]").type = "date";
+          const save = button("保存这张", "btn primary");
+          save.type = "submit";
+          form.append(el("div", { class: "actions" }, [save, button("删除", "btn-hot", async () => {
+            if (!confirm("删除这张照片？")) return;
+            say("正在删除……");
+            try {
+              await api(`/api/photos/${item.id}`, { method: "DELETE" });
+              say("已删除。", "ok");
+              open("photos");
+            } catch (error) {
+              say(error.message, "bad");
+            }
+          })]));
+          form.addEventListener("submit", async (event) => {
+            event.preventDefault();
+            const data = Object.fromEntries(new FormData(form).entries());
+            const next = items.map((row) => (row.id === item.id ? { ...row, ...data } : row));
+            say("正在保存……");
+            try {
+              const saved = await api("/api/photos", { method: "PUT", headers: { "Content-Type": "application/json" }, body: JSON.stringify(next) });
+              items = saved.items;
+              say("照片说明已保存。", "ok");
+            } catch (error) {
+              say(error.message, "bad");
+            }
+          });
+          view.append(form);
+        });
+        view.append(el("a", { class: "btn", href: PREVIEW + "/photos/", target: "_blank", rel: "noopener", text: "看照片页" }));
+      }
+
+      async function videos() {
+        let items = await api("/api/videos");
+        function draw() {
+          view.textContent = "";
+          view.append(el("h1", { text: "视频" }), el("p", { class: "lead", text: "可以上传 mp4 / webm（100 MB 以内），也可以填一个 https 地址。中英文标题都写上之后，页面会跟着网站语言切换。" }));
+          const file = el("input", { type: "file", accept: "video/mp4,video/webm" });
+          file.addEventListener("change", async () => {
+            const video = file.files[0];
+            if (!video) return;
+            say("正在上传视频……");
+            try {
+              await api("/api/videos/upload", { method: "POST", headers: { "x-filename": video.name }, body: video });
+              say("视频已加入，补上标题和说明再保存。", "ok");
+              items = await api("/api/videos");
+              draw();
+            } catch (error) {
+              say(error.message, "bad");
+            }
+          });
+          view.append(file, button("添加外链视频", "btn", async () => {
+            const url = prompt("视频的 https 地址");
+            if (!url) return;
+            await persist([{ id: `v-${Date.now().toString(36)}`, title: "未命名视频", url }, ...items]);
+          }));
+          items.forEach((item, index) => {
+            const form = el("form", { class: "block" });
+            form.append(
+              field("标题", item.title, "title"),
+              field("英文标题", item.titleEn, "titleEn"),
+              field("中文标题", item.titleZh, "titleZh"),
+              field("说明", item.description, "description", true),
+              field("英文说明", item.descriptionEn, "descriptionEn", true),
+              field("中文说明", item.descriptionZh, "descriptionZh", true),
+              field("文件", item.file, "file"),
+              field("https 地址", item.url, "url"),
+              field("封面", item.poster, "poster")
+            );
+            const poster = el("input", { type: "file", accept: "image/*" });
+            poster.addEventListener("change", async () => {
+              const image = poster.files[0];
+              if (!image) return;
+              say("正在上传封面……");
+              try {
+                await api(`/api/videos/${item.id}/poster`, { method: "POST", headers: { "x-filename": image.name }, body: image });
+                say("封面已换上。", "ok");
+                items = await api("/api/videos");
+                draw();
+              } catch (error) {
+                say(error.message, "bad");
+              }
+            });
+            const save = button("保存这条", "btn primary");
+            save.type = "submit";
+            form.append(poster, el("div", { class: "actions" }, [
+              save,
+              button("上移", "btn-quiet", () => persist(move(items, index, -1))),
+              button("下移", "btn-quiet", () => persist(move(items, index, 1))),
+              button("删除", "btn-hot", () => {
+                if (!confirm("删除这条视频？文件也会去掉。")) return;
+                persist(items.filter((row) => row.id !== item.id));
+              }),
+            ]));
+            form.addEventListener("submit", (event) => {
+              event.preventDefault();
+              const data = Object.fromEntries(new FormData(form).entries());
+              persist(items.map((row) => (row.id === item.id ? { ...row, ...data, id: item.id } : row)));
+            });
+            view.append(form);
+          });
+          view.append(el("a", { class: "btn", href: PREVIEW + "/videos/", target: "_blank", rel: "noopener", text: "看视频页" }));
+        }
+        async function persist(next) {
+          say("正在保存……");
+          try {
+            const saved = await api("/api/videos", { method: "PUT", headers: { "Content-Type": "application/json" }, body: JSON.stringify(next) });
+            items = saved.items;
+            say("视频已保存。", "ok");
+            draw();
+          } catch (error) {
+            say(error.message, "bad");
+          }
+        }
+        draw();
+      }
+
+      async function play() {
+        const data = await api("/api/play");
+        let catalog = data.catalog;
+        const pages = new Set(data.pages);
+        function draw() {
+          view.textContent = "";
+          const form = el("form");
+          form.append(el("h1", { text: "趣味" }), el("p", { class: "lead", text: "这里改卡片上的字、顺序，以及要不要在趣味页显示。新游戏本身仍是 playground 里的一个网页，做好之后才能加进目录。" }));
+          form.append(field("页标题 · 英文", catalog.titleEn, "titleEn"), field("页标题 · 中文", catalog.titleZh, "titleZh"), field("页导语 · 英文", catalog.leadEn, "leadEn", true), field("页导语 · 中文", catalog.leadZh, "leadZh", true));
+          catalog.groups.forEach((group, groupIndex) => {
+            const box = el("section", { class: "block" });
+            box.append(el("h2", { text: group.zh || group.en || group.id }));
+            box.append(field("分组编号", group.id, `g${groupIndex}-id`), field("分组 · 英文", group.en, `g${groupIndex}-en`), field("分组 · 中文", group.zh, `g${groupIndex}-zh`), field("导语 · 英文", group.leadEn, `g${groupIndex}-leadEn`, true), field("导语 · 中文", group.leadZh, `g${groupIndex}-leadZh`, true));
+            group.cards.forEach((card, cardIndex) => {
+              const cardBox = el("div", { class: card.hidden ? "block hidden-card" : "block" });
+              cardBox.append(el("h2", { text: `${card.zh || card.key}${pages.has(card.key) ? "" : "（页面不存在）"}` }));
+              [["key", "页面编号"], ["kickerEn", "角标 · 英文"], ["kickerZh", "角标 · 中文"], ["en", "标题 · 英文"], ["zh", "标题 · 中文"]].forEach(([name, label]) => cardBox.append(field(label, card[name], `c${groupIndex}-${cardIndex}-${name}`)));
+              cardBox.append(field("说明 · 英文", card.textEn, `c${groupIndex}-${cardIndex}-textEn`, true), field("说明 · 中文", card.textZh, `c${groupIndex}-${cardIndex}-textZh`, true));
+              const hidden = el("input", { type: "checkbox", name: `c${groupIndex}-${cardIndex}-hidden` });
+              hidden.checked = card.hidden === true;
+              cardBox.append(el("label", { class: "check" }, [hidden, el("span", { text: "在趣味页隐藏" })]));
+              cardBox.append(el("div", { class: "actions" }, [
+                button("上移", "btn-quiet", () => { group.cards = move(group.cards, cardIndex, -1); draw(); }),
+                button("下移", "btn-quiet", () => { group.cards = move(group.cards, cardIndex, 1); draw(); }),
+                button("移到上一组", "btn-quiet", () => shiftGroup(groupIndex, cardIndex, -1)),
+                button("移到下一组", "btn-quiet", () => shiftGroup(groupIndex, cardIndex, 1)),
+                el("a", { class: "btn", href: `${PREVIEW}/playground/${card.key}/`, target: "_blank", rel: "noopener", text: "打开" }),
+              ]));
+              box.append(cardBox);
+            });
+            const unused = data.pages.filter((key) => !catalog.groups.some((item) => item.cards.some((card) => card.key === key)));
+            if (unused.length) {
+              const select = el("select", {}, unused.map((key) => el("option", { value: key, text: key })));
+              box.append(el("div", { class: "actions" }, [select, button("把这个页面加进本组", "btn", () => {
+                group.cards.push({ key: select.value, kickerEn: "Canvas · Game", kickerZh: "Canvas · 小游戏", en: select.value, zh: select.value, textEn: "", textZh: "" });
+                draw();
+              })]));
+            }
+            form.append(box);
+          });
+          const save = button("保存趣味页", "btn primary");
+          save.type = "submit";
+          form.append(el("div", { class: "actions" }, [save, el("a", { class: "btn", href: PREVIEW + "/playground/", target: "_blank", rel: "noopener", text: "看趣味页" })]));
+          form.addEventListener("submit", async (event) => {
+            event.preventDefault();
+            const read = (name) => form.elements[name].value;
+            const next = {
+              titleEn: read("titleEn"),
+              titleZh: read("titleZh"),
+              leadEn: read("leadEn"),
+              leadZh: read("leadZh"),
+              groups: catalog.groups.map((group, groupIndex) => ({
+                id: read(`g${groupIndex}-id`),
+                en: read(`g${groupIndex}-en`),
+                zh: read(`g${groupIndex}-zh`),
+                leadEn: read(`g${groupIndex}-leadEn`),
+                leadZh: read(`g${groupIndex}-leadZh`),
+                cards: group.cards.map((card, cardIndex) => ({
+                  key: read(`c${groupIndex}-${cardIndex}-key`),
+                  kickerEn: read(`c${groupIndex}-${cardIndex}-kickerEn`),
+                  kickerZh: read(`c${groupIndex}-${cardIndex}-kickerZh`),
+                  en: read(`c${groupIndex}-${cardIndex}-en`),
+                  zh: read(`c${groupIndex}-${cardIndex}-zh`),
+                  textEn: read(`c${groupIndex}-${cardIndex}-textEn`),
+                  textZh: read(`c${groupIndex}-${cardIndex}-textZh`),
+                  hidden: form.elements[`c${groupIndex}-${cardIndex}-hidden`].checked,
+                })),
+              })),
+            };
+            say("正在保存……");
+            try {
+              const saved = await api("/api/play", { method: "PUT", headers: { "Content-Type": "application/json" }, body: JSON.stringify(next) });
+              catalog = saved.catalog;
+              say("趣味页已保存。", "ok");
+              draw();
+            } catch (error) {
+              say(error.message, "bad");
+            }
+          });
+          view.append(form);
+        }
+        function shiftGroup(groupIndex, cardIndex, delta) {
+          const target = groupIndex + delta;
+          if (target < 0 || target >= catalog.groups.length) return;
+          const [card] = catalog.groups[groupIndex].cards.splice(cardIndex, 1);
+          catalog.groups[target].cards.push(card);
+          draw();
+        }
+        draw();
+      }
+
+      async function papers() {
+        let items = await api("/api/papers");
+        function draw() {
+          view.textContent = "";
+          view.append(el("h1", { text: "论文" }), el("p", { class: "lead", text: "顺序就是论文页的顺序，新年份放在前面。题名里可以用 <sub> 和 <span class=\"nb\">。保存之后，论文页和 BibTeX 会一起更新。" }));
+          const bib = el("textarea", { placeholder: "把一条 BibTeX 贴在这里，再点「读出字段」" });
+          view.append(bib, button("读出字段", "btn", async () => {
+            say("正在读 BibTeX……");
+            try {
+              const parsed = await api("/api/papers/bib", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ bibtex: bib.value }) });
+              items = [parsed, ...items];
+              say("已读出，补全缩写和卷期页后保存。", "ok");
+              draw();
+            } catch (error) {
+              say(error.message, "bad");
+            }
+          }), button("空白的一条", "btn-quiet", () => {
+            items = [{ id: "", year: new Date().getFullYear(), first: false, review: false, venue: "", venueShort: "", titleHtml: "", authors: [{ name: "Tianqi Zhao", me: true }], cite: "", doi: "", bibtex: "" }, ...items];
+            draw();
+          }));
+          items.forEach((item, index) => {
+            const form = el("form", { class: "block" });
+            form.append(
+              field("编号", item.id, "id"),
+              field("年份", item.year, "year"),
+              field("期刊", item.venue, "venue"),
+              field("缩写", item.venueShort, "venueShort"),
+              field("题名", item.titleHtml, "titleHtml", true),
+              field("作者，一行一位，行首加 * 表示自己", (item.authors || []).map((author) => `${author.me ? "* " : ""}${author.name}`).join("\n"), "authors", true),
+              field("卷期页，例如 12 (2), 498–507", item.cite, "cite"),
+              field("DOI", item.doi, "doi"),
+              field("BibTeX", item.bibtex, "bibtex", true)
+            );
+            const first = el("input", { type: "checkbox", name: "first" });
+            const review = el("input", { type: "checkbox", name: "review" });
+            first.checked = item.first === true;
+            review.checked = item.review === true;
+            form.append(el("label", { class: "check" }, [first, el("span", { text: "第一作者" })]), el("label", { class: "check" }, [review, el("span", { text: "综述" })]));
+            const save = button("保存这篇", "btn primary");
+            save.type = "submit";
+            form.append(el("div", { class: "actions" }, [
+              save,
+              button("上移", "btn-quiet", () => { items = move(items, index, -1); draw(); }),
+              button("下移", "btn-quiet", () => { items = move(items, index, 1); draw(); }),
+              button("删除", "btn-hot", () => {
+                if (!confirm("从列表里去掉这篇？")) return;
+                items = items.filter((_, itemIndex) => itemIndex !== index);
+                persist();
+              }),
+            ]));
+            form.addEventListener("submit", (event) => {
+              event.preventDefault();
+              const data = Object.fromEntries(new FormData(form).entries());
+              items[index] = {
+                ...item,
+                ...data,
+                year: Number(data.year),
+                first: form.querySelector("[name=first]").checked,
+                review: form.querySelector("[name=review]").checked,
+                authors: data.authors.split("\n").map((line) => line.trim()).filter(Boolean).map((line) => {
+                  const me = line.startsWith("*");
+                  const name = line.replace(/^\*\s*/, "");
+                  return me ? { name, me: true } : { name };
+                }),
+              };
+              persist();
+            });
+            view.append(form);
+          });
+          view.append(el("a", { class: "btn", href: PREVIEW + "/publications/", target: "_blank", rel: "noopener", text: "看论文页" }));
+        }
+        async function persist() {
+          say("正在保存……");
+          try {
+            const saved = await api("/api/papers", { method: "PUT", headers: { "Content-Type": "application/json" }, body: JSON.stringify(items) });
+            items = saved.items;
+            say("论文已保存。", "ok");
+            draw();
+          } catch (error) {
+            say(error.message, "bad");
+          }
+        }
+        draw();
+      }
+
+      open((location.hash || "#overview").slice(1) in screens ? (location.hash || "#overview").slice(1) : "overview");
+    </script>
+  </body>
+</html>
