@@ -1024,7 +1024,7 @@ h4 {
 .chamber__content {
   position: relative;
   max-width: 100%;
-  padding: calc(var(--mountain-height) * var(--name-inset, .7)) var(--gutter) clamp(40px, 9vh, 96px);
+  padding: calc(var(--mountain-height) * .7) var(--gutter) clamp(40px, 9vh, 96px);
   pointer-events: none;
 }
 
