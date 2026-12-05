@@ -7,7 +7,7 @@
  *   site/photos/photos.json     the photos (the files are in site/photos/img/)
  *   site/videos/videos.json     videos with an uploaded file or an external media URL
  *   site/playground/catalog.json  the Playground groups and card text
- *   site/publications/papers.json the publication list (ece writes this; papers.html is generated)
+ *   site/publications/papers.json the publication list (ZTQ writes this; papers.html is generated)
  *
  * and writes, inside site/:
  *

@@ -1,6 +1,6 @@
 /*
- * Where the website folder is. The source checkout and ece.exe both use this.
- * ece.exe sits in that folder; the pages it edits stay on disk beside it.
+ * Where the website folder is. The source checkout and ZTQ.exe both use this.
+ * ZTQ.exe sits in that folder; the pages it edits stay on disk beside it.
  */
 "use strict";
 
@@ -27,7 +27,7 @@ function findRoot() {
       dir = parent;
     }
   }
-  throw new Error("找不到网站文件夹。请把 ece.exe 放在网站仓库里再打开，旁边要有 site 和 tools。");
+  throw new Error("找不到网站文件夹。请把 ZTQ.exe 放在网站仓库里再打开，旁边要有 site 和 tools。");
 }
 
 module.exports = { findRoot };

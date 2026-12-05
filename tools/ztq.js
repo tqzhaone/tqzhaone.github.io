@@ -1,9 +1,9 @@
 #!/usr/bin/env node
 /*
- * ece — local manager for tqzhaone.github.io.
+ * ZTQ — local manager for tqzhaone.github.io.
  *
- * On Windows, double-click ece.exe in this folder. It opens the manager.
- * From a terminal: node tools/ece.js
+ * On Windows, double-click ZTQ.exe in this folder. It opens the manager.
+ * From a terminal: node tools/ztq.js
  *
  * The program listens on this computer only. It writes the site's content
  * files (home page copy, blog, news, photos, videos, playground catalog,
@@ -31,7 +31,7 @@ try {
 }
 const SITE = path.join(ROOT, "site");
 const BLOG = path.join(SITE, "blog");
-const PORT = Number(process.env.ECE_PORT || 8787);
+const PORT = Number(process.env.ZTQ_PORT || 8787);
 const SLUG = /^[a-z0-9][a-z0-9-]{0,79}$/;
 const RESERVED = new Set(["write", "tag", "tags", "feed", "page", "assets", "posts", "admin"]);
 const KINDS = new Set(["paper", "talk", "award", "other"]);
@@ -121,7 +121,7 @@ function escapeText(value) {
 
 function homeFields(html) {
   const fields = [];
-  const re = /<([a-z0-9]+)\b[^>]*\bdata-ece="([a-z0-9.]+)"[^>]*>/gi;
+  const re = /<([a-z0-9]+)\b[^>]*\bdata-ztq="([a-z0-9.]+)"[^>]*>/gi;
   let match;
   while ((match = re.exec(html))) {
     const found = takeInner(html, match.index + match[0].length, match[1]);
@@ -139,7 +139,7 @@ function homeFields(html) {
 }
 
 function replaceField(html, key, text) {
-  const re = new RegExp(`<([a-z0-9]+)\\b[^>]*\\bdata-ece="${key}"[^>]*>`, "i");
+  const re = new RegExp(`<([a-z0-9]+)\\b[^>]*\\bdata-ztq="${key}"[^>]*>`, "i");
   const match = re.exec(html);
   if (!match) fail(`首页上没有「${key}」`);
   const start = match.index + match[0].length;
@@ -444,7 +444,7 @@ function mediaKind(buf, filename) {
 }
 
 function writeTemp(buf) {
-  const file = path.join(os.tmpdir(), `ece-${process.pid}-${Date.now()}-${Math.random().toString(36).slice(2)}`);
+  const file = path.join(os.tmpdir(), `ztq-${process.pid}-${Date.now()}-${Math.random().toString(36).slice(2)}`);
   fs.writeFileSync(file, buf);
   return file;
 }
@@ -944,7 +944,7 @@ function serveSiteFile(res, rel, headOnly) {
 }
 
 function openBrowser(url) {
-  if (process.env.ECE_NO_BROWSER === "1") return;
+  if (process.env.ZTQ_NO_BROWSER === "1") return;
   let child;
   if (process.platform === "win32") child = spawn("cmd", ["/c", "start", "", url], { detached: true, stdio: "ignore", windowsHide: true });
   else if (process.platform === "darwin") child = spawn("open", [url], { detached: true, stdio: "ignore" });
@@ -954,7 +954,7 @@ function openBrowser(url) {
 }
 
 function serveApp(res) {
-  const file = path.join(ROOT, "tools", "ece", "app.html");
+  const file = path.join(ROOT, "tools", "ztq", "app.html");
   const body = fs.readFileSync(file);
   res.writeHead(200, {
     "Content-Type": "text/html; charset=utf-8",
@@ -967,7 +967,7 @@ function serveApp(res) {
 function start() {
   const server = http.createServer((req, res) => {
     if (!localOnly(req)) {
-      sendJson(res, 403, { error: "ece 只在这台电脑上打开" });
+      sendJson(res, 403, { error: "ZTQ 只在这台电脑上打开" });
       return;
     }
     const pathName = decodeURIComponent(new URL(req.url || "/", "http://127.0.0.1").pathname);
@@ -990,19 +990,19 @@ function start() {
   });
   const url = `http://127.0.0.1:${PORT}`;
   server.listen(PORT, "127.0.0.1", () => {
-    console.log(`ece  ${url}`);
+    console.log(`ZTQ  ${url}`);
     console.log("管理页面已打开。关掉这个窗口，程序就停止。");
     openBrowser(url);
   });
   server.on("error", (error) => {
-    if (error.code === "EADDRINUSE") console.error(`端口 ${PORT} 已经有 ece 在运行。关掉那个窗口，或换一个端口后再打开。`);
+    if (error.code === "EADDRINUSE") console.error(`端口 ${PORT} 已经有 ZTQ 在运行。关掉那个窗口，或换一个端口后再打开。`);
     else console.error(error.message);
     process.exit(1);
   });
 }
 
 if (process.argv.includes("--help")) {
-  console.log("Windows：双击网站文件夹里的 ece.exe。\n终端：node tools/ece.js");
+  console.log("Windows：双击网站文件夹里的 ZTQ.exe。\n终端：node tools/ztq.js");
 } else {
   start();
 }

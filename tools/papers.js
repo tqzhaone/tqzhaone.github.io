@@ -1,7 +1,7 @@
 /*
  * Publications as data.
  *
- * site/publications/papers.json is the list ece edits. This module writes the two files the
+ * site/publications/papers.json is the list ZTQ edits. This module writes the two files the
  * rest of the build already reads: papers.html (the list on the page, and the DOI list
  * tools/citations.js uses) and bibtex.json (the Copy BibTeX buttons).
  */
