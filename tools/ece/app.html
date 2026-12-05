@@ -206,7 +206,7 @@
         const data = await api("/api/overview");
         view.append(
           el("h1", { text: "总览" }),
-          el("p", { class: "lead", text: "ece 把改动写在这台电脑的网站文件里，不会自动推到 GitHub。推送到 main 之后，网页才会更新。博客、新闻、照片和视频也可以继续用网站上的 /admin，用 GitHub 令牌直接提交。" }),
+          el("p", { class: "lead", text: "在 Windows 上双击网站文件夹里的 ece.exe，这个页面会自己打开。改动写在这台电脑的网站文件里。推送到 main 之后，网页才会更新。博客、新闻、照片和视频也可以继续用网站上的 /admin，用 GitHub 令牌直接提交。" }),
           el("div", { class: "cards" }, [
             ["博客", data.posts, "blog"],
             ["草稿", data.drafts, "blog"],

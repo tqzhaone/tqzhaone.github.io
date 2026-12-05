@@ -2,12 +2,13 @@
 /*
  * ece — local manager for tqzhaone.github.io.
  *
- *   node tools/ece.js
+ * On Windows, double-click ece.exe in this folder. It opens the manager.
+ * From a terminal: node tools/ece.js
  *
- * Opens http://127.0.0.1:8787 on this computer only. It writes the site's
- * content files (home page copy, blog, news, photos, videos, playground
- * catalog, publications) and rebuilds the generated pages. It does not commit
- * or push: the public site updates when those files reach the main branch.
+ * The program listens on this computer only. It writes the site's content
+ * files (home page copy, blog, news, photos, videos, playground catalog,
+ * publications) and rebuilds the generated pages. It does not commit or push:
+ * the public site updates when those files reach the main branch.
  */
 "use strict";
 
@@ -15,11 +16,19 @@ const fs = require("fs");
 const http = require("http");
 const os = require("os");
 const path = require("path");
-const { spawnSync } = require("child_process");
+const { spawn, spawnSync } = require("child_process");
+const { findRoot } = require("./root");
 const R = require("../site/assets/js/blog-render.js");
 const papersLib = require("./papers");
+const siteBuild = require("./build-site");
 
-const ROOT = path.join(__dirname, "..");
+let ROOT;
+try {
+  ROOT = findRoot();
+} catch (error) {
+  console.error(error.message);
+  process.exit(1);
+}
 const SITE = path.join(ROOT, "site");
 const BLOG = path.join(SITE, "blog");
 const PORT = Number(process.env.ECE_PORT || 8787);
@@ -718,11 +727,16 @@ function savePapers(list) {
 function rebuild() {
   const sitemap = path.join(SITE, "sitemap.xml");
   const before = fs.existsSync(sitemap) ? fs.readFileSync(sitemap) : null;
+  const logs = [];
+  const write = console.log;
+  console.log = (...args) => logs.push(args.map(String).join(" "));
   try {
-    const result = spawnSync(process.execPath, [path.join(ROOT, "tools", "build-site.js")], { cwd: ROOT, encoding: "utf8" });
-    if (result.status !== 0) fail((result.stderr || result.stdout || "生成页面失败").trim().slice(0, 800), 500);
-    return { ok: true, log: (result.stdout || "").trim() };
+    siteBuild.build();
+    return { ok: true, log: logs.join("\n").trim() };
+  } catch (error) {
+    fail(String(error && error.message ? error.message : error).slice(0, 800), 500);
   } finally {
+    console.log = write;
     if (before) fs.writeFileSync(sitemap, before);
   }
 }
@@ -929,8 +943,18 @@ function serveSiteFile(res, rel, headOnly) {
   res.end(headOnly ? undefined : body);
 }
 
+function openBrowser(url) {
+  if (process.env.ECE_NO_BROWSER === "1") return;
+  let child;
+  if (process.platform === "win32") child = spawn("cmd", ["/c", "start", "", url], { detached: true, stdio: "ignore", windowsHide: true });
+  else if (process.platform === "darwin") child = spawn("open", [url], { detached: true, stdio: "ignore" });
+  else child = spawn("xdg-open", [url], { detached: true, stdio: "ignore" });
+  child.on("error", () => {});
+  child.unref();
+}
+
 function serveApp(res) {
-  const file = path.join(__dirname, "ece", "app.html");
+  const file = path.join(ROOT, "tools", "ece", "app.html");
   const body = fs.readFileSync(file);
   res.writeHead(200, {
     "Content-Type": "text/html; charset=utf-8",
@@ -964,19 +988,21 @@ function start() {
       .then((data) => sendJson(res, 200, data === undefined ? { ok: true } : data))
       .catch((error) => sendJson(res, error.status || 500, { error: error.message || "出错了" }));
   });
+  const url = `http://127.0.0.1:${PORT}`;
   server.listen(PORT, "127.0.0.1", () => {
-    console.log(`ece  http://127.0.0.1:${PORT}`);
-    console.log("管理这个网站。只在这台电脑上打开。按 Ctrl+C 停止。");
+    console.log(`ece  ${url}`);
+    console.log("管理页面已打开。关掉这个窗口，程序就停止。");
+    openBrowser(url);
   });
   server.on("error", (error) => {
-    if (error.code === "EADDRINUSE") console.error(`端口 ${PORT} 已经有程序在用。换一个：ECE_PORT=8788 node tools/ece.js`);
+    if (error.code === "EADDRINUSE") console.error(`端口 ${PORT} 已经有 ece 在运行。关掉那个窗口，或换一个端口后再打开。`);
     else console.error(error.message);
     process.exit(1);
   });
 }
 
 if (process.argv.includes("--help")) {
-  console.log("用法：node tools/ece.js\n然后打开 http://127.0.0.1:8787");
+  console.log("Windows：双击网站文件夹里的 ece.exe。\n终端：node tools/ece.js");
 } else {
   start();
 }

@@ -31,10 +31,17 @@
 const fs = require("fs");
 const path = require("path");
 const crypto = require("crypto");
+const { findRoot } = require("./root");
 const R = require("../site/assets/js/blog-render.js");
 const papersLib = require("./papers");
 
-const ROOT = path.join(__dirname, "..");
+let ROOT;
+try {
+  ROOT = findRoot();
+} catch (error) {
+  console.error(error.message);
+  process.exit(1);
+}
 const SITE = path.join(ROOT, "site");
 const BLOG = path.join(SITE, "blog");
 const NEWS = path.join(SITE, "news");
@@ -1036,4 +1043,5 @@ function build() {
   console.log(`built: ${posts.length} blog post(s), ${news.items.length} news item(s), ${photos.items.length} photo(s)`);
 }
 
-build();
+module.exports = { build };
+if (require.main === module) build();
