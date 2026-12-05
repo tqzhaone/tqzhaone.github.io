@@ -1,0 +1,464 @@
+<!DOCTYPE html>
+<html lang="en" data-lang="en" data-title-en="Phosphor pairs · Tianqi Zhao" data-title-zh="翻牌 · Tianqi Zhao">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>翻牌 · Phosphor pairs</title>
+<meta name="description" content="A memory game in afterglow colours: matched phosphors stay lit, and a miss fades before it goes dark.">
+<meta name="theme-color" content="#05060f">
+<meta name="color-scheme" content="dark">
+<link rel="canonical" href="https://tqzhaone.github.io/playground/memory/">
+<link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://tqzhaone.github.io/playground/memory/">
+<meta property="og:title" content="翻牌 · Phosphor pairs">
+<meta property="og:description" content="Match the phosphors before their afterglow fades.">
+<meta property="og:image" content="https://tqzhaone.github.io/assets/img/play/memory.webp">
+<link rel="stylesheet" href="/assets/css/play.css">
+<script src="/assets/js/play.js"></script>
+<style>
+  .bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px 18px;
+    width: min(560px, 100%);
+    margin: 0 auto 16px;
+  }
+
+  .counters {
+    display: flex;
+    gap: 8px;
+  }
+
+  .counter {
+    display: inline-flex;
+    align-items: baseline;
+    gap: 8px;
+    padding: 6px 14px;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    background: rgba(4, 5, 14, 0.6);
+    font-size: 12.5px;
+  }
+
+  .counter span { color: var(--dim); }
+
+  .counter b {
+    min-width: 1.6em;
+    color: var(--moon);
+    font-size: 20px;
+    font-weight: 500;
+    text-align: right;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .boardwrap { width: min(560px, 100%); margin: 0 auto; }
+
+  .board {
+    display: grid;
+    grid-template-columns: repeat(var(--cols), 1fr);
+    gap: 8px;
+    padding: 10px;
+    border: 1px solid var(--line);
+    border-radius: 18px;
+    background: linear-gradient(180deg, #0c0f26, #080a1a);
+  }
+
+  .tile {
+    display: grid;
+    place-items: center;
+    aspect-ratio: 1;
+    width: 100%;
+    padding: 0;
+    border: 0;
+    border-radius: 16px;
+    background:
+      radial-gradient(circle at 50% 42%, rgba(143, 107, 255, 0.45), transparent 58%),
+      linear-gradient(180deg, #2a3160, #191d3c);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12), inset 0 0 0 1px rgba(143, 107, 255, 0.45);
+    color: var(--glow);
+    cursor: pointer;
+  }
+
+  .tile:focus-visible { outline: 2px solid var(--uv); outline-offset: 3px; }
+
+  .tile__inner { display: contents; }
+
+  .tile__back,
+  .tile__face { display: none; }
+
+  .tile::after {
+    content: "";
+    width: 18%;
+    height: 18%;
+    border-radius: 50%;
+    background: #b9a6ff;
+    box-shadow: 0 0 12px #8f6bff;
+  }
+
+  .tile.is-up {
+    background: #101426;
+    box-shadow: inset 0 0 0 1px var(--glow), 0 0 16px var(--glow);
+  }
+
+  .tile.is-up::after { display: none; }
+  .tile.is-up .tile__face { display: block; width: 48%; height: 48%; }
+
+  .tile__face svg { width: 100%; height: 100%; }
+
+  .tile.is-matched .tile__face {
+    box-shadow: inset 0 0 0 1px var(--glow), 0 0 22px var(--glow);
+  }
+
+  .tile.is-cooling .tile__face { animation: dim var(--fade) linear forwards; }
+
+  @keyframes dim {
+    to { opacity: 0.28; filter: saturate(0.4); }
+  }
+
+  .tile.is-matched { cursor: default; }
+
+  .help {
+    max-width: 62ch;
+    margin: 18px auto 0;
+    color: var(--dim);
+    font-size: 13px;
+    text-align: center;
+  }
+
+  @media (max-width: 560px) {
+    .board { gap: 6px; padding: 8px; }
+    .bar { justify-content: center; }
+  }
+</style>
+</head>
+<body class="is-doc">
+<a class="backhome glass" href="/playground/"><span aria-hidden="true">←</span><span data-l="zh">趣味</span><span data-l="en">Playground</span></a>
+<div class="hud hud--plain glass"><button class="pill" type="button" data-langswitch><span data-l="zh">EN</span><span data-l="en">中文</span></button></div>
+
+<main class="column">
+  <header class="pagetitle">
+    <h1><span data-l="zh">翻牌</span><span data-l="en">Phosphor pairs</span></h1>
+    <p data-l="zh">配上的一对会一直亮着。没配上的还留着余辉，暗下去之前还能再看一眼。</p>
+    <p data-l="en">A match stays lit. A miss keeps its afterglow for a moment, so you can still catch it before it goes dark.</p>
+  </header>
+
+  <div class="bar">
+    <div class="segmented" role="group" aria-label="难度 / Level">
+      <button class="pill" type="button" data-level="0" aria-pressed="true"><span data-l="zh">4 × 3</span><span data-l="en">4 × 3</span></button>
+      <button class="pill" type="button" data-level="1" aria-pressed="false"><span data-l="zh">4 × 4</span><span data-l="en">4 × 4</span></button>
+      <button class="pill" type="button" data-level="2" aria-pressed="false"><span data-l="zh">6 × 4</span><span data-l="en">6 × 4</span></button>
+    </div>
+    <div class="counters">
+      <span class="counter"><span data-l="zh">步数</span><span data-l="en">Moves</span><b id="moves">0</b></span>
+      <span class="counter"><span data-l="zh">用时</span><span data-l="en">Time</span><b id="time">0</b></span>
+      <span class="counter"><span data-l="zh">最少步数</span><span data-l="en">Best</span><b id="best">—</b></span>
+    </div>
+    <button class="pill" type="button" id="restart"><span data-l="zh">新局</span><span data-l="en">New game</span></button>
+  </div>
+
+  <div class="boardwrap"><div class="board" id="board" style="--cols:4; --fade:1500ms" role="group" aria-label="翻牌 / Pairs"></div></div>
+  <p class="help"><span data-l="zh">点两张牌。方向键移动，回车或空格翻开。板子越大，余辉越短。</span><span data-l="en">Open two tiles. Arrow keys move, Enter or Space flips. Bigger boards, shorter afterglow.</span></p>
+</main>
+
+<div class="overlay" id="overlay" hidden>
+  <div class="card glass" role="dialog" aria-modal="true" aria-labelledby="cardTitle"><div id="cardBody"></div></div>
+</div>
+<p class="sr-only" aria-live="polite" id="live"></p>
+<noscript><p style="text-align:center">这个小游戏需要 JavaScript。 / This game needs JavaScript.</p></noscript>
+<script>
+(() => {
+  "use strict";
+
+  const LEVELS = [
+    { cols: 4, rows: 3, fade: 1500 },
+    { cols: 4, rows: 4, fade: 1100 },
+    { cols: 6, rows: 4, fade: 750 },
+  ];
+  const ICONS = [
+    { zh: "加号", en: "plus", d: "M8 16h16M16 8v16" },
+    { zh: "叉", en: "cross", d: "M9 9l14 14M23 9L9 23" },
+    { zh: "圆", en: "circle", d: "M16 7a9 9 0 1 0 0.01 0" },
+    { zh: "三角", en: "triangle", d: "M16 6 L27 26 H5 Z" },
+    { zh: "方块", en: "square", d: "M8 8h16v16H8z" },
+    { zh: "菱形", en: "diamond", d: "M16 5 L27 16 L16 27 L5 16 Z" },
+    { zh: "星", en: "star", d: "M16 5l2.8 7.2H26l-5.8 4.4 2.2 7.2L16 19.6 9.6 23.8l2.2-7.2L6 12.2h7.2z" },
+    { zh: "月亮", en: "moon", d: "M20 6a10 10 0 1 0 6 16A8 8 0 0 1 20 6z" },
+    { zh: "水滴", en: "drop", d: "M16 5s8 9 8 14a8 8 0 0 1-16 0c0-5 8-14 8-14z" },
+    { zh: "闪电", en: "bolt", d: "M18 4 L8 18h8l-2 10 12-16h-8z" },
+    { zh: "心", en: "heart", d: "M16 26s-9-6.2-9-12a5 5 0 0 1 9-3 5 5 0 0 1 9 3c0 5.8-9 12-9 12z" },
+    { zh: "波浪", en: "wave", d: "M5 20c3-6 6-6 9 0s6 6 9 0 6-6 4 0" },
+  ];
+
+  const $ = (id) => document.getElementById(id);
+  const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const poster = new URLSearchParams(location.search).get("poster") === "1";
+  const board = $("board");
+  const ui = { moves: $("moves"), time: $("time"), best: $("best"), overlay: $("overlay"), cardBody: $("cardBody"), live: $("live") };
+
+  let level = 0;
+  let cards = [];
+  let open = [];
+  let moves = 0;
+  let started = 0;
+  let elapsed = 0;
+  let timer = 0;
+  let closeTimer = 0;
+  let won = false;
+  let focus = 0;
+  let result = null;
+
+  const bestKey = () => "tz-memory-best-" + level;
+  const readBest = () => {
+    const raw = Play.store.get(bestKey(), "");
+    const m = /^(\d+),(\d+)$/.exec(raw);
+    return m ? { moves: +m[1], ms: +m[2] } : null;
+  };
+  const paintBest = () => {
+    const b = readBest();
+    ui.best.textContent = b ? String(b.moves) : "—";
+  };
+
+  function shuffle(list) {
+    for (let i = list.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [list[i], list[j]] = [list[j], list[i]];
+    }
+    return list;
+  }
+
+  function svg(icon) {
+    return `<svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="${icon.d}"></path></svg>`;
+  }
+
+  function label(card) {
+    if (!(card.up || card.matched)) return Play.t({ zh: "未翻开", en: "Face down" });
+    return Play.t(ICONS[card.icon]);
+  }
+
+  function paint() {
+    cards.forEach((card, i) => {
+      const button = board.children[i];
+      button.classList.toggle("is-up", card.up || card.matched);
+      button.classList.toggle("is-matched", card.matched);
+      button.classList.toggle("is-cooling", card.cooling && !card.matched);
+      button.setAttribute("aria-pressed", card.up || card.matched ? "true" : "false");
+      button.setAttribute("aria-label", label(card));
+      button.tabIndex = i === focus ? 0 : -1;
+    });
+    ui.moves.textContent = String(moves);
+    ui.time.textContent = (elapsed / 1000).toFixed(elapsed && elapsed < 10000 ? 1 : 0);
+  }
+
+  function stopClock() {
+    clearInterval(timer);
+    timer = 0;
+  }
+
+  function tick() {
+    if (!started || won) return;
+    elapsed = performance.now() - started;
+    ui.time.textContent = (elapsed / 1000).toFixed(1);
+  }
+
+  function deal() {
+    const spec = LEVELS[level];
+    const n = (spec.cols * spec.rows) / 2;
+    const ids = shuffle(ICONS.map((_, i) => i)).slice(0, n);
+    cards = shuffle(ids.concat(ids)).map((icon) => ({ icon, up: false, matched: false, cooling: false }));
+    result = null;
+    open = [];
+    moves = 0;
+    started = 0;
+    elapsed = 0;
+    won = false;
+    focus = 0;
+    clearTimeout(closeTimer);
+    stopClock();
+    board.style.setProperty("--cols", String(spec.cols));
+    board.style.setProperty("--fade", (reduced ? 280 : spec.fade) + "ms");
+    board.innerHTML = cards.map((card, i) => {
+      const glow = Play.rgba(Play.lut(card.icon / (ICONS.length - 1)), 1);
+      return `<button class="tile" type="button" data-i="${i}" style="--glow:${glow}" tabindex="${i === 0 ? 0 : -1}">
+        <span class="tile__inner"><span class="tile__back"></span><span class="tile__face">${svg(ICONS[card.icon])}</span></span>
+      </button>`;
+    }).join("");
+    if (poster) posterBoard();
+    paintBest();
+    paint();
+    hideCard();
+  }
+
+  function posterBoard() {
+    const seen = new Map();
+    cards.forEach((card, i) => {
+      const list = seen.get(card.icon) || [];
+      list.push(i);
+      seen.set(card.icon, list);
+    });
+    let shown = 0;
+    seen.forEach((pair) => {
+      if (shown < 3 && pair.length === 2) {
+        cards[pair[0]].matched = cards[pair[1]].matched = true;
+        cards[pair[0]].up = cards[pair[1]].up = true;
+        shown++;
+      }
+    });
+    const hidden = cards.findIndex((card) => !card.up);
+    const hidden2 = cards.findIndex((card, i) => !card.up && i !== hidden);
+    if (hidden >= 0) cards[hidden].up = true;
+    if (hidden2 >= 0) {
+      cards[hidden2].up = true;
+      cards[hidden].cooling = cards[hidden2].cooling = true;
+    }
+    moves = 7;
+    elapsed = 18400;
+  }
+
+  function closePair(a, b) {
+    if (!cards[a] || cards[a].matched || cards[b].matched) return;
+    if (open[0] !== a || open[1] !== b) return;
+    cards[a].up = cards[b].up = false;
+    cards[a].cooling = cards[b].cooling = false;
+    open = [];
+    paint();
+  }
+
+  function armClose() {
+    clearTimeout(closeTimer);
+    const [a, b] = open;
+    const wait = reduced ? 280 : LEVELS[level].fade;
+    cards[a].cooling = cards[b].cooling = true;
+    paint();
+    closeTimer = setTimeout(() => closePair(a, b), wait);
+  }
+
+  function settleOpen() {
+    if (open.length < 2) return;
+    clearTimeout(closeTimer);
+    const [a, b] = open;
+    if (!cards[a].matched) closePair(a, b);
+  }
+
+  function flip(i) {
+    if (won || i < 0 || i >= cards.length) return;
+    const card = cards[i];
+    if (card.matched || card.up) return;
+    if (open.length === 2) settleOpen();
+    if (!started) {
+      started = performance.now();
+      timer = setInterval(tick, 100);
+    }
+    card.up = true;
+    open.push(i);
+    paint();
+    if (open.length < 2) return;
+    moves++;
+    const [a, b] = open;
+    if (cards[a].icon === cards[b].icon) {
+      cards[a].matched = cards[b].matched = true;
+      cards[a].cooling = cards[b].cooling = false;
+      open = [];
+      ui.live.textContent = Play.t({ zh: "配对成功", en: "Matched" });
+      paint();
+      if (cards.every((c) => c.matched)) win();
+    } else {
+      ui.live.textContent = Play.t({ zh: "没有配上", en: "Not a pair" });
+      armClose();
+      paint();
+    }
+  }
+
+  function win() {
+    if (!result) {
+      won = true;
+      stopClock();
+      elapsed = started ? performance.now() - started : elapsed;
+      const prev = readBest();
+      const better = !prev || moves < prev.moves || (moves === prev.moves && elapsed < prev.ms);
+      if (better && !poster) Play.store.set(bestKey(), moves + "," + Math.round(elapsed));
+      result = { better, moves, elapsed };
+    }
+    const better = result.better;
+    moves = result.moves;
+    elapsed = result.elapsed;
+    paintBest();
+    paint();
+    ui.live.textContent = Play.t({ zh: "全部配上了", en: "All pairs found" });
+    const best = readBest();
+    ui.cardBody.innerHTML = `<h2 id="cardTitle">${Play.t({ zh: "全部亮了", en: "All lit" })}</h2>
+      <div class="stats">
+        <div><span>${Play.t({ zh: "步数", en: "Moves" })}</span><b>${moves}</b></div>
+        <div><span>${Play.t({ zh: "用时", en: "Time" })}</span><b>${(elapsed / 1000).toFixed(1)} s</b></div>
+        <div><span>${Play.t({ zh: "最少步数", en: "Best" })}</span><b class="${better ? "is-new" : ""}">${best ? best.moves : "—"}</b></div>
+      </div>
+      ${better ? `<p class="is-new">${Play.t({ zh: "新纪录", en: "New best" })}</p>` : ""}
+      <div class="actions"><button class="btn btn--primary" type="button" data-act="new">${Play.t({ zh: "再来一局", en: "Play again" })}</button></div>`;
+    ui.overlay.hidden = false;
+    ui.cardBody.querySelector("button").focus({ preventScroll: true });
+  }
+
+  function hideCard() {
+    ui.overlay.hidden = true;
+  }
+
+  function focusTile(i) {
+    focus = i;
+    const button = board.children[i];
+    if (!button) return;
+    cards.forEach((_, k) => { board.children[k].tabIndex = k === i ? 0 : -1; });
+    button.focus();
+  }
+
+  board.addEventListener("click", (ev) => {
+    const button = ev.target.closest(".tile");
+    if (!button) return;
+    focus = Number(button.dataset.i);
+    flip(focus);
+  });
+
+  board.addEventListener("keydown", (ev) => {
+    const button = ev.target.closest(".tile");
+    if (!button) return;
+    const i = Number(button.dataset.i);
+    const cols = LEVELS[level].cols;
+    const rows = LEVELS[level].rows;
+    const x = i % cols;
+    const y = Math.floor(i / cols);
+    const go = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1] }[ev.key];
+    if (go) {
+      ev.preventDefault();
+      const nx = Math.max(0, Math.min(cols - 1, x + go[0]));
+      const ny = Math.max(0, Math.min(rows - 1, y + go[1]));
+      focusTile(ny * cols + nx);
+    } else if (ev.key === "Enter" || ev.key === " ") {
+      ev.preventDefault();
+      flip(i);
+    }
+  });
+
+  document.querySelectorAll("[data-level]").forEach((button) => {
+    button.addEventListener("click", () => {
+      level = Number(button.dataset.level);
+      document.querySelectorAll("[data-level]").forEach((b) => b.setAttribute("aria-pressed", b === button ? "true" : "false"));
+      deal();
+    });
+  });
+  $("restart").addEventListener("click", () => deal());
+  ui.cardBody.addEventListener("click", (ev) => {
+    if (ev.target.closest("[data-act='new']")) deal();
+  });
+  ui.overlay.addEventListener("click", (ev) => { if (ev.target === ui.overlay) hideCard(); });
+  Play.onLang(() => {
+    paint();
+    if (won && !ui.overlay.hidden) win();
+  });
+
+  deal();
+})();
+</script>
+</body>
+</html>
