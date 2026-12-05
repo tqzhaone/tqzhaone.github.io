@@ -18,7 +18,7 @@
     const theme = choice || "dark";
     root.dataset.theme = theme;
     const chrome = document.querySelector('meta[name="theme-color"]');
-    if (chrome) chrome.content = theme === "light" ? "#f6f8fa" : "#07091a";
+    if (chrome) chrome.content = theme === "light" ? "#f6f8fa" : (chrome.dataset.dark || "#07091a");
     if (!button) return;
     const zh = root.dataset.lang === "zh";
     const label = theme === "dark"
