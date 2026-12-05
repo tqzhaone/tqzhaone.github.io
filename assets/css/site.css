@@ -931,7 +931,7 @@ h4 {
 .chamber {
   --mountain-height: clamp(290px, 74vh, 940px);
   --mountain-height: clamp(290px, 74svh, 940px);
-  --mountain-veil: rgba(7, 9, 26, .62);
+  --mountain-veil: rgba(5, 14, 44, .82);
   position: relative;
   display: grid;
   align-items: end;
@@ -949,7 +949,7 @@ h4 {
   z-index: -3;
   inset: 0 0 auto;
   height: var(--mountain-height);
-  --foothill-fade: linear-gradient(to bottom, #000 55%, rgba(0,0,0,.88) 64%, rgba(0,0,0,.38) 75%, rgba(0,0,0,.10) 84%, transparent 99%);
+  --foothill-fade: linear-gradient(to bottom, #000 55%, rgba(0,0,0,.92) 65%, rgba(0,0,0,.51) 77%, rgba(0,0,0,.19) 85%, transparent 99%);
   -webkit-mask-image: var(--foothill-fade);
   mask-image: var(--foothill-fade);
   pointer-events: none;
@@ -962,7 +962,7 @@ h4 {
   height: 100%;
   object-fit: cover;
   object-position: 48% 50%;
-  filter: url("#mountain-night");
+  filter: url("#mountain-dusk");
 }
 
 .chamber::before {
