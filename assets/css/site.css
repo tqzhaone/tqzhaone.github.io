@@ -931,7 +931,7 @@ h4 {
 .chamber {
   --mountain-height: clamp(290px, 74vh, 940px);
   --mountain-height: clamp(290px, 74svh, 940px);
-  --mountain-veil: rgba(5, 14, 44, .82);
+  --mountain-veil: rgba(21, 52, 82, .84);
   position: relative;
   display: grid;
   align-items: end;
@@ -971,7 +971,7 @@ h4 {
   z-index: -2;
   inset: 0 0 auto;
   height: var(--mountain-height);
-  background: linear-gradient(to bottom, var(--mountain-veil), transparent 44%);
+  background: linear-gradient(to bottom, var(--mountain-veil), rgba(28,61,90,.53) 54px, transparent 155px);
   pointer-events: none;
 }
 
@@ -1013,7 +1013,7 @@ h4 {
   filter: brightness(var(--weather-light, 1)) brightness(var(--night-light, 1)) contrast(var(--weather-contrast, 1));
   transition: filter 1.6s ease;
 }
-.chamber[data-sky~="night"] { --night-light: .83; }
+.chamber[data-sky~="night"] { --night-light: .96; }
 .chamber[data-sky~="overcast"] { --weather-light: .92; --weather-contrast: .93; }
 .chamber[data-sky~="fog"] { --weather-contrast: .80; }
 .chamber[data-sky~="rain"] { --weather-light: .89; --weather-contrast: .94; }

@@ -1,5 +1,17 @@
 :root[data-theme="dark"] { color-scheme: dark; }
 
+.home[data-theme="dark"] {
+  --night: #233e56;
+  --moon: #f5f5ef;
+  --haze: #d6e3ec;
+  --dim: #b9cddd;
+}
+.home[data-theme="dark"] .chamber {
+  background-image: linear-gradient(172deg, #739bb6 12%, #5a8099 47%, #3b6078 72%, var(--night) 100%);
+}
+.home[data-theme="dark"] .chamber[data-sky~="storm"] { --weather-light: .90; }
+.home[data-theme="dark"] .topbar--home.is-solid { background: rgba(35,62,86,.95); }
+
 :root[data-theme="light"] {
   color-scheme: light;
   --chamber: #f6f8fa;
