@@ -929,6 +929,9 @@ h4 {
 /* Opening screen: the imaging chamber --------------------------------------------------------------- */
 
 .chamber {
+  --mountain-height: clamp(290px, 74vh, 940px);
+  --mountain-height: clamp(290px, 74svh, 940px);
+  --mountain-veil: rgba(7, 9, 26, .62);
   position: relative;
   display: grid;
   align-items: end;
@@ -940,48 +943,35 @@ h4 {
   background-color: var(--night);
 }
 
-/* The owner's photograph of snow mountains under the sky fills the top of the chamber at its own
-   3:1 shape: 58% of the screen tall, or the full width of the screen if that is taller. It is an
-   <img> in a <picture>, so browsers that read AVIF take the smaller AVIF file and the rest the WebP.
-   Over it (.chamber::before), under the snow (which ends about 62% of the way down the photo), it
-   fades through the plain and the forest into the page's own night blue, so the opening screen runs
-   on into the sections below without an edge, and the name and the lines under it sit there, clear
-   of the snow: see the top padding of .chamber__content. The top is darkened for the menu. The
-   excitation canvas is screen-blended over all of it, so the canvas's black adds nothing and only
-   the glow shows. */
+/* The peaks occupy the middle of the original panorama. Fade only the foothills into the page. */
 .chamber__photo {
   position: absolute;
   z-index: -3;
-  top: 0;
-  left: 50%;
-  height: max(58vh, 34vw);
-  height: max(58svh, 34vw);
-  transform: translateX(-50%);
+  inset: 0 0 auto;
+  height: var(--mountain-height);
+  --foothill-fade: linear-gradient(to bottom, #000 55%, rgba(0,0,0,.88) 64%, rgba(0,0,0,.38) 75%, rgba(0,0,0,.10) 84%, transparent 99%);
+  -webkit-mask-image: var(--foothill-fade);
+  mask-image: var(--foothill-fade);
   pointer-events: none;
   user-select: none;
 }
 
 .chamber__photo img {
   display: block;
-  width: auto;
-  max-width: none;
+  width: 100%;
   height: 100%;
+  object-fit: cover;
+  object-position: 48% 50%;
+  filter: url("#mountain-night");
 }
 
 .chamber::before {
   content: "";
   position: absolute;
   z-index: -2;
-  inset: 0;
-  background-image:
-    linear-gradient(180deg, rgba(0, 0, 0, 0.55), rgba(0, 0, 0, 0) 170px),
-    linear-gradient(180deg, rgba(7, 9, 26, 0) 50%, rgba(7, 9, 26, 0.5) 66%, rgba(7, 9, 26, 0.86) 84%, var(--night) 97%);
-  background-repeat: no-repeat;
-  background-position: 0 0, 50% 0;
-  /* The fade runs 3px past the photo, so a photo height in fractions of a pixel never leaves a
-     sliver of its bottom row showing under the black. */
-  background-size: 100% 100%, 100% calc(max(58vh, 34vw) + 3px);
-  background-size: 100% 100%, 100% calc(max(58svh, 34vw) + 3px);
+  inset: 0 0 auto;
+  height: var(--mountain-height);
+  background: linear-gradient(to bottom, var(--mountain-veil), transparent 44%);
   pointer-events: none;
 }
 
@@ -1018,23 +1008,35 @@ h4 {
   pointer-events: none;
 }
 
-.chamber__photo img {
+/* Weather adjusts the print's exposure separately from its highlights and shadows. */
+.chamber[data-sky] .chamber__photo {
+  filter: brightness(var(--weather-light, 1)) brightness(var(--night-light, 1)) contrast(var(--weather-contrast, 1));
   transition: filter 1.6s ease;
 }
+.chamber[data-sky~="night"] { --night-light: .83; }
+.chamber[data-sky~="overcast"] { --weather-light: .92; --weather-contrast: .93; }
+.chamber[data-sky~="fog"] { --weather-contrast: .80; }
+.chamber[data-sky~="rain"] { --weather-light: .89; --weather-contrast: .94; }
+.chamber[data-sky~="snow"] { --weather-light: 1.04; --weather-contrast: .91; }
+.chamber[data-sky~="storm"] { --weather-light: .79; }
 
-.chamber.is-flash .chamber__photo img {
-  filter: brightness(1.35) contrast(1.05) !important;
+.chamber[data-sky].is-flash .chamber__photo {
+  filter: brightness(1.18);
   transition: none;
 }
 
 .chamber__content {
   position: relative;
   max-width: 100%;
-  /* Starts 70% of the way down the photo (see .chamber), below its snow line, so the name never
-     sits on the snow. On a short screen the chamber grows rather than letting them overlap. */
-  padding: calc(max(58vh, 34vw) * 0.7) var(--gutter) clamp(40px, 9vh, 96px);
-  padding-top: calc(max(58svh, 34vw) * 0.7);
+  padding: calc(var(--mountain-height) * .78) var(--gutter) clamp(40px, 9vh, 96px);
   pointer-events: none;
+}
+
+@media (max-width: 600px) and (orientation: portrait) {
+  .chamber {
+    --mountain-height: clamp(340px, 55svh, 520px);
+    min-height: clamp(540px, 82svh, 780px);
+  }
 }
 
 .name {

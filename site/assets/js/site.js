@@ -51,7 +51,7 @@
   const menuButton = document.querySelector("[data-menu]");
 
   function updateTopbar() {
-    topbar.classList.toggle("is-solid", chamber.getBoundingClientRect().bottom < topbar.offsetHeight + 8);
+    topbar.classList.toggle("is-solid", window.scrollY > 24);
   }
 
   let scrollQueued = false;
