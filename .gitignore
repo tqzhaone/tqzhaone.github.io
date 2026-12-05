@@ -16,3 +16,7 @@ site/publications/index.html
 
 # Fetched by tools/citations.js on every deploy (see README)
 site/publications/citations.json
+
+# Local Windows program from tools/build-exe.js. Not published.
+/ZTQ.exe
+/ece.exe

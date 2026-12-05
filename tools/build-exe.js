@@ -4,8 +4,8 @@
  *
  *   node tools/build-exe.js
  *
- * The exe is written to the repository root. It needs the site folder beside
- * it, so it stays in this repository.
+ * The exe is written to the repository root, beside site/ and tools/.
+ * It stays on this computer and is not committed.
  */
 "use strict";
 
