@@ -1,0 +1,485 @@
+<!DOCTYPE html>
+<html lang="en" data-lang="en" data-title-en="Afterglow breakout · Tianqi Zhao" data-title-zh="打砖块 · Tianqi Zhao">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>打砖块 · Afterglow breakout</title>
+<meta name="description" content="Breakout in afterglow colours: the ball leaves a cooling trail, and the bricks higher up are worth more.">
+<meta name="theme-color" content="#05060f">
+<meta name="color-scheme" content="dark">
+<link rel="canonical" href="https://tqzhaone.github.io/playground/breakout/">
+<link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://tqzhaone.github.io/playground/breakout/">
+<meta property="og:title" content="打砖块 · Afterglow breakout">
+<meta property="og:description" content="Clear the phosphor bricks. The ball leaves a cooling trail.">
+<meta property="og:image" content="https://tqzhaone.github.io/assets/img/play/breakout.webp">
+<link rel="stylesheet" href="/assets/css/play.css">
+<script src="/assets/js/play.js"></script>
+<style>
+  canvas {
+    position: fixed;
+    inset: 0;
+    z-index: 1;
+    width: 100%;
+    height: 100%;
+    touch-action: none;
+    cursor: none;
+  }
+
+  .hud .lives {
+    display: inline-flex;
+    gap: 5px;
+    align-items: center;
+  }
+
+  .lives i {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--line-strong);
+  }
+
+  .lives i.is-on {
+    background: var(--phosphor);
+    box-shadow: 0 0 8px var(--phosphor);
+  }
+</style>
+</head>
+<body class="is-stage">
+<a class="backhome glass" href="/playground/"><span aria-hidden="true">←</span><span data-l="zh">趣味</span><span data-l="en">Playground</span></a>
+<header class="pagetitle">
+  <h1><span data-l="zh">打砖块</span><span data-l="en">Afterglow breakout</span></h1>
+  <p data-l="zh">球留下一条会冷却的光迹。越上面的砖越亮，分也越高。</p>
+  <p data-l="en">The ball leaves a trail that cools. Higher bricks glow hotter and score more.</p>
+</header>
+<div class="hud glass">
+  <span class="hud__item"><span class="hud__k" data-l="zh">得分</span><span class="hud__k" data-l="en">Score</span><b class="hud__v" id="score">0</b></span>
+  <span class="hud__item"><span class="hud__k" data-l="zh">关</span><span class="hud__k" data-l="en">Level</span><b class="hud__v" id="level">1</b></span>
+  <span class="hud__item lives" id="lives" aria-label="Lives"></span>
+  <span class="hud__item"><span class="hud__k" data-l="zh">最高</span><span class="hud__k" data-l="en">Best</span><b class="hud__v" id="best">0</b></span>
+  <button class="pill" type="button" id="launch"><span data-l="zh">发射</span><span data-l="en">Launch</span></button>
+  <button class="pill" type="button" id="pause"><span data-l="zh">暂停</span><span data-l="en">Pause</span></button>
+  <button class="pill" type="button" data-langswitch><span data-l="zh">EN</span><span data-l="en">中文</span></button>
+</div>
+<canvas id="board" aria-label="打砖块 / Breakout"></canvas>
+<div class="overlay" id="overlay" hidden>
+  <div class="card glass" role="dialog" aria-modal="true" aria-labelledby="cardTitle"><div id="cardBody"></div></div>
+</div>
+<p class="sr-only" aria-live="polite" id="live"></p>
+<noscript><p style="position:fixed;left:0;right:0;top:46%;text-align:center">这个小游戏需要 JavaScript。 / This game needs JavaScript.</p></noscript>
+<script>
+(() => {
+  "use strict";
+
+  const $ = (id) => document.getElementById(id);
+  const cv = $("board");
+  const ctx = cv.getContext("2d");
+  const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const poster = new URLSearchParams(location.search).get("poster") === "1";
+  const BEST_KEY = "tz-breakout-best";
+  const COLS = 10;
+  const ui = { score: $("score"), level: $("level"), lives: $("lives"), best: $("best"), launch: $("launch"), pause: $("pause"), overlay: $("overlay"), cardBody: $("cardBody"), live: $("live") };
+
+  let W = 1;
+  let H = 1;
+  let dpr = 1;
+  let mode = "hold"; // hold | play | pause | over
+  let level = 1;
+  let score = 0;
+  let lives = 3;
+  let best = Number(Play.store.get(BEST_KEY, 0)) || 0;
+  let bricks = [];
+  let sparks = [];
+  let trail = [];
+  let paddle = { x: 0, w: 120, h: 12, y: 0 };
+  let ball = { x: 0, y: 0, vx: 0, vy: 0, r: 7, prevX: 0, prevY: 0 };
+  let last = 0;
+  const keys = new Set();
+
+  function rgb(v, a) {
+    return Play.rgba(Play.lut(v), a);
+  }
+
+  function rowsFor(n) {
+    return Math.min(3 + n, 8);
+  }
+
+  function metrics() {
+    const rows = rowsFor(level);
+    const gap = Math.max(4, Math.min(7, W * 0.008));
+    const side = Math.max(18, Math.min(48, W * 0.05));
+    const top = W < 760 ? 104 : 196;
+    const bw = (W - side * 2 - gap * (COLS - 1)) / COLS;
+    const room = Math.max(120, H * 0.42 - top);
+    const bh = Math.max(14, Math.min(24, (room - gap * (rows - 1)) / rows));
+    return { rows, gap, side, top, bw, bh };
+  }
+
+  function makeBricks(keep) {
+    const m = metrics();
+    const prev = keep ? bricks : [];
+    const next = [];
+    for (let r = 0; r < m.rows; r++) {
+      for (let c = 0; c < COLS; c++) {
+        const old = prev.find((b) => b.c === c && b.r === r);
+        next.push({
+          c, r,
+          alive: old ? old.alive : true,
+          hue: m.rows === 1 ? 1 : 1 - r / (m.rows - 1),
+          score: (m.rows - r) * 10,
+        });
+      }
+    }
+    bricks = next;
+  }
+
+  function rect(b) {
+    const m = metrics();
+    return {
+      x: m.side + b.c * (m.bw + m.gap),
+      y: m.top + b.r * (m.bh + m.gap),
+      w: m.bw,
+      h: m.bh,
+    };
+  }
+
+  function placePaddle(x) {
+    const m = metrics();
+    paddle.w = Math.max(72, 148 - (level - 1) * 10);
+    paddle.h = 12;
+    paddle.y = H - Math.max(36, Math.min(64, H * 0.07));
+    const max = W - paddle.w - 8;
+    paddle.x = Math.max(8, Math.min(max, x));
+    if (mode === "hold") {
+      ball.x = paddle.x + paddle.w / 2;
+      ball.y = paddle.y - ball.r - 2;
+      ball.vx = 0;
+      ball.vy = 0;
+    }
+  }
+
+  function resize() {
+    dpr = Math.min(devicePixelRatio || 1, 2);
+    W = window.innerWidth;
+    H = window.innerHeight;
+    cv.width = Math.max(1, Math.floor(W * dpr));
+    cv.height = Math.max(1, Math.floor(H * dpr));
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    if (!bricks.length) makeBricks(false);
+    else makeBricks(true);
+    placePaddle(paddle.x || (W - paddle.w) / 2);
+  }
+
+  function speed() {
+    return 280 + (level - 1) * 36;
+  }
+
+  function launch() {
+    if (mode !== "hold" || ui.overlay.hidden === false) return;
+    const s = speed();
+    ball.vx = s * 0.34;
+    ball.vy = -s * 0.94;
+    mode = "play";
+    syncHud();
+  }
+
+  function miss() {
+    lives -= 1;
+    trail = [];
+    ui.live.textContent = Play.t({ zh: "掉下去了", en: "The ball dropped" });
+    if (lives <= 0) return gameOver();
+    mode = "hold";
+    placePaddle(paddle.x);
+    syncHud();
+  }
+
+  function cleared() {
+    level += 1;
+    mode = "hold";
+    makeBricks(false);
+    placePaddle((W - paddle.w) / 2);
+    ui.live.textContent = Play.t({ zh: "这一关清完了", en: "Level cleared" });
+    syncHud();
+  }
+
+  function gameOver() {
+    mode = "over";
+    const isBest = score > best && score > 0;
+    if (isBest && !poster) {
+      best = score;
+      Play.store.set(BEST_KEY, best);
+    }
+    syncHud();
+    ui.live.textContent = Play.t({ zh: "游戏结束", en: "Game over" });
+    ui.cardBody.innerHTML = `<h2 id="cardTitle">${Play.t({ zh: "砖还在", en: "Bricks remain" })}</h2>
+      <div class="stats">
+        <div><span>${Play.t({ zh: "得分", en: "Score" })}</span><b>${score}</b></div>
+        <div><span>${Play.t({ zh: "关", en: "Level" })}</span><b>${level}</b></div>
+        <div><span>${Play.t({ zh: "最高", en: "Best" })}</span><b class="${isBest ? "is-new" : ""}">${best}</b></div>
+      </div>
+      ${isBest ? `<p class="is-new">${Play.t({ zh: "新纪录", en: "New best" })}</p>` : ""}
+      <div class="actions"><button class="btn btn--primary" type="button" data-act="new">${Play.t({ zh: "再来一局", en: "Play again" })}</button></div>`;
+    ui.overlay.hidden = false;
+    ui.cardBody.querySelector("button").focus({ preventScroll: true });
+  }
+
+  function reset() {
+    level = 1;
+    score = 0;
+    lives = 3;
+    sparks = [];
+    trail = [];
+    mode = "hold";
+    ui.overlay.hidden = true;
+    makeBricks(false);
+    placePaddle((W - paddle.w) / 2);
+    syncHud();
+  }
+
+  function syncHud() {
+    ui.score.textContent = String(score);
+    ui.level.textContent = String(level);
+    ui.best.textContent = String(Math.max(best, score));
+    ui.lives.innerHTML = [0, 1, 2].map((i) => `<i class="${i < lives ? "is-on" : ""}"></i>`).join("");
+    ui.launch.hidden = mode !== "hold";
+    ui.pause.hidden = mode === "over";
+    ui.pause.setAttribute("aria-pressed", mode === "pause" ? "true" : "false");
+    ui.pause.querySelector("[data-l='zh']").textContent = mode === "pause" ? "继续" : "暂停";
+    ui.pause.querySelector("[data-l='en']").textContent = mode === "pause" ? "Resume" : "Pause";
+  }
+
+  function togglePause() {
+    if (mode === "play") mode = "pause";
+    else if (mode === "pause") mode = "play";
+    syncHud();
+  }
+
+  function hitBrick(b, box) {
+    b.alive = false;
+    score += b.score;
+    const n = reduced ? 0 : 5;
+    for (let i = 0; i < n; i++) {
+      sparks.push({
+        x: box.x + box.w / 2,
+        y: box.y + box.h / 2,
+        vx: (Math.random() - 0.5) * 180,
+        vy: (Math.random() - 0.5) * 180,
+        life: 1,
+        hue: b.hue,
+      });
+    }
+    const fromLeft = ball.prevX < box.x;
+    const fromRight = ball.prevX > box.x + box.w;
+    const fromTop = ball.prevY < box.y;
+    const fromBottom = ball.prevY > box.y + box.h;
+    if ((fromLeft || fromRight) && !(fromTop || fromBottom)) ball.vx *= -1;
+    else if ((fromTop || fromBottom) && !(fromLeft || fromRight)) ball.vy *= -1;
+    else if (fromLeft || fromRight) ball.vx *= -1;
+    else ball.vy *= -1;
+    if (ball.vy > 0 && fromTop) ball.vy *= -1;
+    if (ball.vy < 0 && fromBottom) ball.vy *= -1;
+    syncHud();
+    if (bricks.every((brick) => !brick.alive)) cleared();
+  }
+
+  function overlaps(box) {
+    const nx = Math.max(box.x, Math.min(ball.x, box.x + box.w));
+    const ny = Math.max(box.y, Math.min(ball.y, box.y + box.h));
+    const dx = ball.x - nx;
+    const dy = ball.y - ny;
+    return dx * dx + dy * dy <= ball.r * ball.r;
+  }
+
+  function step(dt) {
+    dt = Math.min(dt, 0.032);
+    if (keys.has("ArrowLeft") || keys.has("a") || keys.has("A")) placePaddle(paddle.x - 460 * dt);
+    if (keys.has("ArrowRight") || keys.has("d") || keys.has("D")) placePaddle(paddle.x + 460 * dt);
+    sparks.forEach((s) => {
+      s.x += s.vx * dt;
+      s.y += s.vy * dt;
+      s.life -= dt * 1.8;
+    });
+    sparks = sparks.filter((s) => s.life > 0);
+    if (mode !== "play") return;
+
+    const sub = Math.max(1, Math.ceil((speed() * dt) / 6));
+    const h = dt / sub;
+    for (let i = 0; i < sub; i++) {
+      ball.prevX = ball.x;
+      ball.prevY = ball.y;
+      ball.x += ball.vx * h;
+      ball.y += ball.vy * h;
+      if (ball.x < ball.r) { ball.x = ball.r; ball.vx = Math.abs(ball.vx); }
+      if (ball.x > W - ball.r) { ball.x = W - ball.r; ball.vx = -Math.abs(ball.vx); }
+      if (ball.y < ball.r + 4) { ball.y = ball.r + 4; ball.vy = Math.abs(ball.vy); }
+      if (ball.vy > 0 && ball.y >= paddle.y - ball.r && ball.prevY <= paddle.y && ball.x >= paddle.x - ball.r && ball.x <= paddle.x + paddle.w + ball.r) {
+        const t = (ball.x - (paddle.x + paddle.w / 2)) / (paddle.w / 2);
+        const s = Math.hypot(ball.vx, ball.vy) || speed();
+        const angle = Math.max(-1.15, Math.min(1.15, t * 1.05));
+        ball.vx = Math.sin(angle) * s;
+        ball.vy = -Math.abs(Math.cos(angle) * s);
+        ball.y = paddle.y - ball.r - 1;
+      }
+      if (ball.y > H + ball.r * 2) { miss(); break; }
+      for (const b of bricks) {
+        if (!b.alive) continue;
+        const box = rect(b);
+        if (overlaps(box)) { hitBrick(b, box); break; }
+      }
+      if (mode !== "play") break;
+    }
+    if (!reduced && mode === "play") {
+      trail.push({ x: ball.x, y: ball.y, life: 1 });
+      if (trail.length > 18) trail.shift();
+    }
+    trail.forEach((p) => { p.life -= dt * 2.4; });
+    trail = trail.filter((p) => p.life > 0);
+  }
+
+  function draw() {
+    ctx.clearRect(0, 0, W, H);
+    const glow = ctx.createRadialGradient(W * 0.5, H * 0.2, 20, W * 0.5, H * 0.45, Math.max(W, H) * 0.7);
+    glow.addColorStop(0, "rgba(36, 48, 120, 0.35)");
+    glow.addColorStop(1, "rgba(5, 6, 15, 0)");
+    ctx.fillStyle = glow;
+    ctx.fillRect(0, 0, W, H);
+
+    bricks.forEach((b) => {
+      if (!b.alive) return;
+      const box = rect(b);
+      ctx.fillStyle = rgb(b.hue, 0.92);
+      ctx.shadowColor = rgb(b.hue, 0.9);
+      ctx.shadowBlur = 12;
+      round(box.x, box.y, box.w, box.h, 5);
+      ctx.fill();
+      ctx.shadowBlur = 0;
+    });
+
+    sparks.forEach((s) => {
+      ctx.fillStyle = rgb(s.hue, s.life);
+      ctx.beginPath();
+      ctx.arc(s.x, s.y, 2.2, 0, Math.PI * 2);
+      ctx.fill();
+    });
+
+    trail.forEach((p) => {
+      ctx.fillStyle = Play.rgba(Play.lut(0.55 + 0.45 * p.life), p.life * 0.7);
+      ctx.beginPath();
+      ctx.arc(p.x, p.y, ball.r * (0.35 + 0.5 * p.life), 0, Math.PI * 2);
+      ctx.fill();
+    });
+
+    ctx.shadowColor = "rgba(116, 247, 190, 0.85)";
+    ctx.shadowBlur = 16;
+    ctx.fillStyle = "#d9fff0";
+    round(paddle.x, paddle.y, paddle.w, paddle.h, 6);
+    ctx.fill();
+    ctx.shadowBlur = 0;
+
+    ctx.fillStyle = "#fff";
+    ctx.shadowColor = "rgba(255,255,255,0.8)";
+    ctx.shadowBlur = 16;
+    ctx.beginPath();
+    ctx.arc(ball.x, ball.y, ball.r, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.shadowBlur = 0;
+
+    if (mode === "hold") {
+      ctx.fillStyle = "rgba(205, 210, 228, 0.82)";
+      ctx.font = "14px Fira Sans, sans-serif";
+      ctx.textAlign = "center";
+      ctx.fillText(Play.t({ zh: "点击、空格或「发射」", en: "Click, Space, or Launch" }), W / 2, paddle.y - 28);
+    } else if (mode === "pause") {
+      ctx.fillStyle = "rgba(236, 239, 247, 0.88)";
+      ctx.font = "28px Cardo, serif";
+      ctx.textAlign = "center";
+      ctx.fillText(Play.t({ zh: "暂停", en: "Paused" }), W / 2, H * 0.62);
+    }
+  }
+
+  function round(x, y, w, h, r) {
+    ctx.beginPath();
+    ctx.moveTo(x + r, y);
+    ctx.arcTo(x + w, y, x + w, y + h, r);
+    ctx.arcTo(x + w, y + h, x, y + h, r);
+    ctx.arcTo(x, y + h, x, y, r);
+    ctx.arcTo(x, y, x + w, y, r);
+    ctx.closePath();
+  }
+
+  function frame(now) {
+    if (!last) last = now;
+    const dt = (now - last) / 1000;
+    last = now;
+    if (!poster) step(dt);
+    draw();
+    if (!poster) requestAnimationFrame(frame);
+  }
+
+  function pointerX(ev) {
+    placePaddle(ev.clientX - paddle.w / 2);
+  }
+
+  cv.addEventListener("pointermove", pointerX);
+  cv.addEventListener("pointerdown", (ev) => {
+    cv.setPointerCapture(ev.pointerId);
+    pointerX(ev);
+    if (mode === "hold") launch();
+    else if (mode === "pause") togglePause();
+  });
+  window.addEventListener("keydown", (ev) => {
+    if (ev.key === " " || ev.key === "Spacebar") {
+      if (!ui.overlay.hidden) return;
+      ev.preventDefault();
+      if (mode === "hold") launch();
+      else if (mode === "pause") togglePause();
+    } else if (ev.key === "p" || ev.key === "P" || ev.key === "Escape") {
+      if (!ui.overlay.hidden) return;
+      ev.preventDefault();
+      togglePause();
+    } else if (ev.key.startsWith("Arrow") || ev.key === "a" || ev.key === "d" || ev.key === "A" || ev.key === "D") {
+      keys.add(ev.key);
+      ev.preventDefault();
+    }
+  });
+  window.addEventListener("keyup", (ev) => keys.delete(ev.key));
+  window.addEventListener("blur", () => keys.clear());
+  document.addEventListener("visibilitychange", () => {
+    if (document.hidden && mode === "play") togglePause();
+  });
+  window.addEventListener("resize", () => {
+    resize();
+    if (poster) draw();
+  });
+  ui.launch.addEventListener("click", launch);
+  ui.pause.addEventListener("click", togglePause);
+  ui.cardBody.addEventListener("click", (ev) => {
+    if (ev.target.closest("[data-act='new']")) reset();
+  });
+  Play.onLang(() => { if (mode === "over") gameOver(); });
+
+  resize();
+  if (poster) {
+    level = 2;
+    score = 240;
+    lives = 2;
+    makeBricks(false);
+    bricks.forEach((b) => { if (b.r === 2 && b.c > 2 && b.c < 7) b.alive = false; });
+    mode = "play";
+    ball.x = W * 0.58;
+    ball.y = H * 0.62;
+    ball.vx = 160;
+    ball.vy = -220;
+    for (let i = 0; i < 12; i++) trail.push({ x: ball.x - i * 10, y: ball.y + i * 7, life: 1 - i / 14 });
+    syncHud();
+    draw();
+  } else {
+    syncHud();
+    requestAnimationFrame(frame);
+  }
+})();
+</script>
+</body>
+</html>
