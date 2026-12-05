@@ -56,10 +56,16 @@
   [data-theme="light"] .nav .nav__menu { background: transparent; box-shadow: none; }
 }
 
-/* Let the snow dissolve into the reading surface while keeping the photograph in colour. */
-[data-theme="light"] .chamber::before {
-  background-image: none, linear-gradient(180deg, transparent 36%, rgba(246,248,250,.24) 52%, rgba(246,248,250,.92) 74%, var(--night) 97%);
+[data-theme="light"] .chamber { --mountain-veil: rgba(246, 248, 250, .78); }
+[data-theme] .topbar--home:not(.is-solid):not(.is-open) {
+  background: transparent;
+  border-bottom-color: transparent;
 }
+[data-theme="light"] .chamber::before {
+  background: linear-gradient(to bottom, var(--night), var(--mountain-veil) 14%, rgba(246,248,250,.28) 32%, transparent 46%);
+}
+[data-theme="light"] .chamber__photo img { filter: url("#mountain-silver"); }
+[data-theme="light"] .chamber[data-sky~="night"] { --night-light: .94; }
 [data-theme="light"] .chamber__canvas,
 [data-theme="light"] .backdrop {
   mix-blend-mode: multiply;

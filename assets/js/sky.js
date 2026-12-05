@@ -34,16 +34,6 @@
     return 0.65;
   }
 
-  /* The photograph's look for each sky: brightness, saturation, contrast. Night darkens it further. */
-  const LOOK = {
-    clear: [1, 1, 1],
-    overcast: [0.84, 0.55, 0.95],
-    fog: [0.94, 0.42, 0.8],
-    rain: [0.72, 0.6, 0.95],
-    snow: [0.96, 0.55, 0.9],
-    storm: [0.58, 0.5, 1],
-  };
-
   /* The line under the hint: [English, as a phrase that fits "It's ___ in Nanjing"; Chinese]. */
   const CAPTION = {
     rain: ["raining", "正在下雨，画面里也在下。"],
@@ -230,9 +220,7 @@
   function apply() {
     if (!weather) return;
     mode = kind(weather.code);
-    const [b, s, c] = LOOK[mode];
     const night = !weather.isDay;
-    photo.style.filter = `brightness(${(b * (night ? 0.45 : 1)).toFixed(3)}) saturate(${(s * (night ? 0.8 : 1)).toFixed(3)}) contrast(${c})`;
     chamber.dataset.sky = (night ? "night " : "") + mode;
     size();
     seed();
