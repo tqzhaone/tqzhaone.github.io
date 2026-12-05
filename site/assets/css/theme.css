@@ -56,15 +56,15 @@
   [data-theme="light"] .nav .nav__menu { background: transparent; box-shadow: none; }
 }
 
-[data-theme="light"] .chamber { --mountain-veil: rgba(246, 248, 250, .78); }
+[data-theme="light"] .chamber { --mountain-veil: rgba(230, 245, 255, .92); }
 [data-theme] .topbar--home:not(.is-solid):not(.is-open) {
   background: transparent;
   border-bottom-color: transparent;
 }
 [data-theme="light"] .chamber::before {
-  background: linear-gradient(to bottom, var(--night), var(--mountain-veil) 14%, rgba(246,248,250,.28) 32%, transparent 46%);
+  background: linear-gradient(to bottom, var(--mountain-veil), rgba(225,244,255,.74) 44px, rgba(203,235,255,.20) 110px, transparent 165px);
 }
-[data-theme="light"] .chamber__photo img { filter: url("#mountain-silver"); }
+[data-theme="light"] .chamber__photo img { filter: contrast(1.035) saturate(1.04); }
 [data-theme="light"] .chamber[data-sky~="night"] { --night-light: .94; }
 [data-theme="light"] .chamber__canvas,
 [data-theme="light"] .backdrop {

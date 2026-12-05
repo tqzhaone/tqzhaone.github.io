@@ -18,8 +18,8 @@
     <meta name="twitter:card" content="summary_large_image">
     <link rel="preload" href="assets/fonts/cardo-400.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="preload" href="assets/fonts/fira-400.woff2" as="font" type="font/woff2" crossorigin>
-    <link rel="stylesheet" href="assets/css/site.css?v=mountain">
-    <link rel="stylesheet" href="assets/css/theme.css?v=mountain">
+    <link rel="stylesheet" href="assets/css/site.css?v=alpenglow">
+    <link rel="stylesheet" href="assets/css/theme.css?v=alpenglow">
     <script src="assets/js/theme.js"></script>
     <script>
       // Playground and Publications used to be sections here; old links go to their pages. (Old links
@@ -98,20 +98,12 @@
       <section class="chamber" id="top" aria-labelledby="name">
         <svg width="0" height="0" aria-hidden="true" focusable="false" style="position:absolute">
           <defs>
-            <filter id="mountain-night" color-interpolation-filters="sRGB" x="0%" y="0%" width="100%" height="100%">
-              <feColorMatrix values=".74 .23 .03 0 0  .74 .23 .03 0 0  .74 .23 .03 0 0  0 0 0 1 0"/>
+            <filter id="mountain-dusk" color-interpolation-filters="sRGB" x="0%" y="0%" width="100%" height="100%">
+              <feColorMatrix values="1 0 0 0 0  .24 .76 0 0 0  .32 0 .68 0 0  0 0 0 1 0"/>
               <feComponentTransfer>
-                <feFuncR type="table" tableValues=".025 .060 .175 .485 .985"/>
-                <feFuncG type="table" tableValues=".035 .083 .215 .540 .985"/>
-                <feFuncB type="table" tableValues=".070 .135 .285 .605 .965"/>
-              </feComponentTransfer>
-            </filter>
-            <filter id="mountain-silver" color-interpolation-filters="sRGB" x="0%" y="0%" width="100%" height="100%">
-              <feColorMatrix values=".40 .54 .06 0 0  .40 .54 .06 0 0  .40 .54 .06 0 0  0 0 0 1 0"/>
-              <feComponentTransfer>
-                <feFuncR type="table" tableValues=".100 .245 .480 .795 .995"/>
-                <feFuncG type="table" tableValues=".125 .290 .530 .815 .990"/>
-                <feFuncB type="table" tableValues=".155 .335 .570 .825 .975"/>
+                <feFuncR type="table" tableValues=".025 .16 .40 .76 1"/>
+                <feFuncG type="table" tableValues=".035 .14 .33 .61 .98"/>
+                <feFuncB type="table" tableValues=".075 .24 .44 .68 .93"/>
               </feComponentTransfer>
             </filter>
           </defs>
