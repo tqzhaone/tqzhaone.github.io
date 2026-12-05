@@ -1,17 +1,5 @@
 :root[data-theme="dark"] { color-scheme: dark; }
 
-.home[data-theme="dark"] {
-  --night: #233e56;
-  --moon: #f5f5ef;
-  --haze: #d6e3ec;
-  --dim: #b9cddd;
-}
-.home[data-theme="dark"] .chamber {
-  background-image: linear-gradient(172deg, #739bb6 12%, #5a8099 47%, #3b6078 72%, var(--night) 100%);
-}
-.home[data-theme="dark"] .chamber[data-sky~="storm"] { --weather-light: .90; }
-.home[data-theme="dark"] .topbar--home.is-solid { background: rgba(35,62,86,.95); }
-
 :root[data-theme="light"] {
   color-scheme: light;
   --chamber: #f6f8fa;
@@ -68,15 +56,26 @@
   [data-theme="light"] .nav .nav__menu { background: transparent; box-shadow: none; }
 }
 
-[data-theme="light"] .chamber { --mountain-veil: rgba(230, 245, 255, .92); }
-[data-theme] .topbar--home:not(.is-solid):not(.is-open) {
+[data-theme="light"] .chamber {
+  --mountain-height: clamp(290px, 74vh, 940px);
+  --mountain-height: clamp(290px, 74svh, 940px);
+  --name-inset: .78;
+  --foothill-fade: linear-gradient(to bottom, #000 55%, rgba(0,0,0,.92) 65%, rgba(0,0,0,.51) 77%, rgba(0,0,0,.19) 85%, transparent 99%);
+}
+@media (max-width: 600px) and (orientation: portrait) {
+  [data-theme="light"] .chamber {
+    --mountain-height: clamp(340px, 55svh, 520px);
+    min-height: clamp(540px, 82svh, 780px);
+  }
+}
+[data-theme="light"] .topbar--home:not(.is-solid):not(.is-open) {
   background: transparent;
   border-bottom-color: transparent;
 }
 [data-theme="light"] .chamber::before {
-  background: linear-gradient(to bottom, var(--mountain-veil), rgba(225,244,255,.74) 44px, rgba(203,235,255,.20) 110px, transparent 165px);
+  background: linear-gradient(to bottom, rgba(230,245,255,.92), rgba(225,244,255,.74) 44px, rgba(203,235,255,.20) 110px, transparent 165px);
 }
-[data-theme="light"] .chamber__photo img { filter: contrast(1.035) saturate(1.04); }
+[data-theme="light"] .chamber__photo img { object-position: 48% 50%; filter: contrast(1.035) saturate(1.04); }
 [data-theme="light"] .chamber[data-sky~="night"] { --night-light: .94; }
 [data-theme="light"] .chamber__canvas,
 [data-theme="light"] .backdrop {
