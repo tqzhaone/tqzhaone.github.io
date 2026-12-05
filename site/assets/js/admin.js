@@ -1637,7 +1637,7 @@
         try {
           const result = await commit({
             message: `视频：删除「${clip(item.title, 40)}」`,
-            remove: /^media\/[a-z0-9-]+\.(mp4|webm)$/i.test(item.file || "") ? [`site/videos/${item.file}`] : [],
+            remove: [item.file, item.poster].filter((name) => /^media\/[a-z0-9-]+\.(mp4|webm|jpe?g|png|webp)$/i.test(name || "")).map((name) => `site/videos/${name}`),
             json: [{ path: videoManifest, mutate: current => current.filter(v => v.id !== item.id) }],
           });
           renderVideoList(result.json[videoManifest].data);
