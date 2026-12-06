@@ -1071,22 +1071,35 @@ ${groups}
   });
 }
 
+function videoCopy(v, single, en, zh) {
+  if (v[en] && v[zh]) return bi(esc(v[en]), esc(v[zh]));
+  return v[single] ? esc(v[single]) : "";
+}
+
 function videosPage(videos) {
   const entries = videos.data.map(v => {
     const isUpload = /^media\/[a-z0-9-]+\.(mp4|webm)$/i.test(v.file || "");
     if (!isUpload && !/^https:\/\//i.test(v.url || "")) return "";
     const source = isUpload ? "/videos/" + v.file : v.url;
+    const title = videoCopy(v, "title", "titleEn", "titleZh");
+    const description = videoCopy(v, "description", "descriptionEn", "descriptionZh");
+    const poster = /^media\/[a-z0-9-]+\.(jpe?g|png|webp)$/i.test(v.poster || "") ? ` poster="/videos/${esc(v.poster)}"` : "";
     return `<article class="video-entry">
-            <h2>${esc(v.title)}</h2>
-            <video controls playsinline preload="metadata" aria-label="${esc(v.title)}" src="${esc(source)}"></video>
-            ${v.description ? `<p>${esc(v.description)}</p>` : ""}
+            <h2>${title}</h2>
+            <video controls playsinline preload="metadata" aria-label="${esc(v.titleEn || v.title || "")}" src="${esc(source)}"${poster}></video>
+            ${description ? `<p>${description}</p>` : ""}
           </article>`;
   }).filter(Boolean);
   const main = `<section class="section page blogpage" aria-labelledby="page-title">
 ${headRibbon("blog")}
       <div class="wrap">
-        <header class="page-head"><h1 class="section-title page-head__title" id="page-title">${bi("Videos", "视频")}</h1>
-        </header>
+${pageHead({
+  id: "page-title",
+  en: "Videos",
+  zh: "视频",
+  leadEn: "Short films and explainers.",
+  leadZh: "短片与讲解。",
+})}
         ${entries.length ? `<div class="video-grid">${entries.join("\n")}</div>` : `<div class="page-empty">${bi("No videos published yet.", "暂无已发布的视频。")}</div>`}
       </div>
     </section>`;
