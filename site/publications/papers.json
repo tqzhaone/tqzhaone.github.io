@@ -1,0 +1,266 @@
+[
+ {
+  "id": "liu2026optical",
+  "year": 2026,
+  "first": false,
+  "review": false,
+  "venue": "Chinese Chemical Letters",
+  "venueShort": "Chin. Chem. Lett.",
+  "titleHtml": "Optical lateral flow immune assay technology for body fluid sensing",
+  "authors": [
+   {
+    "name": "Chen Liu"
+   },
+   {
+    "name": "Tianqi Zhao",
+    "me": true
+   },
+   {
+    "name": "Jialing Zhou"
+   },
+   {
+    "name": "Xiaoyun Hu"
+   },
+   {
+    "name": "Dinghao Pan"
+   },
+   {
+    "name": "Jinlong Li"
+   },
+   {
+    "name": "Wei Li"
+   },
+   {
+    "name": "Zhihui Dai"
+   }
+  ],
+  "cite": "37 (1), 110967",
+  "doi": "10.1016/j.cclet.2025.110967",
+  "bibtex": "@article{liu2026optical,\n  title = {Optical lateral flow immune assay technology for body fluid sensing},\n  author = {Liu, Chen and Zhao, Tianqi and Zhou, Jialing and Hu, Xiaoyun and Pan, Dinghao and Li, Jinlong and Li, Wei and Dai, Zhihui},\n  journal = {Chinese Chemical Letters},\n  volume = {37},\n  number = {1},\n  pages = {110967},\n  year = {2026},\n  publisher = {Elsevier},\n  doi = {10.1016/j.cclet.2025.110967},\n  url = {https://doi.org/10.1016/j.cclet.2025.110967},\n}"
+ },
+ {
+  "id": "liu2025battery",
+  "year": 2025,
+  "first": false,
+  "review": false,
+  "venue": "Journal of Alloys and Compounds",
+  "venueShort": "J. Alloys Compd.",
+  "titleHtml": "Persistent luminescence nanomaterials with <span class=\"nb\">up-/down-conversion</span> modes for power battery temperature measurement",
+  "authors": [
+   {
+    "name": "Shiji Liu"
+   },
+   {
+    "name": "Tianqi Zhao",
+    "me": true
+   },
+   {
+    "name": "Renagul Abdurahman"
+   },
+   {
+    "name": "Xiuzhen Yang"
+   },
+   {
+    "name": "Yaoxing Han"
+   },
+   {
+    "name": "Yue Zhang"
+   },
+   {
+    "name": "Xue-Bo Yin"
+   }
+  ],
+  "cite": "1010, 177815",
+  "doi": "10.1016/j.jallcom.2024.177815",
+  "bibtex": "@article{liu2025battery,\n  title = {Persistent luminescence nanomaterials with up-/down-conversion modes for power battery temperature measurement},\n  author = {Liu, Shiji and Zhao, Tianqi and Abdurahman, Renagul and Yang, Xiuzhen and Han, Yaoxing and Zhang, Yue and Yin, Xue-Bo},\n  journal = {Journal of Alloys and Compounds},\n  volume = {1010},\n  pages = {177815},\n  year = {2025},\n  publisher = {Elsevier},\n  doi = {10.1016/j.jallcom.2024.177815},\n  url = {https://doi.org/10.1016/j.jallcom.2024.177815},\n}"
+ },
+ {
+  "id": "yang2025mgga",
+  "year": 2025,
+  "first": false,
+  "review": false,
+  "venue": "Journal of Solid State Chemistry",
+  "venueShort": "J. Solid State Chem.",
+  "titleHtml": "Ratiometric temperature sensing with non-thermally coupled levels from <span class=\"nb\">Pr–Al</span> co-doped <span class=\"nb\">MgGa<sub>2</sub>O<sub>4</sub></span>",
+  "authors": [
+   {
+    "name": "Xiu-Zhen Yang"
+   },
+   {
+    "name": "Tian-Qi Zhao",
+    "me": true
+   },
+   {
+    "name": "Renagul Abdurahman"
+   },
+   {
+    "name": "Shi-Ji Liu"
+   },
+   {
+    "name": "Yao-Xing Han"
+   },
+   {
+    "name": "Yue Zhang"
+   },
+   {
+    "name": "Xue-Bo Yin"
+   },
+   {
+    "name": "Jie Gao"
+   }
+  ],
+  "cite": "341, 125043",
+  "doi": "10.1016/j.jssc.2024.125043",
+  "bibtex": "@article{yang2025mgga,\n  title = {Ratiometric temperature sensing with non-thermally coupled levels from {Pr}--{Al} co-doped {MgGa2O4}},\n  author = {Yang, Xiu-Zhen and Zhao, Tian-Qi and Abdurahman, Renagul and Liu, Shi-Ji and Han, Yao-Xing and Zhang, Yue and Yin, Xue-Bo and Gao, Jie},\n  journal = {Journal of Solid State Chemistry},\n  volume = {341},\n  pages = {125043},\n  year = {2025},\n  publisher = {Elsevier},\n  doi = {10.1016/j.jssc.2024.125043},\n  url = {https://doi.org/10.1016/j.jssc.2024.125043},\n}"
+ },
+ {
+  "id": "zhao2024trimodality",
+  "year": 2024,
+  "first": true,
+  "review": false,
+  "venue": "Inorganic Chemistry Communications",
+  "venueShort": "Inorg. Chem. Commun.",
+  "titleHtml": "Trimodality applications validation of near-infrared persistent luminescence nanoparticles",
+  "authors": [
+   {
+    "name": "Tianqi Zhao",
+    "me": true
+   },
+   {
+    "name": "Wei Deng"
+   },
+   {
+    "name": "Renagul Abdurahman"
+   },
+   {
+    "name": "Shuqi Wu"
+   },
+   {
+    "name": "Xue-Bo Yin"
+   },
+   {
+    "name": "Mamutjan Tursun"
+   },
+   {
+    "name": "Jie Gao"
+   }
+  ],
+  "cite": "168, 112908",
+  "doi": "10.1016/j.inoche.2024.112908",
+  "bibtex": "@article{zhao2024trimodality,\n  title = {Trimodality applications validation of near-infrared persistent luminescence nanoparticles},\n  author = {Zhao, Tianqi and Deng, Wei and Abdurahman, Renagul and Wu, Shuqi and Yin, Xue-Bo and Tursun, Mamutjan and Gao, Jie},\n  journal = {Inorganic Chemistry Communications},\n  volume = {168},\n  pages = {112908},\n  year = {2024},\n  publisher = {Elsevier},\n  doi = {10.1016/j.inoche.2024.112908},\n  url = {https://doi.org/10.1016/j.inoche.2024.112908},\n}"
+ },
+ {
+  "id": "aiwaili2024theranostics",
+  "year": 2024,
+  "first": false,
+  "review": false,
+  "venue": "ACS Applied Nano Materials",
+  "venueShort": "ACS Appl. Nano Mater.",
+  "titleHtml": "Cr-Free Bismuth-Based Persistent Luminescence Nanoparticle Composite for Cancer Theranostics",
+  "authors": [
+   {
+    "name": "Ruxiangul Aiwaili"
+   },
+   {
+    "name": "Tian-Qi Zhao",
+    "me": true
+   },
+   {
+    "name": "Renagul Abdurahman"
+   },
+   {
+    "name": "Shuqi Wu"
+   },
+   {
+    "name": "Xue-Bo Yin"
+   }
+  ],
+  "cite": "7 (15), 17759–17767",
+  "doi": "10.1021/acsanm.4c03001",
+  "bibtex": "@article{aiwaili2024theranostics,\n  title = {Cr-Free Bismuth-Based Persistent Luminescence Nanoparticle Composite for Cancer Theranostics},\n  author = {Aiwaili, Ruxiangul and Zhao, Tian-Qi and Abdurahman, Renagul and Wu, Shuqi and Yin, Xue-Bo},\n  journal = {ACS Applied Nano Materials},\n  volume = {7},\n  number = {15},\n  pages = {17759--17767},\n  year = {2024},\n  publisher = {American Chemical Society},\n  doi = {10.1021/acsanm.4c03001},\n  url = {https://doi.org/10.1021/acsanm.4c03001},\n}"
+ },
+ {
+  "id": "zhao2024encryption",
+  "year": 2024,
+  "first": true,
+  "review": false,
+  "venue": "Journal of Materials Chemistry C",
+  "venueShort": "J. Mater. Chem. C",
+  "titleHtml": "Design of <span class=\"nb\">Cr–Ba-doped</span> <span class=\"nb\">γ-Ga<sub>2</sub>O<sub>3</sub></span> persistent luminescence nanoparticles for ratiometric temperature sensing and encryption information transfer",
+  "authors": [
+   {
+    "name": "Tianqi Zhao",
+    "me": true
+   },
+   {
+    "name": "Renagul Abdurahman"
+   },
+   {
+    "name": "Qianting Yang"
+   },
+   {
+    "name": "Ruxiangul Aiwaili"
+   },
+   {
+    "name": "Xue-Bo Yin"
+   }
+  ],
+  "cite": "12 (2), 498–507",
+  "doi": "10.1039/D3TC02776G",
+  "bibtex": "@article{zhao2024encryption,\n  title = {Design of {Cr}--{Ba}-doped {$\\gamma$-Ga2O3} persistent luminescence nanoparticles for ratiometric temperature sensing and encryption information transfer},\n  author = {Zhao, Tianqi and Abdurahman, Renagul and Yang, Qianting and Aiwaili, Ruxiangul and Yin, Xue-Bo},\n  journal = {Journal of Materials Chemistry C},\n  volume = {12},\n  number = {2},\n  pages = {498--507},\n  year = {2024},\n  publisher = {Royal Society of Chemistry},\n  doi = {10.1039/D3TC02776G},\n  url = {https://doi.org/10.1039/D3TC02776G},\n}"
+ },
+ {
+  "id": "zhao2024splitting",
+  "year": 2024,
+  "first": true,
+  "review": false,
+  "venue": "RSC Advances",
+  "venueShort": "RSC Adv.",
+  "titleHtml": "Energy-splitting from persistent luminescence nanoparticles with trivalent Cr ions for ratiometric temperature sensing",
+  "authors": [
+   {
+    "name": "Tian-Qi Zhao",
+    "me": true
+   },
+   {
+    "name": "Renagul Abdurahman"
+   },
+   {
+    "name": "Xue-Bo Yin"
+   }
+  ],
+  "cite": "14 (38), 27514–27519",
+  "doi": "10.1039/D4RA04618H",
+  "bibtex": "@article{zhao2024splitting,\n  title = {Energy-splitting from persistent luminescence nanoparticles with trivalent {Cr} ions for ratiometric temperature sensing},\n  author = {Zhao, Tian-Qi and Abdurahman, Renagul and Yin, Xue-Bo},\n  journal = {RSC Advances},\n  volume = {14},\n  number = {38},\n  pages = {27514--27519},\n  year = {2024},\n  publisher = {Royal Society of Chemistry},\n  doi = {10.1039/D4RA04618H},\n  url = {https://doi.org/10.1039/D4RA04618H},\n}"
+ },
+ {
+  "id": "zhao2023spinel",
+  "year": 2023,
+  "first": true,
+  "review": true,
+  "venue": "Coordination Chemistry Reviews",
+  "venueShort": "Coord. Chem. Rev.",
+  "titleHtml": "Spinel-type persistent luminescence nanoparticles: From mechanisms, compositions to applications",
+  "authors": [
+   {
+    "name": "Tianqi Zhao",
+    "me": true
+   },
+   {
+    "name": "Renagul Abdurahman"
+   },
+   {
+    "name": "Ruxiangul Aiwaili"
+   },
+   {
+    "name": "Shuqi Wu"
+   },
+   {
+    "name": "Xue-Bo Yin"
+   }
+  ],
+  "cite": "488, 215171",
+  "doi": "10.1016/j.ccr.2023.215171",
+  "bibtex": "@article{zhao2023spinel,\n  title = {Spinel-type persistent luminescence nanoparticles: From mechanisms, compositions to applications},\n  author = {Zhao, Tianqi and Abdurahman, Renagul and Aiwaili, Ruxiangul and Wu, Shuqi and Yin, Xue-Bo},\n  journal = {Coordination Chemistry Reviews},\n  volume = {488},\n  pages = {215171},\n  year = {2023},\n  publisher = {Elsevier},\n  doi = {10.1016/j.ccr.2023.215171},\n  url = {https://doi.org/10.1016/j.ccr.2023.215171},\n}"
+ }
+]

@@ -28,6 +28,13 @@ const LIVE = "https://tqzhaone.github.io/publications/citations.json";
 const KEY = (process.env.OPENALEX_API_KEY || "").trim();
 
 function dois() {
+  const json = path.join(SITE, "publications", "papers.json");
+  if (fs.existsSync(json)) {
+    const papers = JSON.parse(fs.readFileSync(json, "utf8"));
+    if (Array.isArray(papers)) {
+      return [...new Set(papers.map((paper) => String(paper.doi || "").toLowerCase()).filter(Boolean))];
+    }
+  }
   const html = fs.readFileSync(path.join(SITE, "publications", "papers.html"), "utf8");
   const found = [...html.matchAll(/<h3 class="pub__title"><a href="https:\/\/doi\.org\/([^"]+)"/g)].map((m) => m[1].toLowerCase());
   return [...new Set(found)];

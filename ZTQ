@@ -1,0 +1,4 @@
+#!/bin/sh
+# Start ZTQ, the local manager for this site.
+cd "$(dirname "$0")" || exit 1
+exec node tools/ztq.js "$@"
