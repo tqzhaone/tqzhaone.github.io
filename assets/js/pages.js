@@ -2,7 +2,7 @@
  * The News, Blog and Photos pages of tqzhaone.github.io.
  *
  * 1. Language switch, top bar and phone menu (the home page has its own copy in site.js).
- * 2. Filters: tags on the blog, kinds on the news, albums on the photos.
+ * 2. Filters: tags on the blog, kinds on the news, photo albums and video categories.
  * 3. Pictures open full screen; on the photos page and in a post you can go through them with the
  *    arrows, the keyboard or a swipe.
  * 4. Posts: reading progress, the contents list following the reader, copy link / share, and the
@@ -84,6 +84,7 @@
       let shown = 0;
       items.forEach((item) => {
         const show = !value || valuesOf(item).indexOf(value) !== -1;
+        if (!show && !item.hidden) item.querySelector("video")?.pause();
         item.hidden = !show;
         if (show) shown++;
       });

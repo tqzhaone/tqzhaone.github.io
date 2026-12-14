@@ -223,14 +223,25 @@
         <form class="card form" data-video-form>
           <h2 class="card__title" data-video-title>发布视频</h2>
           <label class="field"><span class="field__label">标题</span><input class="input" name="videoTitle" maxlength="160" required></label>
-          <label class="field"><span class="field__label">视频来源</span>
-            <select class="input" name="source">
-              <option value="keep" data-video-keep hidden disabled>保留原视频文件</option>
-              <option value="file" selected>上传文件</option>
-              <option value="url">使用视频直链</option>
-            </select>
-            <small class="muted" data-video-replace hidden>保存后会替换原视频文件。</small>
-          </label>
+          <div class="grid grid--2">
+            <label class="field"><span class="field__label">视频分类</span>
+              <select class="input" name="category">
+                <option value="">暂不分类</option>
+                <option value="science">科研科普</option>
+                <option value="lab">实验记录</option>
+                <option value="academic">学术交流</option>
+                <option value="life">生活随记</option>
+              </select>
+            </label>
+            <label class="field"><span class="field__label">视频来源</span>
+              <select class="input" name="source">
+                <option value="keep" data-video-keep hidden disabled>保留原视频文件</option>
+                <option value="file" selected>上传文件</option>
+                <option value="url">使用视频直链</option>
+              </select>
+              <small class="muted" data-video-replace hidden>保存后会替换原视频文件。</small>
+            </label>
+          </div>
           <label class="field" data-video-file><span class="field__label">视频文件 <small>MP4 或 WebM，最大 100 MiB</small></span>
             <input class="input" type="file" name="videoFile" accept=".mp4,.webm,video/mp4,video/webm" required>
           </label>
@@ -293,6 +304,6 @@
     <div class="toast" data-toast role="status" hidden></div>
 
     <script src="/assets/js/blog-render.js" defer></script>
-    <script src="/assets/js/admin.js?v=video-edit" defer></script>
+    <script src="/assets/js/admin.js?v=video-categories" defer></script>
   </body>
 </html>

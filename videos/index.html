@@ -17,7 +17,7 @@
     <meta property="og:description" content="Videos by Tianqi Zhao.">
     <meta property="og:image" content="https://tqzhaone.github.io/assets/img/og.png">
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="content-version" content="a270d184b5bcfadc9d8af0998af3e298b0077c9a">
+    <meta name="content-version" content="bb0cb15b2e48db37e2830216ea78d06791e61eb9">
     <link rel="preload" href="/assets/fonts/cardo-400.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="preload" href="/assets/fonts/fira-400.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="/assets/css/site.css?v=videos">
@@ -92,7 +92,14 @@
       <div class="wrap">
         <header class="page-head"><h1 class="section-title page-head__title" id="page-title"><span data-l="en">Videos</span><span data-l="zh" lang="zh-CN">视频</span></h1>
         </header>
-        <div class="video-grid"><article class="video-entry">
+                  <div class="page-tools">
+            <div class="filterbar" role="group" aria-label="视频分类 / Video categories" data-filterbar="category">
+              <button class="chip" type="button" data-filter="" aria-pressed="true"><span data-l="en">All</span><span data-l="zh" lang="zh-CN">全部</span> <span class="chip__n">1</span></button>
+              <button class="chip" type="button" data-filter="science" aria-pressed="false"><span data-l="en">Science Explained</span><span data-l="zh" lang="zh-CN">科研科普</span> <span class="chip__n">1</span></button>
+            </div>
+            
+          </div>
+        <div class="video-grid" data-filter-list><article class="video-entry" data-filter-values="[&quot;science&quot;]">
             <h2>余辉发光</h2>
             <video controls playsinline preload="metadata" aria-label="余辉发光" src="/videos/media/v-mxnek8lfa2c.mp4"></video>
             <p>有机余辉｜当光源熄灭，光的故事才刚刚开始
@@ -136,7 +143,7 @@
     </div>
     <p class="sr-only" role="status" data-status></p>
     <script src="/assets/js/nav.js?v=videos" defer></script>
-    <script src="/assets/js/pages.js" defer></script>
+    <script src="/assets/js/pages.js?v=video-categories" defer></script>
     <script src="/assets/js/weather.js" defer></script>
     <script src="/assets/js/visits.js" defer></script>
   </body>
