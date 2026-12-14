@@ -1612,6 +1612,7 @@
   const videoStatus = $("[data-video-status]");
   const videoState = $("[data-video-state]");
   const videoList = $("[data-video-list]");
+  const categoryLabels = new Map(Array.from(videoForm.category.options, option => [option.value, option.text]));
   const uploadedVideo = /^media\/[a-z0-9-]+\.(mp4|webm)$/i;
   let editingVideo = null;
   let videoDirty = false;
@@ -1643,6 +1644,7 @@
     videoForm.description.rows = item ? 7 : 3;
     if (item) {
       videoForm.videoTitle.value = item.title || "";
+      videoForm.category.value = categoryLabels.has(item.category) ? item.category : "";
       videoForm.description.value = item.description || "";
       videoForm.source.value = keep.disabled ? "url" : "keep";
       videoForm.videoUrl.value = item.url || "";
@@ -1680,7 +1682,7 @@
       if (!previous) return [next, ...items.filter(v => v.id !== next.id)];
       const current = items.find(v => v.id === previous.id);
       if (!current) throw new Error("这条视频已被删除，请刷新列表");
-      if (["title", "description", "file", "url"].some(key => current[key] !== previous[key])) {
+      if (["title", "description", "category", "file", "url"].some(key => current[key] !== previous[key])) {
         throw new Error("这条视频已有其他修改，请刷新后重新编辑");
       }
       const updated = next
@@ -1729,7 +1731,7 @@
       videoList.append(el("li", { class: "row" }, [
         el("div", { class: "row__main" }, [
           el("span", { class: "row__title", text: item.title }),
-          el("span", { class: "row__meta", text: item.file ? "上传文件" : "视频直链" }),
+          el("span", { class: "row__meta", text: [categoryLabels.get(item.category) || "未分类", item.file ? "上传文件" : "视频直链"].join(" · ") }),
         ]),
         el("div", { class: "row__actions" }, [edit, remove]),
       ]));
@@ -1757,6 +1759,7 @@
     const previous = editingVideo;
     const item = {
       id: previous ? previous.id : pendingVideoId, title,
+      category: videoForm.category.value || undefined,
       description: videoForm.description.value.trim(),
       file: undefined, url: undefined,
     };

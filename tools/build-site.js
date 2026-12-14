@@ -5,7 +5,7 @@
  *   site/blog/<post>/index.md   one folder per post, its pictures next to it
  *   site/news/news.json         the news items
  *   site/photos/photos.json     the photos (the files are in site/photos/img/)
- *   site/videos/videos.json     videos with an uploaded file or an external media URL
+ *   site/videos/videos.json     videos with an optional category and an uploaded file or a media URL
  *
  * and writes, inside site/:
  *
@@ -286,7 +286,7 @@ ${footer()}
     </div>
     <p class="sr-only" role="status" data-status></p>
     <script src="/assets/js/nav.js?v=videos" defer></script>
-    <script src="/assets/js/pages.js" defer></script>
+    <script src="/assets/js/pages.js${o.current === "videos" ? "?v=video-categories" : ""}" defer></script>
     <script src="/assets/js/weather.js" defer></script>
 ${o.scripts || ""}    <script src="/assets/js/visits.js" defer></script>
   </body>
@@ -1071,23 +1071,40 @@ ${groups}
   });
 }
 
+/* Videos ------------------------------------------------------------------------------------------ */
+
+const VIDEO_CATEGORIES = {
+  science: ["Science Explained", "科研科普"],
+  lab: ["Lab Notes", "实验记录"],
+  academic: ["Academic Exchange", "学术交流"],
+  life: ["Daily Life", "生活随记"],
+};
+
 function videosPage(videos) {
+  const counts = new Map();
   const entries = videos.data.map(v => {
     const isUpload = /^media\/[a-z0-9-]+\.(mp4|webm)$/i.test(v.file || "");
     if (!isUpload && !/^https:\/\//i.test(v.url || "")) return "";
     const source = isUpload ? "/videos/" + v.file : v.url;
-    return `<article class="video-entry">
+    const category = Object.hasOwn(VIDEO_CATEGORIES, v.category) ? v.category : "";
+    if (category) counts.set(category, (counts.get(category) || 0) + 1);
+    return `<article class="video-entry" data-filter-values="${esc(JSON.stringify(category ? [category] : []))}">
             <h2>${esc(v.title)}</h2>
             <video controls playsinline preload="metadata" aria-label="${esc(v.title)}" src="${esc(source)}"></video>
             ${v.description ? `<p>${esc(v.description)}</p>` : ""}
           </article>`;
   }).filter(Boolean);
+  const categories = Object.entries(VIDEO_CATEGORIES)
+    .filter(([key]) => counts.has(key))
+    .map(([key, names]) => [key, bi(...names), counts.get(key)]);
+  const filters = chips({ key: "category", label: "视频分类 / Video categories", total: entries.length, items: categories });
   const main = `<section class="section page blogpage" aria-labelledby="page-title">
 ${headRibbon("blog")}
       <div class="wrap">
         <header class="page-head"><h1 class="section-title page-head__title" id="page-title">${bi("Videos", "视频")}</h1>
         </header>
-        ${entries.length ? `<div class="video-grid">${entries.join("\n")}</div>` : `<div class="page-empty">${bi("No videos published yet.", "暂无已发布的视频。")}</div>`}
+        ${filters}
+        ${entries.length ? `<div class="video-grid" data-filter-list>${entries.join("\n")}</div>` : `<div class="page-empty">${bi("No videos published yet.", "暂无已发布的视频。")}</div>`}
       </div>
     </section>`;
   return page({titleEn: `Videos | ${AUTHOR}`, titleZh: `视频 | ${AUTHOR}`, description: `Videos by ${AUTHOR}.`,
