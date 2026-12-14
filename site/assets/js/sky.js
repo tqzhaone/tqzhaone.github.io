@@ -1,8 +1,7 @@
 /*
  * The opening screen follows the weather that weather.js shows in the top bar (where the visitor is,
- * or Nanjing). At night the photograph darkens and a few stars and the moon come out; rain, snow and
- * thunderstorms fall across it; fog and overcast skies grey it; a clear day leaves it as it is. A line
- * under the hint says why.
+ * or Nanjing). The theme selects the sky illustration. Weather adds a moon on clear nights in the
+ * dark theme, or rain, snow, lightning and fog over the mountains in either theme.
  *
  * Falling rain and snow are drawn only while the opening screen is in view and the tab is showing.
  * With reduced motion they are drawn once and hold still, and there is no lightning.
@@ -99,22 +98,11 @@
     }
   }
 
-  /* Still things: stars and the moon on a clear night, haze in fog. */
+  /* The night illustration already includes stars. CSS hides the clear-night overlay in light mode. */
   function still() {
     ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
     ctx.clearRect(0, 0, W, H);
     if (mode === "clear" && weather && !weather.isDay) {
-      const n = Math.round((W * photoH * 0.4) / 2600);
-      for (let i = 0; i < n; i++) {
-        const x = Math.random() * W;
-        const y = Math.pow(Math.random(), 1.5) * photoH * 0.4;
-        const r = Math.random() < 0.08 ? rand(1, 1.5) : rand(0.4, 0.9);
-        ctx.globalAlpha = rand(0.35, 0.95);
-        ctx.fillStyle = Math.random() < 0.25 ? "#cfe0ff" : "#ffffff";
-        ctx.beginPath();
-        ctx.arc(x, y, r, 0, Math.PI * 2);
-        ctx.fill();
-      }
       // the moon, high on the right, with a soft glow
       const mx = W * 0.86;
       const my = Math.max(photoH * 0.25, 110);

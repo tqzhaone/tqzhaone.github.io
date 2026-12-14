@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="2172" height="724" viewBox="0 0 2172 724">
+<defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#c6e9ff"/><stop offset="23%" stop-color="#70bdf5"/><stop offset="42%" stop-color="#9dddff"/><stop offset="62%" stop-color="#fff2d6"/><stop offset="99%" stop-color="#d3e4ff"/></linearGradient><radialGradient id="haze" cx=".71" cy=".49" r=".34"><stop offset="0%" stop-color="#fff6dc" stop-opacity="0.9"/><stop offset="53%" stop-color="#fff6dc" stop-opacity="0.33"/><stop offset="100%" stop-color="#fff6dc" stop-opacity="0"/></radialGradient></defs>
+<rect width="2172" height="724" fill="url(#sky)"/><rect width="2172" height="724" fill="url(#haze)"/>
+<g fill="#fff" opacity=".51">
+  <path d="M0 204C116 218 188 179 252 191Q283 192 322 200Q281 197 236 202C158 212 164 231 0 222Z"/>
+  <path d="M34 236Q189 238 320 203Q233 232 34 236Z"/>
+  <path d="M320 292Q454 276 521 250Q556 234 620 246Q577 244 537 265C477 287 402 288 320 292Z"/>
+  <path d="M763 218C845 220 865 190 904 188Q934 185 949 187Q923 187 895 200C866 215 806 220 763 218Z"/>
+  <path d="M881 221Q956 205 996 208Q968 203 954 206Z"/>
+  <path d="M1246 230Q1319 208 1393 223Q1498 236 1625 203Q1497 258 1376 234Q1303 220 1246 230Z"/>
+  <path d="M1392 248Q1482 260 1549 239Q1471 268 1392 248Z"/>
+  <path d="M1780 301Q1894 302 1986 263Q2064 225 2172 240L2172 256Q2075 245 2003 273Q1903 316 1780 301Z"/>
+  <path d="M1815 322Q1928 316 2014 285Q1965 311 1815 322Z"/>
+</g>
+</svg>

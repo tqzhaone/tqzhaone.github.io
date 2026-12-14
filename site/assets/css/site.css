@@ -931,7 +931,8 @@ h4 {
 .chamber {
   --mountain-height: max(58vh, 34vw);
   --mountain-height: max(58svh, 34vw);
-  --foothill-fade: linear-gradient(to bottom, #000 50%, rgba(0,0,0,.5) 66%, rgba(0,0,0,.14) 84%, transparent 97%);
+  --alpine-sky: url("../img/hero/sky-dark.svg");
+  --foothill-fade: linear-gradient(to bottom, #000 60%, rgba(0,0,0,.87) 69%, rgba(0,0,0,.24) 88%, transparent 99%);
   position: relative;
   display: grid;
   align-items: end;
@@ -943,12 +944,13 @@ h4 {
   background-color: var(--night);
 }
 
-/* The peaks occupy the middle of the original panorama. Fade only the foothills into the page. */
+/* Keep the sky and transparent mountain artwork on the same centered 3:1 crop. */
 .chamber__photo {
   position: absolute;
   z-index: -3;
   inset: 0 0 auto;
   height: var(--mountain-height);
+  background: var(--alpine-sky) center / cover no-repeat;
   -webkit-mask-image: var(--foothill-fade);
   mask-image: var(--foothill-fade);
   pointer-events: none;
@@ -994,7 +996,7 @@ h4 {
 }
 
 /* The weather where the visitor is, or in Nanjing (sky.js): rain, snow, stars, haze, drawn under the
-   afterglow. The photograph darkens or greys with it, and a storm's lightning brightens it for a moment. */
+   afterglow. The illustration responds to the weather in light mode, and a storm's lightning brightens it for a moment. */
 .chamber__sky {
   position: absolute;
   inset: 0;
@@ -1005,9 +1007,9 @@ h4 {
   pointer-events: none;
 }
 
-/* The dark theme displays the original photograph in every weather condition. */
+/* Keep the stars and evening palette in dark mode. */
 [data-theme="light"] .chamber[data-sky] .chamber__photo {
-  filter: brightness(var(--weather-light, 1)) brightness(var(--night-light, 1)) contrast(var(--weather-contrast, 1));
+  filter: brightness(var(--weather-light, 1)) contrast(var(--weather-contrast, 1));
   transition: filter 1.6s ease;
 }
 .chamber[data-sky~="overcast"] { --weather-light: .92; --weather-contrast: .93; }
