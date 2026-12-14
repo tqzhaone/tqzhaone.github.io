@@ -17,7 +17,7 @@
     <meta property="og:description" content="News from Tianqi Zhao: papers, talks and awards.">
     <meta property="og:image" content="https://tqzhaone.github.io/assets/img/og.png">
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="content-version" content="fe51488c7066f6687ef680d6bfaa4f7768ef205c">
+    <meta name="content-version" content="30c1cd5cce2e601ef8c00b96f579f01664f1397a">
     <link rel="preload" href="/assets/fonts/cardo-400.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="preload" href="/assets/fonts/fira-400.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="/assets/css/site.css?v=videos">
@@ -95,11 +95,29 @@
             <p class="page-head__lead" data-l="en">Papers, talks, awards and other news.</p>
             <p class="page-head__lead" data-l="zh" lang="zh-CN">论文、会议、获奖，和其他新消息。</p>
           </header>
-
-          <div class="page-empty">
-            <p class="page-empty__title"><span data-l="en">No news yet.</span><span data-l="zh" lang="zh-CN">还没有新闻。</span></p>
-            <p><span data-l="en">Papers, talks and awards will show up here.</span><span data-l="zh" lang="zh-CN">论文、会议和获奖的消息会出现在这里。</span></p>
+          <div class="page-tools">
+            <div class="filterbar" role="group" aria-label="Kind" data-filterbar="kind">
+              <button class="chip" type="button" data-filter="" aria-pressed="true"><span data-l="en">All</span><span data-l="zh" lang="zh-CN">全部</span> <span class="chip__n">1</span></button>
+              <button class="chip" type="button" data-filter="other" aria-pressed="false"><span data-l="en">News</span><span data-l="zh" lang="zh-CN">其他</span> <span class="chip__n">1</span></button>
+            </div>
+            
           </div>
+          <div class="newsline" data-filter-list-group>
+            <section class="newsline__year" data-filter-group>
+              <h2 class="newsline__y">2026</h2>
+              <ol class="newsline__list" data-filter-list>
+              <li class="news-item news-item--other" id="n-mxmljypavx0" data-filter-values="[&quot;other&quot;]">
+                <time class="news-item__date" datetime="2026-12-12"><span data-l="en">Dec 12</span><span data-l="zh" lang="zh-CN">12 月 12 日</span></time>
+                <div class="news-item__body">
+                  <span class="news-item__kind"><span data-l="en">News</span><span data-l="zh" lang="zh-CN">其他</span></span>
+                  <div class="news-item__text" lang="zh-CN">搬到新工位</div>
+                  <figure class="news-item__pic"><img src="/news/img/n-mxmljypavx0-mxmljypacoc.webp" alt="" width="1400" height="467" loading="lazy" decoding="async" data-zoom></figure>
+                </div>
+              </li>
+              </ol>
+            </section>
+          </div>
+          <p class="page-none" data-filter-none hidden><span data-l="en">Nothing here yet.</span><span data-l="zh" lang="zh-CN">这一类还没有新闻。</span></p>
         </div>
       </section>
     </main>
