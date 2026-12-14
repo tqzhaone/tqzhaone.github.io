@@ -932,7 +932,7 @@ h4 {
   --mountain-height: max(58vh, 34vw);
   --mountain-height: max(58svh, 34vw);
   --alpine-sky: url("../img/hero/sky-dark.svg");
-  --foothill-fade: linear-gradient(to bottom, #000 60%, rgba(0,0,0,.87) 69%, rgba(0,0,0,.24) 88%, transparent 99%);
+  --foothill-fade: linear-gradient(to bottom, #000 43%, rgba(0,0,0,.86) 56%, rgba(0,0,0,.25) 81%, transparent 99%);
   position: relative;
   display: grid;
   align-items: end;
@@ -962,6 +962,14 @@ h4 {
   width: 100%;
   height: 100%;
   object-fit: cover;
+}
+
+/* Cool the snow below the summits as it fades into the nighttime background. */
+[data-theme="dark"] .chamber__photo::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(transparent 36%, rgba(48,78,138,.2) 49%, rgba(36,67,127,.61) 71%, #14264f 98%);
 }
 
 .chamber::before {
