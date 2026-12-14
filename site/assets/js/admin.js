@@ -1,5 +1,5 @@
 /*
- * Admin page of tqzhaone.github.io: write blog posts, post news, upload photos.
+ * Admin page of tqzhaone.github.io: write blog posts, post news, manage photos and videos.
  *
  * There is no server of its own. The page talks to the GitHub API with a fine-grained token that
  * can change only this repository, and every save is one commit to main. The deploy workflow then
@@ -14,6 +14,7 @@
  *  3. Drafts        8. Blog editor
  *  4. Commits       9. News
  *  5. Small UI     10. Photos
+ *                  11. Videos
  */
 (function () {
   "use strict";
@@ -1604,50 +1605,134 @@
     }
   }
 
-  /* Videos ----------------------------------------------------------------------------------------- */
+  /* 11. Videos ------------------------------------------------------------------------------------- */
 
   const videoManifest = "site/videos/videos.json";
   const videoForm = $("[data-video-form]");
   const videoStatus = $("[data-video-status]");
   const videoState = $("[data-video-state]");
+  const videoList = $("[data-video-list]");
+  const uploadedVideo = /^media\/[a-z0-9-]+\.(mp4|webm)$/i;
+  let editingVideo = null;
+  let videoDirty = false;
   let pendingVideoId = uid("v-");
   let videoListRevision = 0;
 
   function syncVideoSource() {
     const fromFile = videoForm.source.value === "file";
+    const fromUrl = videoForm.source.value === "url";
     $("[data-video-file]").hidden = !fromFile;
-    $("[data-video-url]").hidden = fromFile;
+    $("[data-video-url]").hidden = !fromUrl;
+    $("[data-video-replace]").hidden = !editingVideo?.file || videoForm.source.value === "keep";
     videoForm.videoFile.disabled = !fromFile;
     videoForm.videoFile.required = fromFile;
-    videoForm.videoUrl.disabled = fromFile;
-    videoForm.videoUrl.required = !fromFile;
+    videoForm.videoUrl.disabled = !fromUrl;
+    videoForm.videoUrl.required = fromUrl;
   }
+
+  function setVideoForm(item) {
+    videoForm.reset();
+    editingVideo = item;
+    videoDirty = false;
+    pendingVideoId = uid("v-");
+    const keep = $("[data-video-keep]");
+    keep.hidden = keep.disabled = !uploadedVideo.test(item?.file || "");
+    $("[data-video-title]").textContent = item ? "编辑视频" : "发布视频";
+    $("[data-video-submit]").textContent = item ? "保存修改" : "发布视频";
+    $("[data-video-cancel]").hidden = !item;
+    videoForm.description.rows = item ? 7 : 3;
+    if (item) {
+      videoForm.videoTitle.value = item.title || "";
+      videoForm.description.value = item.description || "";
+      videoForm.source.value = keep.disabled ? "url" : "keep";
+      videoForm.videoUrl.value = item.url || "";
+    }
+    syncVideoSource();
+    say(videoStatus, "");
+  }
+
   videoForm.source.addEventListener("change", syncVideoSource);
-  videoForm.addEventListener("input", () => { pendingVideoId = uid("v-"); });
+  videoForm.addEventListener("input", () => {
+    videoDirty = true;
+    pendingVideoId = uid("v-");
+    say(videoStatus, "");
+  });
+  $("[data-video-cancel]").addEventListener("click", () => setVideoForm(null));
+
+  function usesVideoFile(item, file) {
+    if (item.file === file) return true;
+    if (!item.url) return false;
+    try {
+      const url = new URL(item.url);
+      return url.origin === `https://${REPO}` && decodeURIComponent(url.pathname) === `/videos/${file}`;
+    } catch {
+      return false;
+    }
+  }
+
+  // Apply edits to the latest manifest, preserving order and any fields the form doesn't manage.
+  // Recompute file removal on every retry in case another entry now uses the old upload.
+  function saveVideo(previous, next, files = []) {
+    const remove = [];
+    const action = !next ? "删除" : previous ? "修改" : "发布";
+    function mutate(items) {
+      remove.length = 0;
+      if (!previous) return [next, ...items.filter(v => v.id !== next.id)];
+      const current = items.find(v => v.id === previous.id);
+      if (!current) throw new Error("这条视频已被删除，请刷新列表");
+      if (["title", "description", "file", "url"].some(key => current[key] !== previous[key])) {
+        throw new Error("这条视频已有其他修改，请刷新后重新编辑");
+      }
+      const updated = next
+        ? items.map(v => v === current ? { ...v, ...next } : v)
+        : items.filter(v => v !== current);
+      if (uploadedVideo.test(current.file || "") && !updated.some(v => usesVideoFile(v, current.file))) {
+        remove.push(`site/videos/${current.file}`);
+      }
+      return updated;
+    }
+    return commit({
+      message: `视频：${action}「${clip((next || previous).title, 40)}」`,
+      files, remove, json: [{ path: videoManifest, mutate }],
+    });
+  }
 
   function renderVideoList(items) {
     videoListRevision++;
-    const list = $("[data-video-list]");
-    list.replaceChildren();
+    videoList.replaceChildren();
     for (const item of items) {
+      const edit = el("button", { class: "btn btn--small", type: "button", text: "编辑" });
+      edit.addEventListener("click", async () => {
+        if (editingVideo?.id !== item.id) {
+          if (videoDirty && !(await ask("切换到这条视频？", "当前未保存的修改将丢失。", "切换"))) return;
+          setVideoForm(item);
+        }
+        window.scrollTo(0, 0);
+        videoForm.videoTitle.focus({ preventScroll: true });
+      });
       const remove = el("button", { class: "btn btn--small btn--danger", type: "button", text: "删除" });
       remove.addEventListener("click", async () => {
         if (!(await ask("删除这个视频？", item.title, "删除"))) return;
-        remove.disabled = true;
+        videoList.inert = videoForm.inert = true;
+        say(videoState, "正在删除视频……");
         try {
-          const result = await commit({
-            message: `视频：删除「${clip(item.title, 40)}」`,
-            remove: /^media\/[a-z0-9-]+\.(mp4|webm)$/i.test(item.file || "") ? [`site/videos/${item.file}`] : [],
-            json: [{ path: videoManifest, mutate: current => current.filter(v => v.id !== item.id) }],
-          });
+          const result = await saveVideo(item, null);
+          if (editingVideo?.id === item.id) setVideoForm(null);
           renderVideoList(result.json[videoManifest].data);
           announceLive("/videos/", hasVersion(result.json[videoManifest].sha), "删除视频");
         } catch (error) {
           say(videoState, explain(error), "error");
-          remove.disabled = false;
+        } finally {
+          videoList.inert = videoForm.inert = false;
         }
       });
-      list.append(el("li", {class:"row"}, [el("span", {class:"row__title", text:item.title}), remove]));
+      videoList.append(el("li", { class: "row" }, [
+        el("div", { class: "row__main" }, [
+          el("span", { class: "row__title", text: item.title }),
+          el("span", { class: "row__meta", text: item.file ? "上传文件" : "视频直链" }),
+        ]),
+        el("div", { class: "row__actions" }, [edit, remove]),
+      ]));
     }
     say(videoState, items.length ? "" : "暂无已发布的视频。");
   }
@@ -1669,38 +1754,42 @@
     if (videoForm.inert) return;
     const title = videoForm.videoTitle.value.trim();
     if (!title) return say(videoStatus, "请填写视频标题。", "error");
-    const item = { id: pendingVideoId, title, description: videoForm.description.value.trim() };
+    const previous = editingVideo;
+    const item = {
+      id: previous ? previous.id : pendingVideoId, title,
+      description: videoForm.description.value.trim(),
+      file: undefined, url: undefined,
+    };
     const files = [];
     if (videoForm.source.value === "file") {
       const file = videoForm.videoFile.files[0];
       const ext = file && /\.(mp4|webm)$/i.exec(file.name);
       if (!ext || !file.size) return say(videoStatus, "请选择有效的 MP4 或 WebM 文件。", "error");
       if (file.size > 100 * 1024 * 1024) return say(videoStatus, "文件超过 100 MiB，可改用视频直链。", "error");
-      item.file = `media/${item.id}.${ext[1].toLowerCase()}`;
+      item.file = `media/${pendingVideoId}.${ext[1].toLowerCase()}`;
       files.push({path: `site/videos/${item.file}`, blob: file});
-    } else {
+    } else if (videoForm.source.value === "url") {
       const url = videoForm.videoUrl.value.trim();
-      if (!/^https:\/\//i.test(url)) return say(videoStatus, "请填写可直接播放的 HTTPS 视频地址。", "error");
+      if (!/^https:\/\/\S+$/i.test(url)) return say(videoStatus, "请填写可直接播放的 HTTPS 视频地址。", "error");
       item.url = url;
+    } else if (previous && uploadedVideo.test(previous.file)) {
+      item.file = previous.file;
+    } else {
+      return say(videoStatus, "请选择视频来源。", "error");
     }
-    videoForm.inert = true;
-    say(videoStatus, files.length ? "正在上传视频……" : "正在提交视频……");
+    videoList.inert = videoForm.inert = true;
+    say(videoStatus, files.length ? "正在上传视频……" : "正在保存……");
     try {
-      const result = await commit({
-        message: `视频：发布「${clip(title, 40)}」`, files,
-        json: [{ path: videoManifest, mutate: current => [item, ...current.filter(v => v.id !== item.id)] }],
-      });
+      const result = await saveVideo(previous, item, files);
       const saved = result.json[videoManifest];
       renderVideoList(saved.data);
-      videoForm.reset();
-      syncVideoSource();
-      pendingVideoId = uid("v-");
-      say(videoStatus, "已提交，正在更新视频页。", "ok");
+      setVideoForm(null);
+      say(videoStatus, previous ? "已保存修改，正在更新视频页。" : "已提交，正在更新视频页。", "ok");
       announceLive("/videos/", hasVersion(saved.sha), "视频");
     } catch (error) {
       say(videoStatus, explain(error), "error");
     } finally {
-      videoForm.inert = false;
+      videoList.inert = videoForm.inert = false;
     }
   });
 
