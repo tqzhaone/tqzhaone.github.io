@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>余辉寿命拟合 · Decay fitting</title>
-<meta name="description" content="Paste a luminescence or afterglow decay curve and fit it with one, two or three exponentials in the browser: lifetimes with errors, average lifetime, residuals. Nothing is uploaded.">
+<meta name="description" content="Fit luminescence decay data in your browser with one, two or three exponential components. Inspect lifetimes, standard errors, the mean lifetime and residuals.">
 <meta name="theme-color" content="#05060f">
 <meta name="color-scheme" content="dark">
 <link rel="canonical" href="https://tqzhaone.github.io/playground/decay-fit/">
@@ -13,7 +13,7 @@
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://tqzhaone.github.io/playground/decay-fit/">
 <meta property="og:title" content="余辉寿命拟合 · Decay fitting">
-<meta property="og:description" content="Fit a decay curve with one, two or three exponentials in the browser.">
+<meta property="og:description" content="Fit luminescence decay data with one, two or three exponential components.">
 <meta property="og:image" content="https://tqzhaone.github.io/assets/img/play/decay-fit.webp">
 <link rel="stylesheet" href="/assets/css/play.css">
 <script src="/assets/js/play.js"></script>
@@ -235,8 +235,8 @@
 <main class="column">
   <header class="pagetitle">
     <h1><span data-l="zh">余辉寿命拟合</span><span data-l="en">Afterglow decay fitting</span></h1>
-    <p data-l="zh">把衰减曲线粘贴进来，选单指数、双指数或三指数，网页直接给出各个寿命、误差、平均寿命和残差图。数据只在你的浏览器里计算，不会上传。</p>
-    <p data-l="en">Paste a decay curve, pick one, two or three exponentials, and get the lifetimes with errors, the average lifetime and the residuals. The numbers never leave your browser.</p>
+    <p data-l="zh">输入时间与发光强度数据，选择单指数、双指数或三指数模型。拟合结果包括各组分的寿命及其标准误、强度加权平均寿命和残差图。所有计算均在本地浏览器中完成，原始数据不会上传。</p>
+    <p data-l="en">Enter time and intensity data and select a model with one, two or three exponential components. The fit reports component lifetimes and their standard errors, the intensity-weighted mean lifetime and a residual plot. All calculations run in your browser. Your data stay on your device.</p>
   </header>
 
   <div class="tool">
@@ -249,7 +249,7 @@
           <span class="pill filebtn"><span data-l="zh">读取文件</span><span data-l="en">Open a file</span><input type="file" id="file" accept=".csv,.txt,.dat,.tsv,.asc,text/plain,text/csv" aria-label="读取文件 / Open a file"></span>
           <button class="pill" type="button" id="clear"><span data-l="zh">清空</span><span data-l="en">Clear</span></button>
         </div>
-        <p class="note" style="margin:10px 0 0"><span data-l="zh">两列：时间和强度，用空格、逗号或制表符分隔都可以，表头会自动跳过。从 Excel 或 Origin 里选中两列复制，直接粘贴就行。</span><span data-l="en">Two columns, time and intensity, separated by spaces, commas or tabs; a header line is skipped. Copy two columns from Excel or Origin and paste them straight in.</span></p>
+        <p class="note" style="margin:10px 0 0"><span data-l="zh">第一列为时间，第二列为发光强度。可用空格、逗号或制表符分隔，也可直接从 Excel 或 Origin 复制两列数据。系统会自动跳过表头。</span><span data-l="en">Place time in the first column and intensity in the second. Separate values with spaces, commas or tabs, or paste both columns from Excel or Origin. The tool skips header rows.</span></p>
       </section>
 
       <section class="panel">
@@ -265,7 +265,7 @@
         <div class="opt">
           <span class="opt__k"><span data-l="zh">背景 y₀</span><span data-l="en">Background y₀</span></span>
           <div class="segmented" role="group">
-            <button class="pill" type="button" data-base="fit" aria-pressed="true"><span data-l="zh">一起拟合</span><span data-l="en">Fit it</span></button>
+            <button class="pill" type="button" data-base="fit" aria-pressed="true"><span data-l="zh">同时拟合</span><span data-l="en">Fit baseline</span></button>
             <button class="pill" type="button" data-base="zero" aria-pressed="false"><span data-l="zh">固定为 0</span><span data-l="en">Fix at 0</span></button>
           </div>
         </div>
@@ -273,11 +273,11 @@
           <span class="opt__k"><span data-l="zh">权重</span><span data-l="en">Weights</span></span>
           <div class="segmented" role="group">
             <button class="pill" type="button" data-w="equal" aria-pressed="true"><span data-l="zh">等权</span><span data-l="en">Equal</span></button>
-            <button class="pill" type="button" data-w="poisson" aria-pressed="false"><span data-l="zh">泊松（1/y，计数数据）</span><span data-l="en">Poisson (1/y, counts)</span></button>
+            <button class="pill" type="button" data-w="poisson" aria-pressed="false"><span data-l="zh">近似泊松加权（计数数据）</span><span data-l="en">Approximate Poisson weights (counts)</span></button>
           </div>
         </div>
         <div class="opt">
-          <span class="opt__k"><span data-l="zh">拟合范围（留空即全部；时间从起点算起）</span><span data-l="en">Fit range (blank for all; time counts from the start)</span></span>
+          <span class="opt__k"><span data-l="zh">拟合区间（相对于全部数据的最早时刻，留空则使用全部数据）</span><span data-l="en">Fit interval relative to the earliest time in the dataset (leave blank to use all data)</span></span>
           <div class="range">
             <input class="input" id="from" inputmode="decimal" placeholder="—" aria-label="从 / From">
             <span>→</span>
@@ -312,15 +312,17 @@
   </div>
 
   <section class="panel about">
-    <h2><span data-l="zh">怎么算的</span><span data-l="en">How it works</span></h2>
-    <p data-l="zh">模型是 y = y₀ + Σ Aᵢ·exp(−t/τᵢ)。寿命 τᵢ 用 Levenberg–Marquardt 法迭代，每组寿命下的振幅 Aᵢ 和背景 y₀ 直接用线性最小二乘解出来（变量投影法），并从多个初始值出发，取残差最小的结果。误差是协方差矩阵对角元的平方根（一倍标准差）。</p>
-    <p data-l="en">The model is y = y₀ + Σ Aᵢ·exp(−t/τᵢ). The lifetimes τᵢ are found by Levenberg–Marquardt; for each set of lifetimes the amplitudes Aᵢ and the background y₀ are solved exactly by linear least squares (variable projection), and the fit starts from several initial guesses and keeps the best. Errors are the square roots of the covariance matrix's diagonal (one standard deviation).</p>
-    <p data-l="zh">平均寿命用强度加权：τ<sub>avg</sub> = Σ Aᵢτᵢ² / Σ Aᵢτᵢ；「占比」是每个分量对积分强度的贡献 Aᵢτᵢ / Σ Aⱼτⱼ。长余辉的衰减往往不是严格的指数形式，多指数拟合给出的是描述曲线的有效寿命。</p>
-    <p data-l="en">The average lifetime is intensity-weighted: τ<sub>avg</sub> = Σ Aᵢτᵢ² / Σ Aᵢτᵢ; each component's share is its part of the integrated intensity, Aᵢτᵢ / Σ Aⱼτⱼ. Persistent-luminescence decays are often not truly exponential: a multi-exponential fit gives effective lifetimes that describe the curve.</p>
+    <h2><span data-l="zh">拟合方法</span><span data-l="en">Fitting method</span></h2>
+    <p data-l="zh">指数衰减模型为 y = y₀ + Σ Aᵢ·exp(−t/τᵢ)。拟合时，以所选区间内的第一个数据点为 t = 0。选择近似泊松加权时，各点权重为 1/max(|y|, 1)。</p>
+      <p data-l="zh">拟合采用变量投影法。每一步用 Levenberg–Marquardt 算法更新寿命 τᵢ，再用线性最小二乘法求解振幅 Aᵢ 和背景项 y₀（也可将 y₀ 固定为 0）。从多组初值出发，选取加权残差平方和最小的解。参数的标准误估计值为协方差矩阵相应对角元的平方根。</p>
+    <p data-l="en">The decay model is y = y₀ + Σ Aᵢ·exp(−t/τᵢ). The first point in the selected interval defines t = 0. The approximate Poisson weight for each point is 1/max(|y|, 1).</p>
+      <p data-l="en">The fit uses variable projection. The Levenberg–Marquardt algorithm updates the lifetimes τᵢ. At each step, linear least squares yields the amplitudes Aᵢ and, unless fixed at zero, the baseline y₀. The algorithm tests several starting values and selects the solution with the lowest weighted residual sum of squares. The square roots of the diagonal entries of the estimated covariance matrix give the parameter standard errors.</p>
+    <p data-l="zh">强度加权平均寿命为 τ<sub>avg</sub> = Σ Aᵢτᵢ² / Σ Aᵢτᵢ。各组分的积分强度占比为 Aᵢτᵢ / Σ Aⱼτⱼ。长余辉的衰减曲线常偏离理想指数形式。多指数拟合得到的有效寿命可用于描述衰减过程，单凭拟合结果难以判定各组分的物理来源。</p>
+    <p data-l="en">The intensity-weighted mean lifetime is τ<sub>avg</sub> = Σ Aᵢτᵢ² / Σ Aᵢτᵢ. Each component contributes a fraction Aᵢτᵢ / Σ Aⱼτⱼ of the integrated intensity. Persistent luminescence often deviates from exponential decay. The fitted lifetimes describe the decay curve, but the fit alone cannot establish the physical origin of each component.</p>
   </section>
 </main>
 
-<noscript><p style="text-align:center">这个工具需要 JavaScript。 / This tool needs JavaScript.</p></noscript>
+<noscript><p style="text-align:center">请启用 JavaScript 以使用本工具。 / Enable JavaScript to use this tool.</p></noscript>
 
 <script>
 (() => {
@@ -636,7 +638,7 @@
     [ui.copy, ui.csv, ui.png].forEach((b) => (b.disabled = true));
     formula();
     if (!pts.length) {
-      message(T({ zh: "把两列数据粘贴到左边，或者点「示例数据」。", en: "Paste two columns of data on the left, or try the example." }));
+      message(T({ zh: "请输入两列数据或选择「示例数据」。", en: "Paste two columns of data or select Example data." }));
       draw();
       return;
     }
@@ -644,19 +646,19 @@
     const from = ui.from.value.trim() === "" ? -Infinity : Number(ui.from.value);
     const to = ui.to.value.trim() === "" ? Infinity : Number(ui.to.value);
     if (!Number.isFinite(from) && ui.from.value.trim() !== "" || !Number.isFinite(to) && ui.to.value.trim() !== "") {
-      message(T({ zh: "拟合范围要填数字。", en: "The fit range needs numbers." }), "error");
+      message(T({ zh: "请用数值指定拟合范围。", en: "Enter numeric limits for the fit interval." }), "error");
       return;
     }
     const used = pts.filter(([x]) => x - t0 >= from && x - t0 <= to);
     S.data = { pts, t0, used: new Set(used.map((p) => p[0])) };
     const need = 2 * S.k + (S.base ? 1 : 0) + 3;
     if (used.length < need) {
-      message(T({ zh: `这个模型至少需要 ${need} 个点，现在范围里只有 ${used.length} 个。`, en: `This model needs at least ${need} points; the range has ${used.length}.` }), "error");
+      message(T({ zh: `所选模型至少需要 ${need} 个数据点，当前范围内仅有 ${used.length} 个。`, en: `This model requires at least ${need} data points. The selected interval contains ${used.length}.` }), "error");
       draw();
       return;
     }
     if (used[used.length - 1][0] === used[0][0]) {
-      message(T({ zh: "时间都一样，没法拟合。", en: "All the times are the same; nothing to fit." }), "error");
+      message(T({ zh: "所有时间值均相同，无法拟合衰减曲线。", en: "A decay fit requires distinct time values." }), "error");
       draw();
       return;
     }
@@ -667,7 +669,7 @@
     const t1 = performance.now();
     const f = fit(t, y, S.k, S.base, S.weights);
     if (!f) {
-      message(T({ zh: "拟合没有收敛，换个模型或者缩小拟合范围试试。", en: "The fit did not converge; try another model or a narrower range." }), "error");
+      message(T({ zh: "拟合未收敛。请更换模型或缩小拟合范围。", en: "The fit did not converge. Try a different model or a narrower interval." }), "error");
       draw();
       return;
     }
@@ -675,8 +677,8 @@
     f.ms = performance.now() - t1;
     S.fit = f;
     const warn = [];
-    if (f.negative) warn.push(T({ zh: "有分量的振幅是负的，模型可能过多，可以试试少一个指数。", en: "A component has a negative amplitude: the model may have too many terms; try one fewer." }));
-    if (f.tau.some((v, j) => !Number.isFinite(f.errTau[j]) || f.errTau[j] > v)) warn.push(T({ zh: "有寿命的误差比它本身还大，这个分量不太可靠。", en: "A lifetime's error is larger than the lifetime itself: that component is not well determined." }));
+    if (f.negative) warn.push(T({ zh: "部分组分的振幅为负值，模型可能包含过多组分。可尝试减少一个指数项。", en: "A negative amplitude may indicate too many components. Try a model with one fewer exponential term." }));
+    if (f.tau.some((v, j) => !Number.isFinite(f.errTau[j]) || f.errTau[j] > v)) warn.push(T({ zh: "部分寿命的标准误无法估计或超过寿命估计值，请谨慎解读。", en: "At least one lifetime has a standard error that exceeds the estimate or could not be calculated. Interpret that component with caution." }));
     message(warn.join(" "), warn.length ? "warn" : "");
     table();
     [ui.copy, ui.csv, ui.png].forEach((b) => (b.disabled = false));
@@ -753,7 +755,7 @@
     if (!S.data) {
       g.fillStyle = "#7d86a5";
       g.textAlign = "center";
-      g.fillText(T({ zh: "数据和拟合曲线会画在这里", en: "The data and the fit will appear here" }), w / 2, h / 2);
+      g.fillText(T({ zh: "原始数据与拟合曲线", en: "Data and fitted curve" }), w / 2, h / 2);
       return;
     }
     const { pts, t0 } = S.data;
@@ -888,7 +890,7 @@
     if (f.base) lines.push(`y₀ = ${pm(f.y0, f.errY0)}`);
     if (f.k > 1) lines.push(`${T({ zh: "平均寿命", en: "Average lifetime" })} τavg = ΣAτ²/ΣAτ = ${sig(f.tauAvg, 4)} ${u}`);
     lines.push(`R² = ${f.r2.toFixed(5)}, ${T({ zh: "约化 χ²", en: "reduced χ²" })} = ${sig(f.chi2red, 4)}, n = ${f.n}`);
-    lines.push(`${T({ zh: "权重", en: "Weights" })}: ${S.weights === "poisson" ? "1/y" : T({ zh: "等权", en: "equal" })}; ${T({ zh: "时间从", en: "time counted from" })} t = ${sig(f.tStart, 6)} ${u}`);
+    lines.push(`${T({ zh: "权重", en: "Weights" })}: ${S.weights === "poisson" ? "1/max(|y|, 1)" : T({ zh: "等权", en: "equal" })}; ${T({ zh: "时间从", en: "time counted from" })} t = ${sig(f.tStart, 6)} ${u}`);
     return lines.join("\n");
   }
 
@@ -1022,7 +1024,7 @@
 
   Play.onLang(() => {
     if (S.fit) table();
-    if (!S.fit && !S.data) message(T({ zh: "把两列数据粘贴到左边，或者点「示例数据」。", en: "Paste two columns of data on the left, or try the example." }));
+    if (!S.fit && !S.data) message(T({ zh: "请输入两列数据或选择「示例数据」。", en: "Paste two columns of data or select Example data." }));
     draw();
   });
 

@@ -57,12 +57,12 @@
     56: ["sleet", "Freezing drizzle", "冻毛毛雨"],
     57: ["sleet", "Freezing drizzle", "冻毛毛雨"],
     61: ["rain", "Light rain", "小雨"],
-    63: ["rain", "Rain", "中雨"],
+    63: ["rain", "Moderate rain", "中雨"],
     65: ["rain", "Heavy rain", "大雨"],
     66: ["sleet", "Freezing rain", "冻雨"],
     67: ["sleet", "Freezing rain", "冻雨"],
     71: ["snow", "Light snow", "小雪"],
-    73: ["snow", "Snow", "中雪"],
+    73: ["snow", "Moderate snow", "中雪"],
     75: ["snow", "Heavy snow", "大雪"],
     77: ["snow", "Snow grains", "米雪"],
     80: ["rain", "Showers", "阵雨"],
@@ -143,7 +143,7 @@
     const c = d.current;
     const [name, en, cn] = CODES[c.weather_code] || ["cloud", "", ""];
     const night = c.is_day === 0;
-    const place = state.here ? (zh() ? "你这里" : "Near you") : zh() ? "南京" : "Nanjing";
+    const place = state.here ? (zh() ? "本地" : "Local") : zh() ? "南京" : "Nanjing";
     const desc = zh() ? cn : en;
     const temp = Math.round(c.temperature_2m);
     const feels = Math.round(c.apparent_temperature);
@@ -154,7 +154,7 @@
       `<span class="wx__where">${place}</span><span class="wx__temp">${temp}°</span><span class="wx__desc">${desc}</span>`;
     toggle.setAttribute(
       "aria-label",
-      zh() ? `${place}天气：${temp}°C，${desc}。打开 7 天预报` : `Weather ${place.toLowerCase()}: ${temp}°C, ${desc}. Open the 7-day forecast`
+      zh() ? `${place}天气，${desc}，${temp} °C。查看七天天气预报` : `${place} weather, ${desc}, ${temp} °C. View the 7-day forecast`
     );
 
     const days = d.daily.time.map((iso, i) => ({
@@ -181,13 +181,13 @@
           `<span class="wx__track" aria-hidden="true"><i style="top:${top.toFixed(1)}%;bottom:${bottom.toFixed(1)}%;background:linear-gradient(to top,${colour(x.lo)},${colour(x.hi)})"></i></span>` +
           `<span class="wx__lo">${Math.round(x.lo)}°</span>` +
           `<span class="wx__rain">${rain}</span>` +
-          `<span class="sr-only">${zh() ? `${dcn}，最高 ${Math.round(x.hi)}°，最低 ${Math.round(x.lo)}°${rain ? `，降水概率 ${rain}` : ""}` : `${den}, high ${Math.round(x.hi)}°, low ${Math.round(x.lo)}°${rain ? `, ${rain} chance of rain` : ""}`}</span>` +
+          `<span class="sr-only">${zh() ? `${dcn}，最高 ${Math.round(x.hi)}°，最低 ${Math.round(x.lo)}°${rain ? `，降水概率 ${rain}` : ""}` : `${den}, high ${Math.round(x.hi)}°, low ${Math.round(x.lo)}°${rain ? `, ${rain} chance of precipitation` : ""}`}</span>` +
           `</li>`
         );
       })
       .join("");
 
-    const switchLabel = state.here ? (zh() ? "看南京的天气" : "Show Nanjing") : zh() ? "用我所在的位置" : "Use my location";
+    const switchLabel = state.here ? (zh() ? "查看南京天气" : "Show Nanjing weather") : zh() ? "使用当前位置" : "Use my location";
     panel.innerHTML =
       `<div class="wx__head">` +
       icon(name, night, "wx__big") +
@@ -251,7 +251,7 @@
       },
       () => {
         if (asked) {
-          note = zh() ? "没有拿到位置，先看南京的天气。" : "Your location isn't available, so this is Nanjing.";
+          note = zh() ? "无法获取当前位置，暂时显示南京天气。" : "Location unavailable. Showing the forecast for Nanjing.";
           render();
         }
       },

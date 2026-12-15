@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>生命游戏 · Game of Life</title>
-<meta name="description" content="Conway's Game of Life in afterglow colours: every cell that dies keeps glowing for a moment, so the paths of gliders and spaceships stay visible.">
+<meta name="description" content="Explore Conway's Game of Life. A brief afterglow traces the paths of gliders and spaceships.">
 <meta name="theme-color" content="#05060f">
 <meta name="color-scheme" content="dark">
 <link rel="canonical" href="https://tqzhaone.github.io/playground/life/">
@@ -13,7 +13,7 @@
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://tqzhaone.github.io/playground/life/">
 <meta property="og:title" content="生命游戏 · Game of Life">
-<meta property="og:description" content="Conway's Game of Life, where every cell that dies keeps glowing for a moment.">
+<meta property="og:description" content="Explore the patterns in Conway's Game of Life as fading cells leave a brief afterglow.">
 <meta property="og:image" content="https://tqzhaone.github.io/assets/img/play/life.webp">
 <link rel="stylesheet" href="/assets/css/play.css">
 <script src="/assets/js/play.js"></script>
@@ -93,13 +93,13 @@
 </style>
 </head>
 <body class="is-stage">
-<canvas id="grid" aria-label="生命游戏的格子 / The Life grid"></canvas>
+<canvas id="grid" aria-label="生命游戏网格 / Game of Life grid"></canvas>
 
 <a class="backhome glass" href="/playground/"><span aria-hidden="true">←</span><span data-l="zh">趣味</span><span data-l="en">Playground</span></a>
 <header class="pagetitle">
   <h1><span data-l="zh">生命游戏</span><span data-l="en">Game of Life</span></h1>
-  <p data-l="zh">每个格子只看身边的八个邻居：死格子周围恰好三个活的，就活过来；活格子周围两个或三个活的，就继续活。死去的格子会留一会儿余辉。在格子上点按或拖动可以画。</p>
-  <p data-l="en">Each cell looks only at its eight neighbours: a dead cell with exactly three live ones comes alive; a live cell with two or three stays alive. Cells that die keep glowing for a moment. Click or drag to draw.</p>
+  <p data-l="zh">每个细胞的状态由周围八个细胞决定。相邻活细胞恰有三个时，死细胞复活。相邻活细胞有两个或三个时，活细胞存活，否则死亡并留下短暂余辉。点按或拖动可绘制图案。</p>
+  <p data-l="en">Each cell has eight neighbours. A dead cell comes to life with exactly three live neighbours. A live cell survives with two or three. Otherwise, it dies and leaves a brief afterglow. Click or drag to draw.</p>
 </header>
 <div class="hud glass">
   <span class="hud__item"><span class="hud__k" data-l="zh">代数</span><span class="hud__k" data-l="en">Generation</span><span class="hud__v" id="gen">0</span></span>
@@ -109,10 +109,10 @@
 
 <div class="dock glass">
   <button class="pill play-btn" type="button" id="run"><span data-l="zh" id="runZh">暂停</span><span data-l="en" id="runEn">Pause</span></button>
-  <button class="pill" type="button" id="step"><span data-l="zh">走一步</span><span data-l="en">Step</span></button>
+  <button class="pill" type="button" id="step"><span data-l="zh">推进一代</span><span data-l="en">Step</span></button>
   <label class="speed"><span data-l="zh">速度</span><span data-l="en">Speed</span><input type="range" id="speed" min="1" max="60" value="12"><output id="speedOut"></output></label>
   <select class="select" id="pattern" aria-label="图案 / Pattern">
-    <option value="random" data-zh="随机一片" data-en="Random soup"></option>
+    <option value="random" data-zh="随机分布" data-en="Random pattern"></option>
     <option value="gun" data-zh="高斯帕滑翔机枪" data-en="Gosper glider gun"></option>
     <option value="glider" data-zh="滑翔机" data-en="Gliders"></option>
     <option value="lwss" data-zh="轻量级飞船" data-en="Lightweight spaceships"></option>
@@ -125,7 +125,7 @@
   <button class="pill" type="button" id="clear"><span data-l="zh">清空</span><span data-l="en">Clear</span></button>
 </div>
 
-<noscript><p style="position:fixed;inset:auto 0 50% 0;text-align:center">这个页面需要 JavaScript。 / This page needs JavaScript.</p></noscript>
+<noscript><p style="position:fixed;inset:auto 0 50% 0;text-align:center">请启用 JavaScript 运行模拟。 / Enable JavaScript to run the simulation.</p></noscript>
 
 <script>
 (() => {

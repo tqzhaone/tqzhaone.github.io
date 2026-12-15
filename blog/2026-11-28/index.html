@@ -1,10 +1,10 @@
 <!doctype html>
-<html lang="en" data-lang="en" data-title-en="How to Design Organic Afterglow Probes? | Tianqi Zhao" data-title-zh="How to Design Organic Afterglow Probes? | Tianqi Zhao">
+<html lang="en" data-lang="en" data-title-en="Designing Organic Afterglow Probes | Tianqi Zhao" data-title-zh="Designing Organic Afterglow Probes | Tianqi Zhao">
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-    <title>How to Design Organic Afterglow Probes? | Tianqi Zhao</title>
-    <meta name="description" content="有机余辉探针能够在外部激发停止后持续发光，具有低背景、高信噪比等优势，在生物医学成像领域展现出广阔的应用前景。如何通过合理的分子设计实现高效、持久且可调控的余辉发光，是该领域面临的重要科学问题。本文从能量输入、能量储存、发光输出及生物响应四个维度出发，简要探讨有机余辉探针的基本设计原则，以及分子结构、能量转化与生物功能之间的内在联系，为新型有机余辉探针的开发及其在精准诊疗中的应用提供思考。">
+    <title>Designing Organic Afterglow Probes | Tianqi Zhao</title>
+    <meta name="description" content="有机余辉探针在停止激发后仍可发光，为降低组织自发荧光背景提供了时间窗口。本文以化学发光型有机余辉探针为例，讨论激发方式、储能中间体、发光过程和生物识别如何影响成像信号。">
     <meta name="theme-color" content="#000000">
     <meta name="color-scheme" content="light dark">
     <link rel="canonical" href="https://tqzhaone.github.io/blog/2026-11-28/">
@@ -13,13 +13,13 @@
     <link rel="alternate" type="application/rss+xml" title="Tianqi Zhao · Blog" href="/blog/feed.xml">
     <meta property="og:type" content="article">
     <meta property="og:url" content="https://tqzhaone.github.io/blog/2026-11-28/">
-    <meta property="og:title" content="How to Design Organic Afterglow Probes?">
-    <meta property="og:description" content="有机余辉探针能够在外部激发停止后持续发光，具有低背景、高信噪比等优势，在生物医学成像领域展现出广阔的应用前景。如何通过合理的分子设计实现高效、持久且可调控的余辉发光，是该领域面临的重要科学问题。本文从能量输入、能量储存、发光输出及生物响应四个维度出发，简要探讨有机余辉探针的基本设计原则，以及分子结构、能量转化与生物功能之间的内在联系，为新型有机余辉探针的开发及其在精准诊疗中的应用提供思考。">
+    <meta property="og:title" content="Designing Organic Afterglow Probes">
+    <meta property="og:description" content="有机余辉探针在停止激发后仍可发光，为降低组织自发荧光背景提供了时间窗口。本文以化学发光型有机余辉探针为例，讨论激发方式、储能中间体、发光过程和生物识别如何影响成像信号。">
     <meta property="og:image" content="https://tqzhaone.github.io/blog/2026-11-28/img-mx0fo37csq9.webp">
     <meta name="twitter:card" content="summary_large_image">
     <meta property="article:published_time" content="2026-11-28">
-    <meta name="content-version" content="58958c472e6eefec0eea8c625f226d85065bbf27">
-    <script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"How to Design Organic Afterglow Probes?","datePublished":"2026-11-28","dateModified":"2026-11-28","author":{"@type":"Person","name":"Tianqi Zhao","url":"https://tqzhaone.github.io/"},"mainEntityOfPage":"https://tqzhaone.github.io/blog/2026-11-28/","inLanguage":"zh-CN","keywords":"随笔","description":"有机余辉探针能够在外部激发停止后持续发光，具有低背景、高信噪比等优势，在生物医学成像领域展现出广阔的应用前景。如何通过合理的分子设计实现高效、持久且可调控的余辉发光，是该领域面临的重要科学问题。本文从能量输入、能量储存、发光输出及生物响应四个维度出发，简要探讨有机余辉探针的基本设计原则，以及分子结构、能量转化与生物功能之间的内在联系，为新型有机余辉探针的开发及其在精准诊疗中的应用提供思考。","image":"https://tqzhaone.github.io/blog/2026-11-28/img-mx0fo37csq9.webp"}</script>
+    <meta name="content-version" content="df3ace7ac7c665f4df5a33bbdcf5f4b976e4e746">
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"Designing Organic Afterglow Probes","datePublished":"2026-11-28","dateModified":"2026-11-28","author":{"@type":"Person","name":"Tianqi Zhao","url":"https://tqzhaone.github.io/"},"mainEntityOfPage":"https://tqzhaone.github.io/blog/2026-11-28/","inLanguage":"zh-CN","keywords":"随笔","description":"有机余辉探针在停止激发后仍可发光，为降低组织自发荧光背景提供了时间窗口。本文以化学发光型有机余辉探针为例，讨论激发方式、储能中间体、发光过程和生物识别如何影响成像信号。","image":"https://tqzhaone.github.io/blog/2026-11-28/img-mx0fo37csq9.webp"}</script>
     <link rel="preload" href="/assets/fonts/cardo-400.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="preload" href="/assets/fonts/fira-400.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="/assets/css/site.css?v=videos">
@@ -55,12 +55,12 @@
         <div class="nav__group is-current" data-navgroup>
           <button class="nav__toggle" type="button" aria-expanded="false" aria-controls="nav-updates"><span data-l="en">Updates</span><span data-l="zh" lang="zh-CN">动态</span><svg class="nav__chev" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M3 4.5 6 7.5 9 4.5"></path></svg></button>
           <div class="nav__menu nav__menu--two" id="nav-updates">
-            <a href="/publications/"><span class="nav__item"><span data-l="en">Publications</span><span data-l="zh" lang="zh-CN">论文</span></span><span class="nav__hint"><span data-l="en">Journal articles, with BibTeX</span><span data-l="zh" lang="zh-CN">期刊论文与引用格式</span></span></a>
-            <a href="/news/"><span class="nav__item"><span data-l="en">News</span><span data-l="zh" lang="zh-CN">新闻</span></span><span class="nav__hint"><span data-l="en">Papers, talks, awards</span><span data-l="zh" lang="zh-CN">论文、会议、获奖</span></span></a>
-            <a href="/blog/" class="is-active" aria-current="page"><span class="nav__item"><span data-l="en">Blog</span><span data-l="zh" lang="zh-CN">博客</span></span><span class="nav__hint"><span data-l="en">Long reads and notes</span><span data-l="zh" lang="zh-CN">长文与随笔</span></span></a>
-            <a href="/photos/"><span class="nav__item"><span data-l="en">Photos</span><span data-l="zh" lang="zh-CN">照片</span></span><span class="nav__hint"><span data-l="en">The lab, travel, life</span><span data-l="zh" lang="zh-CN">实验室、旅行与生活</span></span></a>
-            <a href="/talks/"><span class="nav__item"><span data-l="en">Talks and Posters</span><span data-l="zh" lang="zh-CN">报告与海报</span></span><span class="nav__hint"><span data-l="en">Slides and conference posters</span><span data-l="zh" lang="zh-CN">报告幻灯片与会议海报</span></span></a>
-            <a href="/reading/"><span class="nav__item"><span data-l="en">Reading Notes</span><span data-l="zh" lang="zh-CN">读文献</span></span><span class="nav__hint"><span data-l="en">Notes on research papers</span><span data-l="zh" lang="zh-CN">论文阅读笔记</span></span></a>
+            <a href="/publications/"><span class="nav__item"><span data-l="en">Publications</span><span data-l="zh" lang="zh-CN">论文</span></span><span class="nav__hint"><span data-l="en">Journal articles and BibTeX records</span><span data-l="zh" lang="zh-CN">期刊论文与 BibTeX 引文</span></span></a>
+            <a href="/news/"><span class="nav__item"><span data-l="en">News</span><span data-l="zh" lang="zh-CN">新闻</span></span><span class="nav__hint"><span data-l="en">Publications, conferences and awards</span><span data-l="zh" lang="zh-CN">论文发表、学术会议与获奖信息</span></span></a>
+            <a href="/blog/" class="is-active" aria-current="page"><span class="nav__item"><span data-l="en">Blog</span><span data-l="zh" lang="zh-CN">博客</span></span><span class="nav__hint"><span data-l="en">Research notes and personal essays</span><span data-l="zh" lang="zh-CN">研究札记与个人随笔</span></span></a>
+            <a href="/photos/"><span class="nav__item"><span data-l="en">Photos</span><span data-l="zh" lang="zh-CN">照片</span></span><span class="nav__hint"><span data-l="en">Laboratory life and travel</span><span data-l="zh" lang="zh-CN">实验室日常与旅行记录</span></span></a>
+            <a href="/talks/"><span class="nav__item"><span data-l="en">Talks and Posters</span><span data-l="zh" lang="zh-CN">报告与海报</span></span><span class="nav__hint"><span data-l="en">Presentation slides and conference posters</span><span data-l="zh" lang="zh-CN">学术报告幻灯片与会议海报</span></span></a>
+            <a href="/reading/"><span class="nav__item"><span data-l="en">Reading Notes</span><span data-l="zh" lang="zh-CN">文献笔记</span></span><span class="nav__hint"><span data-l="en">Notes on research articles</span><span data-l="zh" lang="zh-CN">论文中的研究问题、方法与主要发现</span></span></a>
           </div>
         </div>
         <a href="/videos/"><span data-l="en">Videos</span><span data-l="zh" lang="zh-CN">视频</span></a>
@@ -93,7 +93,7 @@
         <div class="readbar" data-readbar aria-hidden="true"><i></i></div>
         <header class="post__head">
           <p class="post__crumbs"><a class="post__back" href="/blog/"><span data-l="en">Blog</span><span data-l="zh" lang="zh-CN">博客</span></a><a class="post__tag" href="/blog/?tag=%E9%9A%8F%E7%AC%94">随笔</a></p>
-          <h1 class="post__title" lang="zh-CN">How to Design Organic Afterglow Probes?</h1>
+          <h1 class="post__title" lang="zh-CN">Designing Organic Afterglow Probes</h1>
           <p class="post__meta">
             <time datetime="2026-11-28"><span data-l="en">Nov 28, 2026</span><span data-l="zh" lang="zh-CN">2026 年 11 月 28 日</span></time>
             <span><span data-l="en">3 min read</span><span data-l="zh" lang="zh-CN">阅读约 3 分钟</span></span>
@@ -105,48 +105,38 @@
             <p class="toc__title" id="toc-title"><span data-l="en">Contents</span><span data-l="zh" lang="zh-CN">目录</span></p>
             <ol class="toc__list">
               <li class="toc__item toc__item--2"><a href="#如何设计有机余辉探针">如何设计有机余辉探针？</a></li>
-              <li class="toc__item toc__item--2"><a href="#01能量输入如何激活">01｜能量输入：如何激活？</a></li>
-              <li class="toc__item toc__item--2"><a href="#02能量储存如何让光持续">02｜能量储存：如何让光持续？</a></li>
-              <li class="toc__item toc__item--2"><a href="#03发光输出如何让光更有效">03｜发光输出：如何让光更有效？</a></li>
-              <li class="toc__item toc__item--2"><a href="#04生物响应如何让光携带信息">04｜生物响应：如何让光携带信息？</a></li>
-              <li class="toc__item toc__item--2"><a href="#05从分子设计到生物医学应用">05｜从分子设计到生物医学应用</a></li>
+              <li class="toc__item toc__item--2"><a href="#01能量输入如何激活">01 激发方式与能量输入</a></li>
+              <li class="toc__item toc__item--2"><a href="#02能量储存如何让光持续">02 储能中间体与余辉衰减</a></li>
+              <li class="toc__item toc__item--2"><a href="#03发光输出如何让光更有效">03 发光效率与发射波长</a></li>
+              <li class="toc__item toc__item--2"><a href="#04生物响应如何让光携带信息">04 生物识别与信号响应</a></li>
+              <li class="toc__item toc__item--2"><a href="#05从分子设计到生物医学应用">05 面向生物成像的分子设计</a></li>
               <li class="toc__item toc__item--2"><a href="#references">References</a></li>
             </ol>
           </nav>
           <div class="prose" lang="zh-CN">
 <h2 id="如何设计有机余辉探针">如何设计有机余辉探针？</h2>
-<p><em>How to Design Organic Afterglow Probes?</em></p>
-<p>传统荧光成像通常需要实时光激发，而有机余辉成像能够在外部激发停止后继续采集发光信号，从而显著降低生物组织自发荧光的干扰，为高灵敏度分子成像提供新的思路。[1]<br>
-<img src="img-mx0fo37csq9.webp" width="1536" height="1024" alt="" loading="lazy" decoding="async"><br>
-近年来，随着有机发光材料和分子成像技术的发展，研究者逐渐从经验性的材料筛选走向更加理性的分子设计。[2–4]</p>
-<p>那么，如何设计一个理想的有机余辉探针？</p>
-<h2 id="01能量输入如何激活">01｜能量输入：如何激活？</h2>
-<p><strong>Energy Input</strong></p>
-<p>发光始于能量的输入。</p>
-<p>如何选择合适的激发方式，并将外部能量有效转化为可用于后续发光的能量，是余辉探针设计的首要问题。</p>
-<p>对于生物医学应用而言，激发效率、组织穿透能力和生物安全性同样值得关注。[3,5]</p>
-<h2 id="02能量储存如何让光持续">02｜能量储存：如何让光持续？</h2>
-<p><strong>Energy Storage</strong></p>
-<p>对于化学发光型有机余辉探针而言，其基本原理是通过化学反应将外部输入的能量储存在化学中间体中，随后通过中间体的分解逐渐释放能量。[2,3]</p>
-<p>储能中间体的形成效率、稳定性和分解动力学，共同影响余辉的强度与持续时间。</p>
-<p>值得注意的是，更长的余辉并不一定意味着更好的成像表现。如何平衡发光强度与持续时间，是分子设计中的重要问题。</p>
-<h2 id="03发光输出如何让光更有效">03｜发光输出：如何让光更有效？</h2>
-<p><strong>Light Emission</strong></p>
-<p>能量的释放并不意味着高效发光。</p>
-<p>如何提高化学激发效率、减少非辐射能量损失、优化能量传递过程以及调控发射波长，是提升有机余辉性能的重要途径。[3,4]</p>
-<p>特别是在生物医学成像中，发光信号还需要克服组织吸收和散射等因素的影响。</p>
-<p>因此，探针设计需要综合考虑余辉亮度、持续时间和发射波长，而非单纯追求某一项性能指标。</p>
-<h2 id="04生物响应如何让光携带信息">04｜生物响应：如何让光携带信息？</h2>
-<p><strong>Biological Responsiveness</strong></p>
-<p>一个理想的分子探针不仅需要发光，还需要让光具有明确的生物学意义。</p>
-<p>通过引入生物识别功能，使余辉信号与特定生物标志物或病理过程建立联系，可以实现从单纯的发光材料向可激活分子探针的转变。[5,6]</p>
-<p>这也是有机余辉在疾病检测、分子成像和精准诊疗中具有潜在应用价值的重要原因。</p>
-<h2 id="05从分子设计到生物医学应用">05｜从分子设计到生物医学应用</h2>
-<p><strong>From Molecular Design to Biomedical Applications</strong></p>
-<p>有机余辉探针的设计并非简单地追求更亮、更久或更长波长的发光，而是需要理解分子结构、化学反应、能量转化与生物功能之间的内在联系。</p>
-<p>我的研究主要围绕化学发光型有机余辉探针的分子设计、发光调控及其在肿瘤诊疗中的应用展开。</p>
-<p>在这一研究过程中，我始终关注一个基本问题：</p>
-<p><strong>如何通过化学分子设计，让光不仅能够持续存在，还能够准确地传递生命信息？</strong></p>
+<p>常规荧光成像通常在光激发的同时采集信号，因此探测器也会记录组织自发荧光。有机余辉探针在停止激发后仍可持续发光。待组织自发荧光衰减后再采集余辉信号，有助于降低成像背景。[1]</p>
+<figure class="md-fig"><img src="img-mx0fo37csq9.webp" width="1536" height="1024" alt="" loading="lazy" decoding="async"></figure>
+<p>设计有机余辉探针时，需要将分子结构与发光过程联系起来。[2–4] 以化学发光型探针为例，可以从能量输入、能量储存、发光输出和生物响应四个方面考察其性能。</p>
+<h2 id="01能量输入如何激活">01　激发方式与能量输入</h2>
+<p><strong>Excitation and Energy Input</strong></p>
+<p>选择激发方式时，首先要考察输入的能量能否有效驱动后续发光反应。用于生物成像时，还需根据目标组织的深度，权衡激发效率、组织穿透能力与生物安全性。[3,5]</p>
+<h2 id="02能量储存如何让光持续">02　储能中间体与余辉衰减</h2>
+<p><strong>Energy Storage and Afterglow Decay</strong></p>
+<p>在化学发光型有机余辉体系中，外部激发可促使储能中间体形成。停止激发后，中间体逐步分解，释放的能量可使发光分子进入激发态。[2,3]</p>
+<p>中间体的形成效率、稳定性和分解动力学共同影响余辉强度与持续时间。评价探针的成像性能时，应关注预定采集时间窗内的信号强度。即使余辉持续较久，信号过弱也会限制成像效果。</p>
+<h2 id="03发光输出如何让光更有效">03　发光效率与发射波长</h2>
+<p><strong>Emission Efficiency and Wavelength</strong></p>
+<p>中间体分解释放的能量有多少能够转化为光子，取决于化学激发、能量传递和激发态衰减等过程。提高化学激发效率、优化能量传递并减少非辐射损失，有助于提高发光效率。[3,4]</p>
+<p>在组织中，光的吸收和散射会影响探测器接收到的信号。因此，选择发射波长时，还需考虑成像深度、余辉亮度和信号采集时间。</p>
+<h2 id="04生物响应如何让光携带信息">04　生物识别与信号响应</h2>
+<p><strong>Biological Recognition and Signal Response</strong></p>
+<p>如何让余辉信号反映特定的生物学变化？一种设计思路是在探针中引入识别单元，使目标生物标志物参与调控发光过程。由此产生的信号变化可用于研究与该标志物相关的生物学过程。[5,6]</p>
+<h2 id="05从分子设计到生物医学应用">05　面向生物成像的分子设计</h2>
+<p><strong>Molecular Design for Biological Imaging</strong></p>
+<p>探针的分子结构影响能量的储存与释放，成像条件决定了哪些信号能够被有效采集。设计探针时，可以从目标生物标志物和信号采集时间窗出发，确定所需的响应特性、发射波长与衰减动力学。</p>
+<p>我主要研究化学发光型有机余辉探针的分子设计与发光调控，并探索其在肿瘤成像与治疗中的应用潜力。</p>
+<p><strong>如何通过分子设计，使探针在预定的成像时间窗内产生足够强的余辉信号，同时对目标生物标志物的变化作出响应？</strong></p>
 <hr>
 <h2 id="references">References</h2>
 <p>[1] Miao, Q. et al. Molecular afterglow imaging with bright, biodegradable polymer nanoparticles. <em>Nature Biotechnology</em>, <strong>2017</strong>, 35, 1102–1110.<br>
@@ -181,8 +171,8 @@ DOI: 10.1038/s41467-020-14307-y</p>
         <div class="wrap gb">
           <div class="gb__head">
             <h2 class="section-title" id="comments-title"><span data-l="en">Comments</span><span data-l="zh" lang="zh-CN">评论</span></h2>
-            <p class="gb__lead" data-l="en">Thoughts on this post, or a question? Comments are public.</p>
-            <p class="gb__lead" data-l="zh" lang="zh-CN">读完有想法，或者有问题，欢迎留下评论。评论会公开显示。</p>
+            <p class="gb__lead" data-l="en">Questions and comments on this article are welcome. Comments are public.</p>
+            <p class="gb__lead" data-l="zh" lang="zh-CN">欢迎就本文内容提出问题或分享见解。评论将公开显示。</p>
           </div>
 
           <figure class="gb__plot">
@@ -203,11 +193,11 @@ DOI: 10.1038/s41467-020-14307-y</p>
                 <div class="gb-tip" data-gb-tip hidden></div>
               </div>
             </div>
-            <figcaption><span data-l="en">Each point is a comment, placed by how long ago it was posted. Like an afterglow, it fades with time; likes make it brighter.</span><span data-l="zh" lang="zh-CN">每个点是一条评论，横轴是评论至今的时间。它会像余辉一样随时间慢慢变暗，被点赞会更亮。</span></figcaption>
+            <figcaption><span data-l="en">Each point represents a comment. The horizontal axis shows the time since posting. Points fade over time and brighten with each like.</span><span data-l="zh" lang="zh-CN">每个光点代表一条评论，横轴表示评论发布至今的时长。光点随时间逐渐变暗，每次点赞都会提高亮度。</span></figcaption>
           </figure>
 
           <form class="gb-form" data-gb-form novalidate>
-            <p class="gb-owner" data-gb-owner hidden><span data-l="en">Signed in as the site owner.</span><span data-l="zh" lang="zh-CN">已用博主身份登录。</span></p>
+            <p class="gb-owner" data-gb-owner hidden><span data-l="en">Signed in as the site owner.</span><span data-l="zh" lang="zh-CN">当前以站点所有者身份登录。</span></p>
             <div class="gb-replying" data-gb-replying hidden>
               <span><span data-l="en">Replying to</span><span data-l="zh" lang="zh-CN">回复</span> <b data-gb-reply-nick></b></span>
               <button class="gb-act" type="button" data-gb-cancel><span data-l="en">Cancel</span><span data-l="zh" lang="zh-CN">取消</span></button>
@@ -215,7 +205,7 @@ DOI: 10.1038/s41467-020-14307-y</p>
             <div class="gb-field">
               <label class="gb-label" for="gb-text"><span data-l="en">Comment</span><span data-l="zh" lang="zh-CN">评论</span></label>
               <div class="gb-text">
-                <textarea class="gb-input" id="gb-text" name="comment" rows="4" required aria-describedby="gb-chars" data-ph-en="Share a thought, or ask a question." data-ph-zh="写下你的看法，或者提个问题。"></textarea>
+                <textarea class="gb-input" id="gb-text" name="comment" rows="4" required aria-describedby="gb-chars" data-ph-en="Enter your question or comment." data-ph-zh="请填写您的问题或评论。"></textarea>
                 <span class="gb-meter" aria-hidden="true"><i></i></span>
               </div>
             </div>
@@ -237,7 +227,7 @@ DOI: 10.1038/s41467-020-14307-y</p>
                 <input id="gb-company" name="company" type="text" tabindex="-1" autocomplete="off">
               </div>
             </div>
-            <p class="gb-help" id="gb-help"><span data-l="en">Only the site owner can see your email.</span><span data-l="zh" lang="zh-CN">邮箱只有博主能看到，不会公开。</span></p>
+            <p class="gb-help" id="gb-help"><span data-l="en">Your email address is visible only to the site owner.</span><span data-l="zh" lang="zh-CN">仅站点所有者可查看您的邮箱地址。</span></p>
             <div class="gb-submit">
               <span class="gb-chars" id="gb-chars" data-gb-chars></span>
               <button class="gb-post" type="submit" data-gb-post><span data-l="en">Post comment</span><span data-l="zh" lang="zh-CN">发布评论</span></button>
@@ -249,7 +239,7 @@ DOI: 10.1038/s41467-020-14307-y</p>
             <p class="gb-total" data-gb-total></p>
             <ol class="gb-list" data-gb-list aria-labelledby="comments-title" tabindex="-1"></ol>
             <p class="gb-state" data-gb-state role="status"></p>
-            <noscript><p class="gb-state"><span data-l="en">Turn on JavaScript to read and post comments.</span><span data-l="zh" lang="zh-CN">需要开启 JavaScript 才能查看和发布评论。</span></p></noscript>
+            <noscript><p class="gb-state"><span data-l="en">Enable JavaScript to read and post comments.</span><span data-l="zh" lang="zh-CN">请启用 JavaScript 以查看和发布评论。</span></p></noscript>
             <button class="chip gb-more" type="button" data-gb-more hidden><span data-l="en">Show older comments</span><span data-l="zh" lang="zh-CN">查看更早的评论</span></button>
           </div>
         </div>
@@ -260,7 +250,7 @@ DOI: 10.1038/s41467-020-14307-y</p>
       <div class="wrap footer__row">
         <span>© 2026 Tianqi Zhao</span>
         <span class="footer__visits" data-visits data-api="https://tqzhao-guestbook.netlify.app/.netlify/functions/twikoo" hidden></span>
-        <span class="footer__links"><a href="/publications/"><span data-l="en">Publications</span><span data-l="zh" lang="zh-CN">论文</span></a><a href="/news/"><span data-l="en">News</span><span data-l="zh" lang="zh-CN">新闻</span></a><a href="/blog/"><span data-l="en">Blog</span><span data-l="zh" lang="zh-CN">博客</span></a><a href="/photos/"><span data-l="en">Photos</span><span data-l="zh" lang="zh-CN">照片</span></a><a href="/talks/"><span data-l="en">Talks and Posters</span><span data-l="zh" lang="zh-CN">报告与海报</span></a><a href="/reading/"><span data-l="en">Reading Notes</span><span data-l="zh" lang="zh-CN">读文献</span></a><a href="/blog/feed.xml">RSS</a></span>
+        <span class="footer__links"><a href="/publications/"><span data-l="en">Publications</span><span data-l="zh" lang="zh-CN">论文</span></a><a href="/news/"><span data-l="en">News</span><span data-l="zh" lang="zh-CN">新闻</span></a><a href="/blog/"><span data-l="en">Blog</span><span data-l="zh" lang="zh-CN">博客</span></a><a href="/photos/"><span data-l="en">Photos</span><span data-l="zh" lang="zh-CN">照片</span></a><a href="/talks/"><span data-l="en">Talks and Posters</span><span data-l="zh" lang="zh-CN">报告与海报</span></a><a href="/reading/"><span data-l="en">Reading Notes</span><span data-l="zh" lang="zh-CN">文献笔记</span></a><a href="/blog/feed.xml">RSS</a></span>
       </div>
     </footer>
 

@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>关灯之后 · Lights Off</title>
-<meta name="description" content="A small afterglow game: light the tissue, switch off, and find the tumors by the glow that stays after the background has faded.">
+<meta name="description" content="Explore time-gated afterglow imaging. Locate simulated tumors by detecting probe emission after tissue autofluorescence fades.">
 <meta name="theme-color" content="#05060f">
 <meta name="color-scheme" content="dark">
 <link rel="canonical" href="https://tqzhaone.github.io/playground/lights-off/">
@@ -13,7 +13,7 @@
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://tqzhaone.github.io/playground/lights-off/">
 <meta property="og:title" content="关灯之后 · Lights Off">
-<meta property="og:description" content="Light the tissue, switch off, and find the tumors by their afterglow.">
+<meta property="og:description" content="Locate simulated tumors by observing probe emission after excitation ends.">
 <meta property="og:image" content="https://tqzhaone.github.io/assets/img/play/lights-off.webp">
 <link rel="preload" href="/assets/fonts/fira-400.woff2" as="font" type="font/woff2" crossorigin>
 <style>
@@ -625,14 +625,14 @@
 </style>
 </head>
 <body>
-<canvas id="field" aria-label="组织切片 / Tissue section"></canvas>
+<canvas id="field" aria-label="模拟组织切片 / Simulated tissue section"></canvas>
 
 <a class="backhome glass" href="/playground/"><span aria-hidden="true">←</span><span data-l="zh">趣味</span><span data-l="en">Playground</span></a>
 
 <header class="title">
   <h1><span data-l="zh">关灯之后</span><span data-l="en">Lights Off</span></h1>
-  <p data-l="zh">按住「激发」照亮组织，松开关灯。背景光很快熄灭，肿瘤上的余辉还亮着，趁它没暗下去点中它。</p>
-  <p data-l="en">Hold “Excite” to light the tissue, then let go. The background dies away; the afterglow on the tumors stays lit for a while. Tap it before it fades.</p>
+  <p data-l="zh">按住「激发」照射模拟组织，松开后等待背景荧光衰减。点击仍有余辉信号的区域，定位模拟肿瘤。</p>
+  <p data-l="en">Hold the excitation button to illuminate the simulated tissue. Release it, wait for background fluorescence to fade, then tap the remaining probe signals to locate the tumors.</p>
 </header>
 
 <div class="hud glass">
@@ -673,7 +673,7 @@
 </div>
 
 <p class="sr-only" aria-live="polite" id="live"></p>
-<noscript><p style="position:fixed;inset:auto 0 50% 0;text-align:center">这个小游戏需要 JavaScript。 / This game needs JavaScript.</p></noscript>
+<noscript><p style="position:fixed;inset:auto 0 50% 0;text-align:center">请启用 JavaScript 以运行本演示。 / Enable JavaScript to run this demonstration.</p></noscript>
 
 <script>
 (() => {
@@ -697,24 +697,24 @@
   const STR = {
     zh: {
       doc: "关灯之后 · 余辉小游戏",
-      ready: "按住「激发」照亮组织",
-      lit: "照亮中，松开就关灯",
-      wait: "关灯了，等背景暗下去……",
-      now: "就是现在：点还亮着的点",
-      dark: "都暗了，再激发一次",
+      ready: "按住「激发」照射组织",
+      lit: "激发中，松开停止照射",
+      wait: "等待背景荧光衰减……",
+      now: "点击仍有余辉的区域",
+      dark: "信号已衰减，请再次激发",
       none: "激发次数用完了",
-      all: "全部找到了",
+      all: "已找到全部目标",
       lampOff: "按住激发",
       lampOn: "激发中",
-      hitLive: (n, m) => `找到一个，已找到 ${n} / ${m}`,
+      hitLive: (n, m) => `已定位目标 ${n} / ${m}`,
       bg: "背景光",
       nothing: "没有信号",
       introTitle: "关灯之后",
-      intro: "组织在光照下会发出自发荧光，关灯后很快就熄灭；余辉探针却能在关灯后继续发光好几秒。等背景暗下去再看，肿瘤就自己亮出来了。",
+      intro: "停止光照后，组织自发荧光迅速衰减，模拟肿瘤区域的探针仍可发出数秒的余辉。延迟采集信号有助于减小背景干扰。",
       steps: [
-        "按住「激发」（或空格键）照亮组织。按得越久，余辉越亮。",
-        "松开关灯。有些亮点很快就熄灭，那是背景光，别点。",
-        "趁余辉还亮着，点中留下来的亮点。每关的激发次数有限。",
+        "按住「激发」或空格键照射组织。延长照射时间可增强余辉。",
+        "松开后等待背景荧光衰减，避开迅速消失的亮点。",
+        "点击仍有余辉的区域。每关的激发次数有限。",
       ],
       start: "开始",
       clearTitle: (n) => `第 ${n} 关完成`,
@@ -722,33 +722,33 @@
       misses: "误点",
       gained: "本关得分",
       next: "下一关",
-      failTitle: "余辉暗下去了",
-      fail: (k) => `还有 ${k} 个肿瘤没找到，激发次数已经用完。`,
+      failTitle: "余辉已衰减",
+      fail: (k) => `激发次数已用完，尚有 ${k} 个目标未定位。`,
       retry: "再试一次",
-      levelLive: (n, m) => `第 ${n} 关，找出 ${m} 个肿瘤`,
-      note: "这是个示意小游戏：真实的组织自发荧光在纳秒内就消失，这里放慢了，好让眼睛看得见。",
-      field: "组织切片",
+      levelLive: (n, m) => `第 ${n} 关，定位 ${m} 个模拟肿瘤`,
+      note: "本演示放慢了背景荧光的衰减过程。实际组织自发荧光的寿命通常为纳秒量级。",
+      field: "模拟组织切片",
     },
     en: {
       doc: "Lights Off · an afterglow game",
-      ready: "Hold “Excite” to light the tissue",
-      lit: "Lit up. Let go to switch off",
+      ready: "Hold the button to illuminate the tissue",
+      lit: "Release to stop excitation",
       wait: "Lights off. Wait for the background to fade…",
-      now: "Now: tap what is still glowing",
-      dark: "All dark. Flash again",
+      now: "Tap the remaining signals",
+      dark: "Signal faded. Excite again",
       none: "No flashes left",
       all: "All found",
       lampOff: "Hold to excite",
-      lampOn: "Exciting",
-      hitLive: (n, m) => `Found one: ${n} of ${m}`,
+      lampOn: "Light on",
+      hitLive: (n, m) => `Found ${n} of ${m} targets`,
       bg: "background",
       nothing: "no signal",
       introTitle: "Lights Off",
-      intro: "Under light, tissue gives off its own glow (autofluorescence), and it dies away as soon as the light goes off. An afterglow probe keeps shining for seconds. Wait for the background to fade, and the tumors light themselves up.",
+      intro: "Tissue autofluorescence decays rapidly after excitation ends. In this model, probes in the simulated tumors continue to emit light for several seconds. Delaying image acquisition reduces background interference.",
       steps: [
-        "Hold “Excite” (or the space bar) to light the tissue. The longer you hold, the brighter the afterglow.",
-        "Let go. Some spots fade fast: that is background, so leave them.",
-        "Tap the spots that stay lit while they still glow. Each level has a few flashes.",
+        "Hold the excitation button or space bar. Longer illumination produces a brighter afterglow.",
+        "Release and wait for the background to fade. Avoid spots that disappear quickly.",
+        "Tap the spots that still glow. Each level allows a limited number of flashes.",
       ],
       start: "Start",
       clearTitle: (n) => `Level ${n} cleared`,
@@ -757,11 +757,11 @@
       gained: "Points",
       next: "Next level",
       failTitle: "The afterglow faded",
-      fail: (k) => `${k} tumor${k === 1 ? "" : "s"} still hidden, and no flashes left.`,
+      fail: (k) => `No flashes left. ${k} target${k === 1 ? "" : "s"} still hidden.`,
       retry: "Try again",
-      levelLive: (n, m) => `Level ${n}: find ${m} tumors`,
-      note: "A sketch, not a simulation: real tissue autofluorescence is gone within nanoseconds. It is slowed down here so you can see it.",
-      field: "Tissue section",
+      levelLive: (n, m) => `Level ${n} · Find ${m} simulated tumors`,
+      note: "Tissue autofluorescence typically has a lifetime of a few nanoseconds. This demonstration slows the decay for visibility.",
+      field: "Simulated tissue section",
     },
   };
   const T = (k) => STR[lang][k];

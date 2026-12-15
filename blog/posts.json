@@ -1,14 +1,14 @@
 [
  {
   "slug": "2026-11-28",
-  "title": "How to Design Organic Afterglow Probes?",
+  "title": "Designing Organic Afterglow Probes",
   "date": "2026-11-28",
   "tags": [
    "随笔"
   ],
   "minutes": 3,
   "pinned": true,
-  "version": "58958c472e6eefec0eea8c625f226d85065bbf27"
+  "version": "df3ace7ac7c665f4df5a33bbdcf5f4b976e4e746"
  },
  {
   "slug": "2026-11-26",
@@ -19,7 +19,7 @@
   ],
   "minutes": 1,
   "pinned": true,
-  "version": "d390b010dabe575205b0954de67cfe3b488c0a00"
+  "version": "f395fed83a061736eadb54f5147fa3eded86d460"
  },
  {
   "slug": "2024-06-20",
@@ -30,6 +30,6 @@
   ],
   "minutes": 1,
   "pinned": true,
-  "version": "f5dfc3c39bc1c4090e79801ed866c88a659ba396"
+  "version": "8473f03e3ba3bff383f2cd04c29ee4797780768f"
  }
 ]

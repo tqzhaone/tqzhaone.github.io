@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>鹈鹕骑车 3D</title>
+<meta name="description" content="互动式三维骑行动画。通过调整视角、速度与光照，观察鹈鹕的骑行动作和沿途景观。">
 <link rel="icon" href="../../assets/img/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="../../assets/img/apple-touch-icon.png">
 <style>
@@ -199,16 +200,16 @@
 </head>
 <body>
 <a class="backhome" href="../../" aria-label="返回 Tianqi Zhao 主页"><span aria-hidden="true">←</span>返回主页</a>
-<canvas id="scene" aria-label="3D 动画：戴着红头盔、围着条纹围巾的白鹈鹕骑红色自行车，车筐里装着鱼，沿乡间小路一直往前蹬"></canvas>
+<canvas id="scene" aria-label="3D 动画中，一只白鹈鹕戴着红色头盔，围着条纹围巾，骑红色自行车沿乡间小路前行。车筐里装着鱼。"></canvas>
 
 <header class="hud-top">
   <h1>鹈鹕骑车<span class="badge">3D</span></h1>
-  <p>拖动转视角 · 双指缩放 · 双击回正</p>
+  <p>拖动调整视角 · 双指缩放 · 双击复位</p>
 </header>
 
 <div class="hud-bottom" role="toolbar" aria-label="动画控制">
   <button type="button" id="btn-play">暂停</button>
-  <div class="seg" role="group" aria-label="蹬车速度">
+  <div class="seg" role="group" aria-label="骑行速度">
     <button type="button" data-speed="0.5" aria-pressed="false">慢</button>
     <button type="button" data-speed="1" aria-pressed="true">中</button>
     <button type="button" data-speed="1.8" aria-pressed="false">快</button>
@@ -219,7 +220,7 @@
 </div>
 
 <div id="bubble" class="bubble" aria-live="polite" hidden></div>
-<div id="status" role="status">正在搭建场景…</div>
+<div id="status" role="status">正在加载场景…</div>
 
 <script src="../../assets/vendor/three.min.js"></script>
 <script>
@@ -234,7 +235,7 @@
   }
 
   if (typeof THREE === 'undefined') {
-    fail('3D 引擎没能加载出来，刷新一下页面试试。');
+    fail('3D 引擎加载失败，请刷新页面重试。');
     return;
   }
 
@@ -242,7 +243,7 @@
     start();
   } catch (err) {
     if (window.console) console.error(err);
-    fail('场景没能搭起来：' + (err && err.message ? err.message : String(err)));
+    fail('场景初始化失败。' + (err && err.message ? err.message : String(err)));
   }
 
   function start() {
@@ -253,7 +254,7 @@
     try {
       renderer = new THREE.WebGLRenderer({ canvas: canvas, antialias: true, powerPreference: 'high-performance' });
     } catch (e) {
-      fail('这个浏览器没法开启 WebGL，暂时显示不了 3D 场景。');
+      fail('当前浏览器无法启用 WebGL，暂时无法显示 3D 场景。');
       return;
     }
     renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));

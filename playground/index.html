@@ -4,7 +4,7 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
     <title>Playground | Tianqi Zhao</title>
-    <meta name="description" content="Small things Tianqi Zhao made: afterglow toys from the lab, classic games in afterglow colours, a decay-fitting tool, a DOI-to-reference tool, and two animations.">
+    <meta name="description" content="Interactive models of afterglow imaging and thermometry, decay fitting, reference formatting, games and animations by Tianqi Zhao.">
     <meta name="theme-color" content="#000000">
     <meta name="color-scheme" content="light dark">
     <link rel="canonical" href="https://tqzhaone.github.io/playground/">
@@ -14,7 +14,7 @@
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://tqzhaone.github.io/playground/">
     <meta property="og:title" content="Tianqi Zhao · Playground">
-    <meta property="og:description" content="Small things Tianqi Zhao made: afterglow toys from the lab, classic games in afterglow colours, a decay-fitting tool, a DOI-to-reference tool, and two animations.">
+    <meta property="og:description" content="Interactive models of afterglow imaging and thermometry, decay fitting, reference formatting, games and animations by Tianqi Zhao.">
     <meta property="og:image" content="https://tqzhaone.github.io/assets/img/play/lights-off.webp">
     <meta name="twitter:card" content="summary_large_image">
     <link rel="preload" href="/assets/fonts/cardo-400.woff2" as="font" type="font/woff2" crossorigin>
@@ -52,12 +52,12 @@
         <div class="nav__group" data-navgroup>
           <button class="nav__toggle" type="button" aria-expanded="false" aria-controls="nav-updates"><span data-l="en">Updates</span><span data-l="zh" lang="zh-CN">动态</span><svg class="nav__chev" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M3 4.5 6 7.5 9 4.5"></path></svg></button>
           <div class="nav__menu nav__menu--two" id="nav-updates">
-            <a href="/publications/"><span class="nav__item"><span data-l="en">Publications</span><span data-l="zh" lang="zh-CN">论文</span></span><span class="nav__hint"><span data-l="en">Journal articles, with BibTeX</span><span data-l="zh" lang="zh-CN">期刊论文与引用格式</span></span></a>
-            <a href="/news/"><span class="nav__item"><span data-l="en">News</span><span data-l="zh" lang="zh-CN">新闻</span></span><span class="nav__hint"><span data-l="en">Papers, talks, awards</span><span data-l="zh" lang="zh-CN">论文、会议、获奖</span></span></a>
-            <a href="/blog/"><span class="nav__item"><span data-l="en">Blog</span><span data-l="zh" lang="zh-CN">博客</span></span><span class="nav__hint"><span data-l="en">Long reads and notes</span><span data-l="zh" lang="zh-CN">长文与随笔</span></span></a>
-            <a href="/photos/"><span class="nav__item"><span data-l="en">Photos</span><span data-l="zh" lang="zh-CN">照片</span></span><span class="nav__hint"><span data-l="en">The lab, travel, life</span><span data-l="zh" lang="zh-CN">实验室、旅行与生活</span></span></a>
-            <a href="/talks/"><span class="nav__item"><span data-l="en">Talks and Posters</span><span data-l="zh" lang="zh-CN">报告与海报</span></span><span class="nav__hint"><span data-l="en">Slides and conference posters</span><span data-l="zh" lang="zh-CN">报告幻灯片与会议海报</span></span></a>
-            <a href="/reading/"><span class="nav__item"><span data-l="en">Reading Notes</span><span data-l="zh" lang="zh-CN">读文献</span></span><span class="nav__hint"><span data-l="en">Notes on research papers</span><span data-l="zh" lang="zh-CN">论文阅读笔记</span></span></a>
+            <a href="/publications/"><span class="nav__item"><span data-l="en">Publications</span><span data-l="zh" lang="zh-CN">论文</span></span><span class="nav__hint"><span data-l="en">Journal articles and BibTeX records</span><span data-l="zh" lang="zh-CN">期刊论文与 BibTeX 引文</span></span></a>
+            <a href="/news/"><span class="nav__item"><span data-l="en">News</span><span data-l="zh" lang="zh-CN">新闻</span></span><span class="nav__hint"><span data-l="en">Publications, conferences and awards</span><span data-l="zh" lang="zh-CN">论文发表、学术会议与获奖信息</span></span></a>
+            <a href="/blog/"><span class="nav__item"><span data-l="en">Blog</span><span data-l="zh" lang="zh-CN">博客</span></span><span class="nav__hint"><span data-l="en">Research notes and personal essays</span><span data-l="zh" lang="zh-CN">研究札记与个人随笔</span></span></a>
+            <a href="/photos/"><span class="nav__item"><span data-l="en">Photos</span><span data-l="zh" lang="zh-CN">照片</span></span><span class="nav__hint"><span data-l="en">Laboratory life and travel</span><span data-l="zh" lang="zh-CN">实验室日常与旅行记录</span></span></a>
+            <a href="/talks/"><span class="nav__item"><span data-l="en">Talks and Posters</span><span data-l="zh" lang="zh-CN">报告与海报</span></span><span class="nav__hint"><span data-l="en">Presentation slides and conference posters</span><span data-l="zh" lang="zh-CN">学术报告幻灯片与会议海报</span></span></a>
+            <a href="/reading/"><span class="nav__item"><span data-l="en">Reading Notes</span><span data-l="zh" lang="zh-CN">文献笔记</span></span><span class="nav__hint"><span data-l="en">Notes on research articles</span><span data-l="zh" lang="zh-CN">论文中的研究问题、方法与主要发现</span></span></a>
           </div>
         </div>
         <a href="/videos/"><span data-l="en">Videos</span><span data-l="zh" lang="zh-CN">视频</span></a>
@@ -91,14 +91,14 @@
         <div class="wrap">
           <header class="page-head">
             <h1 class="section-title page-head__title" id="page-title"><span data-l="en">Playground</span><span data-l="zh" lang="zh-CN">趣味</span></h1>
-            <p class="page-head__lead" data-l="en">Small things I made: toys from my research, classic games and a couple of tools. Each one is a single web page that runs in the browser — nothing to install.</p>
-            <p class="page-head__lead" data-l="zh" lang="zh-CN">做着玩的小作品：和研究有关的小玩意、经典小游戏，还有两个实用工具。每个都是单独的一张网页，浏览器里直接跑，不用装任何东西。</p>
+            <p class="page-head__lead" data-l="en">Explore interactive research demonstrations, games, data analysis tools and animations in your browser.</p>
+            <p class="page-head__lead" data-l="zh" lang="zh-CN">这里收录了我制作的科研演示、小游戏、实用工具和交互动画，均可直接在浏览器中体验。</p>
           </header>
           <section class="playgroup" aria-labelledby="pg-lab">
             <div class="playgroup__head">
-              <h2 class="playgroup__title" id="pg-lab"><span data-l="en">From the lab</span><span data-l="zh" lang="zh-CN">和研究有关</span></h2>
-              <p class="playgroup__lead" data-l="en">Afterglow, phosphors and luminescence thermometry, made into things to play with.</p>
-              <p class="playgroup__lead" data-l="zh" lang="zh-CN">余辉、发光材料和荧光测温，做成可以动手玩的小东西。</p>
+              <h2 class="playgroup__title" id="pg-lab"><span data-l="en">Research demonstrations</span><span data-l="zh" lang="zh-CN">科研演示</span></h2>
+              <p class="playgroup__lead" data-l="en">Explore persistent luminescence, time-gated imaging and luminescence thermometry through interactive models.</p>
+              <p class="playgroup__lead" data-l="zh" lang="zh-CN">通过交互模型了解长余辉发光、时间门控成像和发光测温的基本原理。</p>
             </div>
             <div class="plays">
               <a class="play play--lights-off" href="/playground/lights-off/">
@@ -106,8 +106,8 @@
                 <div class="play__body">
                   <p class="play__kicker">Canvas · <span data-l="en">Game</span><span data-l="zh" lang="zh-CN">小游戏</span></p>
                   <h3 class="play__title"><span data-l="en">Lights Off</span><span data-l="zh" lang="zh-CN">关灯之后</span></h3>
-                  <p class="play__text" data-l="en">Under the lamp the whole tissue glows; switch it off and the background dies away, while the afterglow on the tumors keeps shining. Pick your moment and tap them.</p>
-                  <p class="play__text" data-l="zh" lang="zh-CN">灯亮时整块组织都在发光，关灯后背景很快熄灭，肿瘤上的余辉还亮着，看准时机点中它们。</p>
+                  <p class="play__text" data-l="en">In this simulation, tissue autofluorescence fades after excitation stops. Identify the simulated tumor sites while the afterglow remains visible.</p>
+                  <p class="play__text" data-l="zh" lang="zh-CN">停止激发后，模拟组织的自发荧光迅速衰减。根据仍可见的余辉信号，判断模拟肿瘤的位置。</p>
                   <p class="play__cue"><span data-l="en">Open</span><span data-l="zh" lang="zh-CN">打开</span><span class="play__arrow" aria-hidden="true">→</span></p>
                 </div>
               </a>
@@ -116,8 +116,8 @@
                 <div class="play__body">
                   <p class="play__kicker"><span data-l="en">Canvas · Interactive</span><span data-l="zh" lang="zh-CN">Canvas · 互动</span></p>
                   <h3 class="play__title"><span data-l="en">Afterglow secret</span><span data-l="zh" lang="zh-CN">余辉密信</span></h3>
-                  <p class="play__text" data-l="en">A line printed in two phosphors: under the lamp you read the decoy, after lights-off only the real line glows. Write one and send it as a link.</p>
-                  <p class="play__text" data-l="zh" lang="zh-CN">一句话用两种材料印在一起：灯亮时读到的是伪装，关灯后只剩真话。写好以后可以生成链接发给别人。</p>
+                  <p class="play__text" data-l="en">Two simulated materials have different afterglow lifetimes. Switch off the light to reveal a hidden message, then share it via a link.</p>
+                  <p class="play__text" data-l="zh" lang="zh-CN">利用两种模拟材料的余辉寿命差异隐藏信息。停止激发后，短寿命信号先衰减，隐藏的文字逐渐显现。可通过链接分享。</p>
                   <p class="play__cue"><span data-l="en">Open</span><span data-l="zh" lang="zh-CN">打开</span><span class="play__arrow" aria-hidden="true">→</span></p>
                 </div>
               </a>
@@ -126,8 +126,8 @@
                 <div class="play__body">
                   <p class="play__kicker"><span data-l="en">Canvas · Interactive</span><span data-l="zh" lang="zh-CN">Canvas · 互动</span></p>
                   <h3 class="play__title"><span data-l="en">Glow wall</span><span data-l="zh" lang="zh-CN">夜光涂鸦墙</span></h3>
-                  <p class="play__text" data-l="en">Draw with ultraviolet light on a phosphor wall: four persistent phosphors, each with its own colour and lifetime. Infrared wipes the stored charge.</p>
-                  <p class="play__text" data-l="zh" lang="zh-CN">用紫外光在夜光墙上画画，四种长余辉材料各有颜色和余辉时长；红外光能把存着的能量一下子放掉。</p>
+                  <p class="play__text" data-l="en">Draw with simulated ultraviolet light. Compare four materials with different emission colors and decay times, then use infrared stimulation to erase the image.</p>
+                  <p class="play__text" data-l="zh" lang="zh-CN">用模拟紫外光绘图，比较四种材料的发光颜色和余辉衰减过程，并观察模拟红外刺激产生的擦除效果。</p>
                   <p class="play__cue"><span data-l="en">Open</span><span data-l="zh" lang="zh-CN">打开</span><span class="play__arrow" aria-hidden="true">→</span></p>
                 </div>
               </a>
@@ -136,8 +136,8 @@
                 <div class="play__body">
                   <p class="play__kicker"><span data-l="en">Chart · Game</span><span data-l="zh" lang="zh-CN">图表 · 小游戏</span></p>
                   <h3 class="play__title"><span data-l="en">Guess the temperature</span><span data-l="zh" lang="zh-CN">猜温度</span></h3>
-                  <p class="play__text" data-l="en">Read a Cr³⁺ emission spectrum: the ratio of the broad band to the sharp line is a thermometer. Five rounds, with a Boltzmann plot.</p>
-                  <p class="play__text" data-l="zh" lang="zh-CN">看 Cr³⁺ 的发射光谱猜温度：宽带和锐线的比值就是一支温度计。一局五轮，附玻尔兹曼图。</p>
+                  <p class="play__text" data-l="en">Use the ratio of the peak heights of the broad band and the sharp line in a simulated Cr³⁺ spectrum to estimate temperature. Compare five estimates using a Boltzmann plot.</p>
+                  <p class="play__text" data-l="zh" lang="zh-CN">根据模拟 Cr³⁺ 发射光谱中宽带发射与锐线发射的峰高比估算温度。完成五轮测温后，可查看玻尔兹曼图。</p>
                   <p class="play__cue"><span data-l="en">Open</span><span data-l="zh" lang="zh-CN">打开</span><span class="play__arrow" aria-hidden="true">→</span></p>
                 </div>
               </a>
@@ -146,8 +146,8 @@
           <section class="playgroup" aria-labelledby="pg-games">
             <div class="playgroup__head">
               <h2 class="playgroup__title" id="pg-games"><span data-l="en">Games</span><span data-l="zh" lang="zh-CN">小游戏</span></h2>
-              <p class="playgroup__lead" data-l="en">Catch stars on the lake or try a classic in afterglow colours.</p>
-              <p class="playgroup__lead" data-l="zh" lang="zh-CN">去湖上接星光，或玩一局余辉配色的经典游戏。</p>
+              <p class="playgroup__lead" data-l="en">Guide a paper boat across a mountain lake or explore classic games inspired by afterglow imaging.</p>
+              <p class="playgroup__lead" data-l="zh" lang="zh-CN">在雪山下的湖面收集星光，或体验采用余辉成像色标的经典游戏。</p>
             </div>
             <div class="plays">
               <a class="play play--starlake" href="/playground/starlake/">
@@ -155,8 +155,8 @@
                 <div class="play__body">
                   <p class="play__kicker">Canvas · <span data-l="en">Game</span><span data-l="zh" lang="zh-CN">小游戏</span></p>
                   <h3 class="play__title"><span data-l="en">Starlake</span><span data-l="zh" lang="zh-CN">雪夜拾光</span></h3>
-                  <p class="play__text" data-l="en">Steer a paper boat under snowy peaks. Catch 20 gold stars in 60 seconds, collect blue shields and dodge the red ice.</p>
-                  <p class="play__text" data-l="zh" lang="zh-CN">在雪山下划一叶纸船，接住金星，收集青色护盾，躲开红冰晶。坚持 60 秒，集齐 20 颗星光就能过关。</p>
+                  <p class="play__text" data-l="en">Steer a paper boat for 60 seconds and collect at least 20 gold stars. Each turquoise shield protects the boat from one collision with red ice.</p>
+                  <p class="play__text" data-l="zh" lang="zh-CN">操控纸船，收集金星与青色护盾，避开红色冰晶。坚持 60 秒并接住至少 20 颗金星即可通关。</p>
                   <p class="play__cue"><span data-l="en">Open</span><span data-l="zh" lang="zh-CN">打开</span><span class="play__arrow" aria-hidden="true">→</span></p>
                 </div>
               </a>
@@ -165,8 +165,8 @@
                 <div class="play__body">
                   <p class="play__kicker">Canvas · <span data-l="en">Game</span><span data-l="zh" lang="zh-CN">小游戏</span></p>
                   <h3 class="play__title"><span data-l="en">Snake</span><span data-l="zh" lang="zh-CN">贪吃蛇</span></h3>
-                  <p class="play__text" data-l="en">Hot at the head and cooling along the body; the path behind it glows and fades, and a bonus orb cools down the colour table the longer you leave it.</p>
-                  <p class="play__text" data-l="zh" lang="zh-CN">蛇头最热，往后一路冷却；走过的格子亮一下再暗下去；不时出现的奖励光球会慢慢冷却，越早吃到分越高。</p>
+                  <p class="play__text" data-l="en">A fading trail reveals the path of the snake. Collect bonus orbs early to earn more points.</p>
+                  <p class="play__text" data-l="zh" lang="zh-CN">蛇身的颜色沿移动方向变化，尾迹逐渐消退。越早收集奖励光球，得分越高。</p>
                   <p class="play__cue"><span data-l="en">Open</span><span data-l="zh" lang="zh-CN">打开</span><span class="play__arrow" aria-hidden="true">→</span></p>
                 </div>
               </a>
@@ -175,8 +175,8 @@
                 <div class="play__body">
                   <p class="play__kicker">Canvas · <span data-l="en">Game</span><span data-l="zh" lang="zh-CN">小游戏</span></p>
                   <h3 class="play__title"><span data-l="en">Tetris</span><span data-l="zh" lang="zh-CN">俄罗斯方块</span></h3>
-                  <p class="play__text" data-l="en">The falling piece is lit violet; once it lands it glows red-hot and cools towards blue, so the stack shows when each block arrived.</p>
-                  <p class="play__text" data-l="zh" lang="zh-CN">下落的方块被紫光照亮，落定后开始发余辉，从红色慢慢冷却成蓝色，越早落下的越冷。</p>
+                  <p class="play__text" data-l="en">Falling blocks glow violet. Once they land, their colors shift from red to blue, revealing the order in which they settled.</p>
+                  <p class="play__text" data-l="zh" lang="zh-CN">下落中的方块呈紫色，落定后由红色逐渐变为蓝色。通过颜色可以判断方块落定的先后顺序。</p>
                   <p class="play__cue"><span data-l="en">Open</span><span data-l="zh" lang="zh-CN">打开</span><span class="play__arrow" aria-hidden="true">→</span></p>
                 </div>
               </a>
@@ -185,8 +185,8 @@
                 <div class="play__body">
                   <p class="play__kicker">HTML · <span data-l="en">Game</span><span data-l="zh" lang="zh-CN">小游戏</span></p>
                   <h3 class="play__title"><span data-l="en">2048</span><span data-l="zh" lang="zh-CN">2048</span></h3>
-                  <p class="play__text" data-l="en">Merge equal tiles to reach 2048. The bigger a tile, the brighter it glows, from deep violet up through blue, green and yellow to red.</p>
-                  <p class="play__text" data-l="zh" lang="zh-CN">合并相同的方块，凑出 2048。方块越大越亮，颜色从深紫经过蓝、绿、黄一路走到红。</p>
+                  <p class="play__text" data-l="en">Merge matching tiles to reach 2048. As the values increase, the colors progress from violet through blue, green and yellow to red.</p>
+                  <p class="play__text" data-l="zh" lang="zh-CN">合并数值相同的方块，目标是得到 2048。随着数值增大，方块颜色从深紫色依次过渡到蓝、绿、黄和红色。</p>
                   <p class="play__cue"><span data-l="en">Open</span><span data-l="zh" lang="zh-CN">打开</span><span class="play__arrow" aria-hidden="true">→</span></p>
                 </div>
               </a>
@@ -195,8 +195,8 @@
                 <div class="play__body">
                   <p class="play__kicker">HTML · <span data-l="en">Game</span><span data-l="zh" lang="zh-CN">小游戏</span></p>
                   <h3 class="play__title"><span data-l="en">Minesweeper</span><span data-l="zh" lang="zh-CN">扫雷</span></h3>
-                  <p class="play__text" data-l="en">Three levels, and the first click is always safe. The numbers glow in the radiance colours: the more mines around, the hotter.</p>
-                  <p class="play__text" data-l="zh" lang="zh-CN">三种难度，第一下不会踩雷。数字按辐射色标上色，周围的雷越多，颜色越热。</p>
+                  <p class="play__text" data-l="en">Choose one of three difficulty levels. The first move is always safe. Warmer colors indicate more neighboring mines.</p>
+                  <p class="play__text" data-l="zh" lang="zh-CN">可选三种难度，首次点击始终安全。数字颜色越接近暖色，相邻格中的地雷越多。</p>
                   <p class="play__cue"><span data-l="en">Open</span><span data-l="zh" lang="zh-CN">打开</span><span class="play__arrow" aria-hidden="true">→</span></p>
                 </div>
               </a>
@@ -205,8 +205,8 @@
           <section class="playgroup" aria-labelledby="pg-tools">
             <div class="playgroup__head">
               <h2 class="playgroup__title" id="pg-tools"><span data-l="en">Tools</span><span data-l="zh" lang="zh-CN">实用工具</span></h2>
-              <p class="playgroup__lead" data-l="en">For writing papers and working with data. Everything runs in your browser.</p>
-              <p class="playgroup__lead" data-l="zh" lang="zh-CN">写论文、处理数据时用得上，全部在浏览器里运行。</p>
+              <p class="playgroup__lead" data-l="en">Fit luminescence decay curves or format references from DOIs in your browser.</p>
+              <p class="playgroup__lead" data-l="zh" lang="zh-CN">在浏览器中拟合余辉衰减曲线，或根据 DOI 生成参考文献。</p>
             </div>
             <div class="plays">
               <a class="play play--decay-fit" href="/playground/decay-fit/">
@@ -214,8 +214,8 @@
                 <div class="play__body">
                   <p class="play__kicker"><span data-l="en">Tool</span><span data-l="zh" lang="zh-CN">工具</span></p>
                   <h3 class="play__title"><span data-l="en">Afterglow decay fitting</span><span data-l="zh" lang="zh-CN">余辉寿命拟合</span></h3>
-                  <p class="play__text" data-l="en">Paste a decay curve and fit one to three exponentials: lifetimes with errors, the average lifetime and the residuals. Nothing is uploaded.</p>
-                  <p class="play__text" data-l="zh" lang="zh-CN">粘贴衰减曲线，单、双、三指数拟合，给出各个寿命、误差、平均寿命和残差图。数据不会上传。</p>
+                  <p class="play__text" data-l="en">Fit a decay curve with one, two or three exponential components. Review lifetimes, standard errors, the intensity-weighted mean lifetime and residuals. Data are processed locally.</p>
+                  <p class="play__text" data-l="zh" lang="zh-CN">选择单指数、双指数或三指数模型拟合衰减曲线，查看各组分的寿命及其标准误、强度加权平均寿命和残差图。数据仅在本地浏览器中处理。</p>
                   <p class="play__cue"><span data-l="en">Open</span><span data-l="zh" lang="zh-CN">打开</span><span class="play__arrow" aria-hidden="true">→</span></p>
                 </div>
               </a>
@@ -224,8 +224,8 @@
                 <div class="play__body">
                   <p class="play__kicker"><span data-l="en">Tool</span><span data-l="zh" lang="zh-CN">工具</span></p>
                   <h3 class="play__title"><span data-l="en">DOI to reference</span><span data-l="zh" lang="zh-CN">DOI 转参考文献</span></h3>
-                  <p class="play__text" data-l="en">Paste DOIs and get references in GB/T 7714, APA, ACS, BibTeX or RIS, from Crossref.</p>
-                  <p class="play__text" data-l="zh" lang="zh-CN">粘贴 DOI，一键生成 GB/T 7714、APA、ACS、BibTeX 或 RIS 格式的参考文献。</p>
+                  <p class="play__text" data-l="en">Retrieve publication metadata from Crossref using DOIs. Format references in GB/T 7714, APA or ACS style, or export BibTeX or RIS records.</p>
+                  <p class="play__text" data-l="zh" lang="zh-CN">根据 DOI 从 Crossref 获取文献信息，生成 GB/T 7714、APA 或 ACS 格式的参考文献，或导出 BibTeX、RIS 记录。</p>
                   <p class="play__cue"><span data-l="en">Open</span><span data-l="zh" lang="zh-CN">打开</span><span class="play__arrow" aria-hidden="true">→</span></p>
                 </div>
               </a>
@@ -234,8 +234,8 @@
           <section class="playgroup" aria-labelledby="pg-art">
             <div class="playgroup__head">
               <h2 class="playgroup__title" id="pg-art"><span data-l="en">Simulations and animations</span><span data-l="zh" lang="zh-CN">模拟与动画</span></h2>
-              <p class="playgroup__lead" data-l="en">Things to watch: a simulation and two animations.</p>
-              <p class="playgroup__lead" data-l="zh" lang="zh-CN">看着就好玩的：一个模拟，两个动画。</p>
+              <p class="playgroup__lead" data-l="en">Explore cellular automata and interactive animations.</p>
+              <p class="playgroup__lead" data-l="zh" lang="zh-CN">通过交互式模拟和动画观察图案演化、物体运动与光影变化。</p>
             </div>
             <div class="plays">
               <a class="play play--life" href="/playground/life/">
@@ -243,8 +243,8 @@
                 <div class="play__body">
                   <p class="play__kicker"><span data-l="en">Canvas · Simulation</span><span data-l="zh" lang="zh-CN">Canvas · 模拟</span></p>
                   <h3 class="play__title"><span data-l="en">Game of Life</span><span data-l="zh" lang="zh-CN">生命游戏</span></h3>
-                  <p class="play__text" data-l="en">Conway's Game of Life where dying cells keep glowing, so gliders and spaceships leave trails. Draw your own, or pick a classic pattern.</p>
-                  <p class="play__text" data-l="zh" lang="zh-CN">康威的生命游戏，死去的格子会留一会儿余辉，滑翔机和飞船走过的路都看得见。可以自己画，也有经典图案。</p>
+                  <p class="play__text" data-l="en">Explore Conway’s Game of Life. Fading cells trace the paths of gliders and spaceships. Draw a pattern or choose a preset.</p>
+                  <p class="play__text" data-l="zh" lang="zh-CN">在康威生命游戏中，消亡的细胞会留下逐渐衰减的光迹，便于观察滑翔机等图案的移动路径。可自行绘制或选择预设图案。</p>
                   <p class="play__cue"><span data-l="en">Open</span><span data-l="zh" lang="zh-CN">打开</span><span class="play__arrow" aria-hidden="true">→</span></p>
                 </div>
               </a>
@@ -253,8 +253,8 @@
                 <div class="play__body">
                   <p class="play__kicker">3D · WebGL</p>
                   <h3 class="play__title"><span data-l="en">Pelican on a bicycle</span><span data-l="zh" lang="zh-CN">鹈鹕骑车</span></h3>
-                  <p class="play__text" data-l="en">A pelican in a red helmet and striped scarf pedals down a country road with a basket of fish — the classic “pelican on a bicycle” test for AI, built out in 3D. Ring the bell, or switch to dusk.</p>
-                  <p class="play__text" data-l="zh" lang="zh-CN">戴红头盔、围条纹围巾的鹈鹕沿着乡间小路蹬车，车筐里装着鱼 ——「鹈鹕骑自行车」这道考 AI 的老题，做成了 3D。可以按铃，也能切到黄昏。</p>
+                  <p class="play__text" data-l="en">Explore a 3D animation of a pelican cycling along a country road. Change the viewing angle, ring the bell or switch to dusk.</p>
+                  <p class="play__text" data-l="zh" lang="zh-CN">三维动画展示鹈鹕沿乡间小路骑行的场景。可调整视角和速度、按响车铃或切换至黄昏场景。</p>
                   <p class="play__cue"><span data-l="en">Open</span><span data-l="zh" lang="zh-CN">打开</span><span class="play__arrow" aria-hidden="true">→</span></p>
                 </div>
               </a>
@@ -263,8 +263,8 @@
                 <div class="play__body">
                   <p class="play__kicker"><span data-l="en">Canvas · Animation</span><span data-l="zh" lang="zh-CN">Canvas · 动画</span></p>
                   <h3 class="play__title"><span data-l="en">The Eiffel Tower at night</span><span data-l="zh" lang="zh-CN">埃菲尔铁塔之夜</span></h3>
-                  <p class="play__text" data-l="en">The tower draws itself from the ground up, the gold lighting comes on over the Seine, and then the whole lattice starts to sparkle.</p>
-                  <p class="play__text" data-l="zh" lang="zh-CN">铁塔从地面一层层自己长上去，塞纳河上的金色灯光依次亮起，然后整座铁塔开始闪烁。</p>
+                  <p class="play__text" data-l="en">Watch the Eiffel Tower take shape, then observe the nighttime lighting and its reflection in the Seine.</p>
+                  <p class="play__text" data-l="zh" lang="zh-CN">观看埃菲尔铁塔逐层建成的动画，欣赏夜间灯光及其在塞纳河中的倒影。</p>
                   <p class="play__cue"><span data-l="en">Open</span><span data-l="zh" lang="zh-CN">打开</span><span class="play__arrow" aria-hidden="true">→</span></p>
                 </div>
               </a>
@@ -278,7 +278,7 @@
       <div class="wrap footer__row">
         <span>© 2026 Tianqi Zhao</span>
         <span class="footer__visits" data-visits data-api="https://tqzhao-guestbook.netlify.app/.netlify/functions/twikoo" hidden></span>
-        <span class="footer__links"><a href="/publications/"><span data-l="en">Publications</span><span data-l="zh" lang="zh-CN">论文</span></a><a href="/news/"><span data-l="en">News</span><span data-l="zh" lang="zh-CN">新闻</span></a><a href="/blog/"><span data-l="en">Blog</span><span data-l="zh" lang="zh-CN">博客</span></a><a href="/photos/"><span data-l="en">Photos</span><span data-l="zh" lang="zh-CN">照片</span></a><a href="/talks/"><span data-l="en">Talks and Posters</span><span data-l="zh" lang="zh-CN">报告与海报</span></a><a href="/reading/"><span data-l="en">Reading Notes</span><span data-l="zh" lang="zh-CN">读文献</span></a><a href="/blog/feed.xml">RSS</a></span>
+        <span class="footer__links"><a href="/publications/"><span data-l="en">Publications</span><span data-l="zh" lang="zh-CN">论文</span></a><a href="/news/"><span data-l="en">News</span><span data-l="zh" lang="zh-CN">新闻</span></a><a href="/blog/"><span data-l="en">Blog</span><span data-l="zh" lang="zh-CN">博客</span></a><a href="/photos/"><span data-l="en">Photos</span><span data-l="zh" lang="zh-CN">照片</span></a><a href="/talks/"><span data-l="en">Talks and Posters</span><span data-l="zh" lang="zh-CN">报告与海报</span></a><a href="/reading/"><span data-l="en">Reading Notes</span><span data-l="zh" lang="zh-CN">文献笔记</span></a><a href="/blog/feed.xml">RSS</a></span>
       </div>
     </footer>
 

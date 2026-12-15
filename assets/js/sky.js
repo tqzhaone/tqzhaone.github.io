@@ -33,14 +33,14 @@
     return 0.65;
   }
 
-  /* The line under the hint: [English, as a phrase that fits "It's ___ in Nanjing"; Chinese]. */
+  /* Weather labels below the hint, in English and Chinese. */
   const CAPTION = {
-    rain: ["raining", "正在下雨，画面里也在下。"],
-    snow: ["snowing", "正在下雪，画面里也在下。"],
-    storm: ["storming", "有雷阵雨，画面里也是。"],
-    fog: ["foggy", "起雾了，画面里也是。"],
-    overcast: ["overcast", "阴天，画面里也阴着。"],
-    night: ["night", "已经入夜，画面里也是夜晚。"],
+    rain: ["Rain", "雨"],
+    snow: ["Snow", "雪"],
+    storm: ["Thunderstorms", "雷阵雨"],
+    fog: ["Fog", "雾"],
+    overcast: ["Overcast", "阴"],
+    night: ["Night", "夜间"],
   };
 
   let weather = null; // { code, isDay, here }
@@ -65,8 +65,8 @@
     const [en, cn] = CAPTION[key];
     const here = weather.here;
     note.textContent = zh()
-      ? `${here ? "你那里" : "南京"}${cn}`
-      : `It's ${en} ${here ? "where you are" : "in Nanjing"} right now, so it's ${en} here too.`;
+      ? `${here ? "本地" : "南京"} · ${cn}`
+      : `${here ? "Local" : "Nanjing"} · ${en}`;
     note.hidden = false;
   }
 

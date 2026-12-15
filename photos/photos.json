@@ -6,7 +6,8 @@
   "w": 2000,
   "h": 667,
   "date": "2026-12-14",
-  "caption": "景色"
+  "caption": "雪山与林带",
+  "caption_en": "Snowcapped mountains beyond a belt of trees"
  },
  {
   "id": "p-mx1evn657tb",
@@ -14,8 +15,9 @@
   "thumb": "img/p-mx1evn657tb-s.webp",
   "w": 2000,
   "h": 1500,
-  "caption": "景色",
+  "caption": "群峰与山麓村落",
   "date": "2026-11-29",
-  "album": "旅行"
+  "album": "旅行",
+  "caption_en": "Mountain ridges and a village in the foothills"
  }
 ]
