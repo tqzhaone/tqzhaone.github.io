@@ -349,7 +349,7 @@
         clearTimeout(copyButton.doneTimer);
         copyButton.doneTimer = setTimeout(() => copyButton.classList.remove("is-done"), 2000);
       } else {
-        announce("The link couldn't be copied.", "链接没能复制。");
+        announce("Unable to copy the link.", "无法复制链接。");
       }
     });
   }
@@ -380,11 +380,11 @@
       views.textContent = "";
       const en = document.createElement("span");
       en.dataset.l = "en";
-      en.textContent = `${number} ${n === 1 ? "read" : "reads"}`;
+      en.textContent = `${number} ${n === 1 ? "view" : "views"}`;
       const zh = document.createElement("span");
       zh.dataset.l = "zh";
       zh.lang = "zh-CN";
-      zh.textContent = `阅读 ${number}`;
+      zh.textContent = `浏览 ${number} 次`;
       views.append(en, zh);
       views.hidden = false;
     };

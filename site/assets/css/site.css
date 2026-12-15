@@ -1054,6 +1054,13 @@ h4 {
   white-space: pre;
 }
 
+/* The animated name is split into letters and cannot wrap at the space. */
+@media (max-width: 380px) {
+  .chamber { grid-template-columns: minmax(0, 1fr); }
+  .chamber__content { min-width: 0; }
+  .name { font-size: min(64px, calc((100vw - 2 * var(--gutter)) / 5.2)); }
+}
+
 .role {
   max-width: 54ch;
   margin: 10px 0 0;

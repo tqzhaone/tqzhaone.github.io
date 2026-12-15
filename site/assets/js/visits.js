@@ -32,7 +32,7 @@
     const zh = document.createElement("span");
     zh.dataset.l = "zh";
     zh.lang = "zh-CN";
-    zh.textContent = `访问量 ${number}`;
+    zh.textContent = `累计访问 ${number} 次`;
     box.textContent = "";
     box.append(en, zh);
     box.hidden = false;

@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>DOI 转参考文献 · DOI to reference</title>
-<meta name="description" content="Paste DOIs and get references in GB/T 7714-2015, APA, ACS, BibTeX or RIS, from Crossref metadata, in the browser.">
+<meta name="description" content="Generate references in GB/T 7714-2015, APA or ACS style from Crossref metadata. Export records in BibTeX or RIS format.">
 <meta name="theme-color" content="#05060f">
 <meta name="color-scheme" content="dark">
 <link rel="canonical" href="https://tqzhaone.github.io/playground/cite/">
@@ -13,7 +13,7 @@
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://tqzhaone.github.io/playground/cite/">
 <meta property="og:title" content="DOI 转参考文献 · DOI to reference">
-<meta property="og:description" content="Paste DOIs, get GB/T 7714, APA, ACS, BibTeX or RIS.">
+<meta property="og:description" content="Format references from DOIs or export bibliographic records in BibTeX or RIS format.">
 <meta property="og:image" content="https://tqzhaone.github.io/assets/img/play/cite.webp">
 <link rel="stylesheet" href="/assets/css/play.css">
 <script src="/assets/js/play.js"></script>
@@ -141,15 +141,15 @@
 <main class="column" style="max-width:980px">
   <header class="pagetitle">
     <h1><span data-l="zh">DOI 转参考文献</span><span data-l="en">DOI to reference</span></h1>
-    <p data-l="zh">粘贴 DOI（一行一个，也可以直接贴一大段文字或链接，会自动找出里面的 DOI），生成 GB/T 7714、APA、ACS、BibTeX 或 RIS 格式。文献信息来自 Crossref。</p>
-    <p data-l="en">Paste DOIs (one per line, or any text or links with DOIs in them) and get references in GB/T 7714, APA, ACS, BibTeX or RIS. The metadata comes from Crossref.</p>
+    <p data-l="zh">粘贴 DOI、链接或包含 DOI 的文本。系统将自动提取 DOI，从 Crossref 获取文献信息，并按 GB/T 7714、APA 或 ACS 格式生成参考文献。也可将文献记录导出为 BibTeX 或 RIS 文件。</p>
+    <p data-l="en">Paste a list of DOIs or any text or links containing them. The tool retrieves bibliographic metadata from Crossref and formats references in GB/T 7714, APA or ACS style. You can also export records in BibTeX or RIS format.</p>
   </header>
 
   <section class="panel input-panel">
     <textarea class="textarea" id="input" spellcheck="false" aria-label="DOI" placeholder="10.1016/j.cclet.2025.110967&#10;https://doi.org/10.1039/D3TC02776G"></textarea>
     <div class="row row--top">
-      <button class="btn btn--primary" type="button" id="go"><span data-l="zh">生成参考文献</span><span data-l="en">Make references</span></button>
-      <button class="pill" type="button" id="sample"><span data-l="zh">用我的论文试试</span><span data-l="en">Try my papers</span></button>
+      <button class="btn btn--primary" type="button" id="go"><span data-l="zh">生成参考文献</span><span data-l="en">Generate references</span></button>
+      <button class="pill" type="button" id="sample"><span data-l="zh">载入示例论文</span><span data-l="en">Load examples</span></button>
       <span class="count" id="count"></span>
     </div>
   </section>
@@ -164,17 +164,17 @@
         <button class="pill" type="button" data-style="ris" aria-pressed="false">RIS</button>
       </div>
       <div class="row">
-        <button class="pill" type="button" id="number" aria-pressed="true"><span data-l="zh">加序号</span><span data-l="en">Numbered</span></button>
+        <button class="pill" type="button" id="number" aria-pressed="true"><span data-l="zh">显示序号</span><span data-l="en">Numbered</span></button>
         <button class="btn btn--small" type="button" id="copyAll" disabled><span data-l="zh">全部复制</span><span data-l="en">Copy all</span></button>
         <button class="btn btn--small" type="button" id="download" disabled><span data-l="zh">下载</span><span data-l="en">Download</span></button>
       </div>
     </div>
     <ol class="refs" id="refs"></ol>
-    <p class="note fine"><span data-l="zh">GB/T 7714 按 2015 版顺序编码制整理：西文作者姓全大写、名缩写不加点，超过三位作者写前三位加「et al」（中文文献加「等」）。复制时会带上斜体等格式，粘贴到 Word 里也能保留。投稿前请再按期刊要求核对一遍。</span><span data-l="en">GB/T 7714 follows the 2015 numeric style: surnames in capitals, initials without points, the first three authors then “et al”. Copying keeps italics, so they survive a paste into Word. Check against the journal's own rules before you submit.</span></p>
+    <p class="note fine"><span data-l="zh">本工具参照 GB/T 7714—2015 顺序编码制编排参考文献。西文作者的姓用大写字母，名缩写后不加点。作者超过 3 人时，仅列前 3 人，后加“等”或“et al”。粘贴至 Word 时可保留斜体等格式。投稿前请按目标期刊要求核对著录信息与格式。</span><span data-l="en">The GB/T 7714 option uses the 2015 numeric style. Surnames in Latin script appear in capitals, with no periods after initials. For works with more than three authors, the list gives the first three followed by “et al” or “等”. Formatting such as italics can carry over into Word. Before submission, verify each entry against the original source and the journal’s guidelines.</span></p>
   </section>
 </main>
 
-<noscript><p style="text-align:center">这个工具需要 JavaScript。 / This tool needs JavaScript.</p></noscript>
+<noscript><p style="text-align:center">请启用 JavaScript 以使用本工具。 / Enable JavaScript to use this tool.</p></noscript>
 
 <script>
 (() => {
@@ -513,7 +513,7 @@
         li.append(p, btn);
       } else {
         li.classList.add(it.error ? "is-error" : "is-loading");
-        p.textContent = it.error ? errorText(it.error) : Play.t({ zh: "正在查询……", en: "Looking it up…" });
+        p.textContent = it.error ? errorText(it.error) : Play.t({ zh: "正在查询……", en: "Retrieving metadata…" });
         const d = document.createElement("span");
         d.className = "ref__doi";
         d.textContent = it.doi;
@@ -526,7 +526,7 @@
     const failed = S.items.filter((it) => it.error).length;
     const waiting = S.items.length - done - failed;
     ui.count.textContent = S.items.length
-      ? Play.t({ zh: `${S.items.length} 个 DOI：${done} 个完成${failed ? `，${failed} 个出错` : ""}${waiting ? `，${waiting} 个查询中` : ""}`, en: `${S.items.length} DOI${S.items.length > 1 ? "s" : ""}: ${done} done${failed ? `, ${failed} failed` : ""}${waiting ? `, ${waiting} pending` : ""}` })
+      ? Play.t({ zh: `${S.items.length} 个 DOI：${done} 个已完成${failed ? `，${failed} 个查询失败` : ""}${waiting ? `，${waiting} 个查询中` : ""}`, en: `${S.items.length} DOI${S.items.length > 1 ? "s" : ""}: ${done} complete${failed ? `, ${failed} failed` : ""}${waiting ? `, ${waiting} pending` : ""}` })
       : "";
     ui.copyAll.disabled = !done;
     ui.download.disabled = !done;
@@ -534,9 +534,9 @@
   }
 
   function errorText(e) {
-    if (e === "notfound") return Play.t({ zh: "Crossref 里查不到这个 DOI。", en: "Crossref has no record of this DOI." });
-    if (String(e).startsWith("http")) return Play.t({ zh: "Crossref 暂时没有正常响应，稍后再试。", en: "Crossref didn't answer properly; try again in a moment." });
-    return Play.t({ zh: "网络出错了，检查一下网络再试。", en: "A network error; check the connection and try again." });
+    if (e === "notfound") return Play.t({ zh: "Crossref 中未检索到该 DOI 的记录。", en: "Crossref has no record of this DOI." });
+    if (String(e).startsWith("http")) return Play.t({ zh: "Crossref 暂时无法返回数据，请稍后重试。", en: "Crossref could not return the record. Please try again later." });
+    return Play.t({ zh: "网络连接失败，请检查网络后重试。", en: "Check your network connection and try again." });
   }
 
   async function copyRich(text, html) {
@@ -564,7 +564,7 @@
     S.items = dois.map((doi) => ({ doi, ref: null, error: null }));
     render();
     if (!dois.length) {
-      ui.count.textContent = Play.t({ zh: "没有找到 DOI。DOI 以 10. 开头，比如 10.1016/j.cclet.2025.110967。", en: "No DOIs found. A DOI starts with 10., as in 10.1016/j.cclet.2025.110967." });
+      ui.count.textContent = Play.t({ zh: "未检测到 DOI。请确认输入包含以 10. 开头的 DOI，例如 10.1016/j.cclet.2025.110967。", en: "No DOI detected. Enter a DOI such as 10.1016/j.cclet.2025.110967." });
       return;
     }
     // Three at a time.

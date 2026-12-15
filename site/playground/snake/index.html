@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>贪吃蛇 · Snake</title>
-<meta name="description" content="Snake, in the colours of an afterglow image: the snake cools from red to blue along its body, and the path behind it glows and fades.">
+<meta name="description" content="Play Snake with a red-to-blue colour gradient and a fading trail inspired by afterglow imaging.">
 <meta name="theme-color" content="#05060f">
 <meta name="color-scheme" content="dark">
 <link rel="canonical" href="https://tqzhaone.github.io/playground/snake/">
@@ -13,7 +13,7 @@
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://tqzhaone.github.io/playground/snake/">
 <meta property="og:title" content="贪吃蛇 · Snake">
-<meta property="og:description" content="Snake, in the colours of an afterglow image.">
+<meta property="og:description" content="Play Snake with a fading afterglow trail.">
 <meta property="og:image" content="https://tqzhaone.github.io/assets/img/play/snake.webp">
 <link rel="preload" href="/assets/fonts/fira-400.woff2" as="font" type="font/woff2" crossorigin>
 <style>
@@ -449,8 +449,8 @@
 
 <header class="title">
   <h1><span data-l="zh">贪吃蛇</span><span data-l="en">Snake</span></h1>
-  <p data-l="zh">蛇头最热，往后一路冷却；走过的格子会亮一下再暗下去。</p>
-  <p data-l="en">Hot at the head and cooling along the body; the cells it leaves glow for a moment, then fade.</p>
+  <p data-l="zh">蛇身的颜色从头到尾由红渐变为蓝，经过的格子会留下逐渐消退的余辉。</p>
+  <p data-l="en">The snake shades from red at the head to blue at the tail, leaving a trail that gradually fades.</p>
 </header>
 
 <div class="hud glass">
@@ -478,7 +478,7 @@
 </div>
 
 <p class="sr-only" aria-live="polite" id="live"></p>
-<noscript><p style="position:fixed;inset:auto 0 50% 0;text-align:center">这个小游戏需要 JavaScript。 / This game needs JavaScript.</p></noscript>
+<noscript><p style="position:fixed;inset:auto 0 50% 0;text-align:center">请启用 JavaScript 运行游戏。 / Enable JavaScript to play.</p></noscript>
 
 <script>
 (() => {
@@ -501,19 +501,19 @@
     zh: {
       doc: "贪吃蛇 · Snake",
       introTitle: "贪吃蛇",
-      intro: "吃掉绿色的光点，蛇会变长、变快。别撞墙，也别咬到自己。",
+      intro: "吃到绿色光点后，蛇身会变长，移动速度也会加快。注意避开边界和蛇身。",
       tips: [
-        "电脑上用方向键或 WASD 转向，空格键暂停；手机上在棋盘上滑动，或者用下面的方向键。",
-        "偶尔会出现一颗红色的光球，它会慢慢冷却变蓝，越早吃到分越高。",
+        "用方向键或 WASD 转向，按空格键暂停。手机上可滑动棋盘或使用下方的方向键。",
+        "红色奖励光球会逐渐变蓝。越早吃到，得分越高。",
       ],
       start: "开始",
-      overTitle: "撞上了",
+      overTitle: "游戏结束",
       score: "得分",
       best: "最高",
       length: "长度",
       newBest: "新纪录",
       again: "再来一局",
-      pausedTitle: "暂停中",
+      pausedTitle: "已暂停",
       resume: "继续",
       ate: (s) => `得分 ${s}`,
       over: (s) => `游戏结束，得分 ${s}`,
@@ -522,13 +522,13 @@
     en: {
       doc: "Snake · 贪吃蛇",
       introTitle: "Snake",
-      intro: "Eat the green dots of light to grow longer and faster. Don't hit the walls or bite yourself.",
+      intro: "Collect green dots to grow longer and move faster. Avoid the walls and your own tail.",
       tips: [
-        "Steer with the arrow keys or WASD and pause with the space bar; on a phone, swipe on the board or use the pad below it.",
-        "Now and then a red orb appears. It cools to blue as you wait, and the sooner you eat it, the more it is worth.",
+        "Use the arrow keys or WASD to steer and Space to pause. On a phone, swipe on the board or use the controls below.",
+        "Bonus orbs gradually change from red to blue. Collect them early for more points.",
       ],
       start: "Start",
-      overTitle: "Crashed",
+      overTitle: "Game over",
       score: "Score",
       best: "Best",
       length: "Length",

@@ -155,17 +155,17 @@ const LANG_BOOT = `(function () {
       })();`;
 
 const POST_SECTIONS = [
-  { key: "talks", en: "Talks and Posters", zh: "报告与海报", hintEn: "Slides and conference posters", hintZh: "报告幻灯片与会议海报",
-    leadEn: "Slides from talks and posters presented at conferences.", leadZh: "学术报告的幻灯片与会议海报。", emptyEn: "No talks or posters published yet.", emptyZh: "暂无公开的报告或海报。" },
-  { key: "reading", en: "Reading Notes", zh: "读文献", hintEn: "Notes on research papers", hintZh: "论文阅读笔记",
-    leadEn: "Notes on the questions, figures and experiments in papers I read.", leadZh: "读论文时记下的问题、关键图表和实验思路。", emptyEn: "No reading notes published yet.", emptyZh: "暂无公开的读文献笔记。" },
+  { key: "talks", en: "Talks and Posters", zh: "报告与海报", hintEn: "Presentation slides and conference posters", hintZh: "学术报告幻灯片与会议海报",
+    leadEn: "Presentation slides and posters from academic meetings.", leadZh: "收录学术报告幻灯片和会议海报。", emptyEn: "No talks or posters published yet.", emptyZh: "暂无公开的报告或海报。" },
+  { key: "reading", en: "Reading Notes", zh: "文献笔记", legacyTag: "读文献", hintEn: "Notes on research articles", hintZh: "论文中的研究问题、方法与主要发现",
+    leadEn: "Notes on research questions, experimental design and key findings in the literature.", leadZh: "围绕研究问题、实验设计和关键图表，梳理论文的主要发现。", emptyEn: "No reading notes published yet.", emptyZh: "暂无公开的文献笔记。" },
 ];
 
 const UPDATES = [
-  ["publications", "/publications/", "Publications", "论文", "Journal articles, with BibTeX", "期刊论文与引用格式"],
-  ["news", "/news/", "News", "新闻", "Papers, talks, awards", "论文、会议、获奖"],
-  ["blog", "/blog/", "Blog", "博客", "Long reads and notes", "长文与随笔"],
-  ["photos", "/photos/", "Photos", "照片", "The lab, travel, life", "实验室、旅行与生活"],
+  ["publications", "/publications/", "Publications", "论文", "Journal articles and BibTeX records", "期刊论文与 BibTeX 引文"],
+  ["news", "/news/", "News", "新闻", "Publications, conferences and awards", "论文发表、学术会议与获奖信息"],
+  ["blog", "/blog/", "Blog", "博客", "Research notes and personal essays", "研究札记与个人随笔"],
+  ["photos", "/photos/", "Photos", "照片", "Laboratory life and travel", "实验室日常与旅行记录"],
   ...POST_SECTIONS.map(s => [s.key, `/${s.key}/`, s.en, s.zh, s.hintEn, s.hintZh]),
 ];
 
@@ -347,6 +347,22 @@ function readPosts() {
       continue;
     }
     const out = R.render(body, { origin: ORIGIN });
+    // Preserve links to the original sections after revising the article headings.
+    if (slug === "2026-11-28") {
+      const permalinks = new Map([
+        ["01-激发方式与能量输入", "01能量输入如何激活"],
+        ["02-储能中间体与余辉衰减", "02能量储存如何让光持续"],
+        ["03-发光效率与发射波长", "03发光输出如何让光更有效"],
+        ["04-生物识别与信号响应", "04生物响应如何让光携带信息"],
+        ["05-面向生物成像的分子设计", "05从分子设计到生物医学应用"],
+      ]);
+      for (const heading of out.toc) {
+        const id = permalinks.get(heading.id);
+        if (!id || out.toc.some(item => item.id === id)) continue;
+        out.html = out.html.replace(`id="${heading.id}"`, `id="${id}"`);
+        heading.id = id;
+      }
+    }
     const local = out.images.filter(localPath);
     const cover = localPath(meta.cover) ? String(meta.cover) : "";
     posts.push({
@@ -377,8 +393,8 @@ function comments(slug) {
         <div class="wrap gb">
           <div class="gb__head">
             <h2 class="section-title" id="comments-title">${bi("Comments", "评论")}</h2>
-            <p class="gb__lead" data-l="en">Thoughts on this post, or a question? Comments are public.</p>
-            <p class="gb__lead" data-l="zh" lang="zh-CN">读完有想法，或者有问题，欢迎留下评论。评论会公开显示。</p>
+            <p class="gb__lead" data-l="en">Questions and comments on this article are welcome. Comments are public.</p>
+            <p class="gb__lead" data-l="zh" lang="zh-CN">欢迎就本文内容提出问题或分享见解。评论将公开显示。</p>
           </div>
 
           <figure class="gb__plot">
@@ -399,11 +415,11 @@ function comments(slug) {
                 <div class="gb-tip" data-gb-tip hidden></div>
               </div>
             </div>
-            <figcaption>${bi("Each point is a comment, placed by how long ago it was posted. Like an afterglow, it fades with time; likes make it brighter.", "每个点是一条评论，横轴是评论至今的时间。它会像余辉一样随时间慢慢变暗，被点赞会更亮。")}</figcaption>
+            <figcaption>${bi("Each point represents a comment. The horizontal axis shows the time since posting. Points fade over time and brighten with each like.", "每个光点代表一条评论，横轴表示评论发布至今的时长。光点随时间逐渐变暗，每次点赞都会提高亮度。")}</figcaption>
           </figure>
 
           <form class="gb-form" data-gb-form novalidate>
-            <p class="gb-owner" data-gb-owner hidden>${bi("Signed in as the site owner.", "已用博主身份登录。")}</p>
+            <p class="gb-owner" data-gb-owner hidden>${bi("Signed in as the site owner.", "当前以站点所有者身份登录。")}</p>
             <div class="gb-replying" data-gb-replying hidden>
               <span>${bi("Replying to", "回复")} <b data-gb-reply-nick></b></span>
               <button class="gb-act" type="button" data-gb-cancel>${bi("Cancel", "取消")}</button>
@@ -411,7 +427,7 @@ function comments(slug) {
             <div class="gb-field">
               <label class="gb-label" for="gb-text">${bi("Comment", "评论")}</label>
               <div class="gb-text">
-                <textarea class="gb-input" id="gb-text" name="comment" rows="4" required aria-describedby="gb-chars" data-ph-en="Share a thought, or ask a question." data-ph-zh="写下你的看法，或者提个问题。"></textarea>
+                <textarea class="gb-input" id="gb-text" name="comment" rows="4" required aria-describedby="gb-chars" data-ph-en="Enter your question or comment." data-ph-zh="请填写您的问题或评论。"></textarea>
                 <span class="gb-meter" aria-hidden="true"><i></i></span>
               </div>
             </div>
@@ -433,7 +449,7 @@ function comments(slug) {
                 <input id="gb-company" name="company" type="text" tabindex="-1" autocomplete="off">
               </div>
             </div>
-            <p class="gb-help" id="gb-help">${bi("Only the site owner can see your email.", "邮箱只有博主能看到，不会公开。")}</p>
+            <p class="gb-help" id="gb-help">${bi("Your email address is visible only to the site owner.", "仅站点所有者可查看您的邮箱地址。")}</p>
             <div class="gb-submit">
               <span class="gb-chars" id="gb-chars" data-gb-chars></span>
               <button class="gb-post" type="submit" data-gb-post>${bi("Post comment", "发布评论")}</button>
@@ -445,7 +461,7 @@ function comments(slug) {
             <p class="gb-total" data-gb-total></p>
             <ol class="gb-list" data-gb-list aria-labelledby="comments-title" tabindex="-1"></ol>
             <p class="gb-state" data-gb-state role="status"></p>
-            <noscript><p class="gb-state">${bi("Turn on JavaScript to read and post comments.", "需要开启 JavaScript 才能查看和发布评论。")}</p></noscript>
+            <noscript><p class="gb-state">${bi("Enable JavaScript to read and post comments.", "请启用 JavaScript 以查看和发布评论。")}</p></noscript>
             <button class="chip gb-more" type="button" data-gb-more hidden>${bi("Show older comments", "查看更早的评论")}</button>
           </div>
         </div>
@@ -456,7 +472,7 @@ function postPage(post, newer, older) {
   const url = `${ORIGIN}/blog/${post.slug}/`;
   const image = post.thumb ? `${url}${encodeURI(post.thumb)}` : "";
   const tags = post.tags.map(t => {
-    const section = POST_SECTIONS.find(s => s.zh === t);
+    const section = POST_SECTIONS.find(s => s.zh === t || s.legacyTag === t);
     const href = section ? `/${section.key}/` : `/blog/?tag=${encodeURIComponent(t)}`;
     return `<a class="post__tag" href="${href}">${section ? bi(section.en, section.zh) : esc(t)}</a>`;
   }).join("");
@@ -569,13 +585,13 @@ function blogPage(posts, section) {
     ? `          <ol class="post-list" data-filter-list>
 ${order.map(card).join("\n")}
           </ol>
-          <p class="page-none" data-filter-none hidden>${bi("No posts with this tag.", "这个标签下还没有文章。")}</p>`
+          <p class="page-none" data-filter-none hidden>${bi("No posts with this tag.", "该标签下暂无文章。")}</p>`
     : `          <div class="page-empty">
-            <p class="page-empty__title">${section ? bi(section.emptyEn, section.emptyZh) : bi("No posts yet.", "还没有文章。")}</p>
-            ${section ? "" : `<p>${bi("The first one is on its way.", "第一篇正在路上。")}</p>`}
+            <p class="page-empty__title">${section ? bi(section.emptyEn, section.emptyZh) : bi("No posts yet.", "暂无公开文章。")}</p>
+            ${section ? "" : `<p>${bi("New articles will appear here.", "文章发布后将在此显示。")}</p>`}
           </div>`;
 
-  const heading = section || { key: "blog", en: "Blog", zh: "博客", leadEn: "Long reads, notes from the lab, and things outside it.", leadZh: "长文、实验笔记，以及实验室之外的事。" };
+  const heading = section || { key: "blog", en: "Blog", zh: "博客", leadEn: "Research notes, essays on scientific practice and reflections on everyday life.", leadZh: "分享研究思路、实验体会与生活随笔。" };
   const filters = section ? "" : chips({ key: "tag", label: "Tags", total: posts.length, items: tagItems, actions: '<a class="chip" href="/blog/feed.xml">RSS</a>' });
   const main = `      <section class="section page blogpage" aria-labelledby="page-title">
 ${headRibbon("blog")}
@@ -590,7 +606,7 @@ ${body}
     titleEn: `${heading.en} | ${AUTHOR}`,
     titleZh: `${heading.zh} | ${AUTHOR}`,
     ogTitle: `${AUTHOR} · ${heading.en}`,
-    description: section ? section.leadEn : "Long reads and notes by Tianqi Zhao: afterglow materials, the lab, and life outside it.",
+    description: section ? section.leadEn : "Tianqi Zhao writes about afterglow materials, research and everyday life.",
     url: `${ORIGIN}/${heading.key}/`,
     current: heading.key,
     bodyClass: "list-page",
@@ -620,7 +636,7 @@ ${p.tags.map((t) => `      <category>${esc(t)}</category>`).join("\n")}
   <channel>
     <title>${AUTHOR} · Blog</title>
     <link>${ORIGIN}/blog/</link>
-    <description>Long reads and notes by ${AUTHOR}.</description>
+    <description>${AUTHOR} 的研究札记与个人随笔。</description>
     <language>zh-CN</language>
     <atom:link href="${ORIGIN}/blog/feed.xml" rel="self" type="application/rss+xml"/>
     <lastBuildDate>${new Date().toUTCString().replace("GMT", "+0000")}</lastBuildDate>
@@ -633,10 +649,10 @@ ${items}
 /* News -------------------------------------------------------------------------------------------- */
 
 const KINDS = {
-  paper: ["Paper", "论文"],
-  talk: ["Talk", "会议"],
+  paper: ["Publication", "论文"],
+  talk: ["Conference", "会议"],
   award: ["Award", "获奖"],
-  other: ["News", "其他"],
+  other: ["Other", "其他"],
 };
 
 function readNews() {
@@ -696,16 +712,16 @@ ${g.items.map(one).join("\n")}
   )
   .join("\n")}
           </div>
-          <p class="page-none" data-filter-none hidden>${bi("Nothing here yet.", "这一类还没有新闻。")}</p>`
+          <p class="page-none" data-filter-none hidden>${bi("No news in this category.", "该类别下暂无新闻。")}</p>`
     : `          <div class="page-empty">
-            <p class="page-empty__title">${bi("No news yet.", "还没有新闻。")}</p>
-            <p>${bi("Papers, talks and awards will show up here.", "论文、会议和获奖的消息会出现在这里。")}</p>
+            <p class="page-empty__title">${bi("No news yet.", "暂无新闻。")}</p>
+            <p>${bi("Updates on publications, conferences and awards will appear here.", "本栏目收录论文发表、学术会议与获奖信息。")}</p>
           </div>`;
 
   const main = `      <section class="section page newspage" aria-labelledby="page-title">
 ${headRibbon("news")}
         <div class="wrap">
-${pageHead({ id: "page-title", en: "News", zh: "新闻", leadEn: "Papers, talks, awards and other news.", leadZh: "论文、会议、获奖，和其他新消息。" })}
+${pageHead({ id: "page-title", en: "News", zh: "新闻", leadEn: "Publications, conference participation, awards and other updates.", leadZh: "论文发表、会议交流、获奖信息与个人近况。" })}
 ${chips({ key: "kind", label: "Kind", total: items.length, items: kindItems })}
 ${body}
         </div>
@@ -715,7 +731,7 @@ ${body}
     titleEn: `News | ${AUTHOR}`,
     titleZh: `新闻 | ${AUTHOR}`,
     ogTitle: `${AUTHOR} · News`,
-    description: "News from Tianqi Zhao: papers, talks and awards.",
+    description: "Publications, conferences, awards and other updates from Tianqi Zhao.",
     url: `${ORIGIN}/news/`,
     current: "news",
     bodyClass: "list-page",
@@ -779,17 +795,17 @@ function photosPage(photos) {
     ? `          <ul class="photo-grid" data-filter-list data-photos>
 ${items.map(tile).join("\n")}
           </ul>
-          <p class="page-none" data-filter-none hidden>${bi("No photos in this album.", "这个相册里还没有照片。")}</p>
+          <p class="page-none" data-filter-none hidden>${bi("No photos in this album.", "该相册暂无照片。")}</p>
           <script type="application/json" id="photo-data">${JSON.stringify(data).replace(/</g, "\\u003c")}</script>`
     : `          <div class="page-empty">
-            <p class="page-empty__title">${bi("No photos yet.", "还没有照片。")}</p>
-            <p>${bi("Pictures from the lab, travel and life will show up here.", "实验室、旅行和生活的照片会出现在这里。")}</p>
+            <p class="page-empty__title">${bi("No photos yet.", "暂无公开照片。")}</p>
+            <p>${bi("Photographs from the laboratory and beyond will appear here.", "本栏目收录实验室日常与旅行照片。")}</p>
           </div>`;
 
   const main = `      <section class="section page photospage" aria-labelledby="page-title">
 ${headRibbon("photos")}
         <div class="wrap">
-${pageHead({ id: "page-title", en: "Photos", zh: "照片", leadEn: "The lab, conferences, travel and everyday life.", leadZh: "实验室、会议、旅行，还有日常。" })}
+${pageHead({ id: "page-title", en: "Photos", zh: "照片", leadEn: "Photographs from the laboratory, academic meetings and travels.", leadZh: "记录实验室日常、学术会议与旅行见闻。" })}
 ${chips({ key: "album", label: "Albums", total: items.length, items: albumItems })}
 ${body}
         </div>
@@ -800,7 +816,7 @@ ${body}
     titleEn: `Photos | ${AUTHOR}`,
     titleZh: `照片 | ${AUTHOR}`,
     ogTitle: `${AUTHOR} · Photos`,
-    description: "Photos by Tianqi Zhao: the lab, conferences, travel and everyday life.",
+    description: "Photographs from Tianqi Zhao’s research, travels and daily life.",
     url: `${ORIGIN}/photos/`,
     image: cover,
     current: "photos",
@@ -837,15 +853,15 @@ function publicationsPage() {
       total += n;
       counted += 1;
       if (n < 1) return li;
-      const badge = `<span class="pub__cited">${bi(`Cited by ${n}`, `被引 ${n} 次`)}</span>`;
+      const badge = `<span class="pub__cited">${bi(`${n} ${n === 1 ? "citation" : "citations"}`, `被引 ${n} 次`)}</span>`;
       return li.replace(/(\n\s*)<\/div>(\s*)<\/li>$/, `$1  ${badge}$1</div>$2</li>`);
     });
   }
   // Name the services the numbers came from ("previous" means kept from an earlier day's run).
   const used = new Set(Object.values((cites && cites.sources) || {}));
   const via = ["OpenAlex", "Crossref"].filter((name) => used.has(name)).join(" / ") || "OpenAlex / Crossref";
-  const citedEn = counted ? `, cited ${total} times in all (${via}, updated ${cites.updated})` : "";
-  const citedZh = counted ? `，共被引 ${total} 次（${via}，${cites.updated} 更新）` : "";
+  const citedEn = counted ? `. These articles have received ${total} ${total === 1 ? "citation" : "citations"} (${via}, updated ${cites.updated})` : "";
+  const citedZh = counted ? `。累计被引 ${total} 次（${via}，${cites.updated} 更新）` : "";
   const main = `      <section class="section page pubspage pubs" aria-labelledby="page-title" data-pubs>
         <div class="backdrop backdrop--ribbon-pubs" aria-hidden="true"><img src="/assets/img/bg/ribbon-pubs.webp" srcset="/assets/img/bg/ribbon-pubs.webp 1x, /assets/img/bg/ribbon-pubs@2x.webp 2x" width="420" height="2300" alt="" loading="lazy" decoding="async"></div>
         <div class="wrap">
@@ -853,8 +869,8 @@ ${pageHead({
   id: "page-title",
   en: "Publications",
   zh: "论文",
-  leadEn: `Journal articles, newest first${citedEn}. The full record is on ${orcid}.`,
-  leadZh: `期刊论文，按时间从新到旧排列${citedZh}。完整记录见 ${orcid}。`,
+  leadEn: `Journal articles are listed in reverse chronological order${citedEn}. For my publication record, see ${orcid}.`,
+  leadZh: `期刊论文按发表时间倒序排列${citedZh}。个人学术档案见 ${orcid}。`,
 })}
 ${list.replace(/\s+$/, "")}
         </div>
@@ -864,7 +880,7 @@ ${list.replace(/\s+$/, "")}
     titleEn: `Publications | ${AUTHOR}`,
     titleZh: `论文 | ${AUTHOR}`,
     ogTitle: `${AUTHOR} · Publications`,
-    description: "Journal articles by Tianqi Zhao on persistent luminescence and afterglow materials, with DOIs and BibTeX.",
+    description: "Journal articles by Tianqi Zhao, with DOI links and BibTeX entries.",
     url: `${ORIGIN}/publications/`,
     current: "publications",
     bodyClass: "list-page",
@@ -892,42 +908,42 @@ const GAME = bi("Game", "小游戏");
 const PLAY_GROUPS = [
   {
     id: "lab",
-    en: "From the lab",
-    zh: "和研究有关",
-    leadEn: "Afterglow, phosphors and luminescence thermometry, made into things to play with.",
-    leadZh: "余辉、发光材料和荧光测温，做成可以动手玩的小东西。",
+    en: "Research demonstrations",
+    zh: "科研演示",
+    leadEn: "Explore persistent luminescence, time-gated imaging and luminescence thermometry through interactive models.",
+    leadZh: "通过交互模型了解长余辉发光、时间门控成像和发光测温的基本原理。",
     cards: [
       {
         key: "lights-off",
         kicker: `Canvas · ${GAME}`,
         en: "Lights Off",
         zh: "关灯之后",
-        textEn: "Under the lamp the whole tissue glows; switch it off and the background dies away, while the afterglow on the tumors keeps shining. Pick your moment and tap them.",
-        textZh: "灯亮时整块组织都在发光，关灯后背景很快熄灭，肿瘤上的余辉还亮着，看准时机点中它们。",
+        textEn: "In this simulation, tissue autofluorescence fades after excitation stops. Identify the simulated tumor sites while the afterglow remains visible.",
+        textZh: "停止激发后，模拟组织的自发荧光迅速衰减。根据仍可见的余辉信号，判断模拟肿瘤的位置。",
       },
       {
         key: "secret",
         kicker: bi("Canvas · Interactive", "Canvas · 互动"),
         en: "Afterglow secret",
         zh: "余辉密信",
-        textEn: "A line printed in two phosphors: under the lamp you read the decoy, after lights-off only the real line glows. Write one and send it as a link.",
-        textZh: "一句话用两种材料印在一起：灯亮时读到的是伪装，关灯后只剩真话。写好以后可以生成链接发给别人。",
+        textEn: "Two simulated materials have different afterglow lifetimes. Switch off the light to reveal a hidden message, then share it via a link.",
+        textZh: "利用两种模拟材料的余辉寿命差异隐藏信息。停止激发后，短寿命信号先衰减，隐藏的文字逐渐显现。可通过链接分享。",
       },
       {
         key: "glow-wall",
         kicker: bi("Canvas · Interactive", "Canvas · 互动"),
         en: "Glow wall",
         zh: "夜光涂鸦墙",
-        textEn: "Draw with ultraviolet light on a phosphor wall: four persistent phosphors, each with its own colour and lifetime. Infrared wipes the stored charge.",
-        textZh: "用紫外光在夜光墙上画画，四种长余辉材料各有颜色和余辉时长；红外光能把存着的能量一下子放掉。",
+        textEn: "Draw with simulated ultraviolet light. Compare four materials with different emission colors and decay times, then use infrared stimulation to erase the image.",
+        textZh: "用模拟紫外光绘图，比较四种材料的发光颜色和余辉衰减过程，并观察模拟红外刺激产生的擦除效果。",
       },
       {
         key: "thermometer",
         kicker: bi("Chart · Game", "图表 · 小游戏"),
         en: "Guess the temperature",
         zh: "猜温度",
-        textEn: "Read a Cr³⁺ emission spectrum: the ratio of the broad band to the sharp line is a thermometer. Five rounds, with a Boltzmann plot.",
-        textZh: "看 Cr³⁺ 的发射光谱猜温度：宽带和锐线的比值就是一支温度计。一局五轮，附玻尔兹曼图。",
+        textEn: "Use the ratio of the peak heights of the broad band and the sharp line in a simulated Cr³⁺ spectrum to estimate temperature. Compare five estimates using a Boltzmann plot.",
+        textZh: "根据模拟 Cr³⁺ 发射光谱中宽带发射与锐线发射的峰高比估算温度。完成五轮测温后，可查看玻尔兹曼图。",
       },
     ],
   },
@@ -935,48 +951,48 @@ const PLAY_GROUPS = [
     id: "games",
     en: "Games",
     zh: "小游戏",
-    leadEn: "Catch stars on the lake or try a classic in afterglow colours.",
-    leadZh: "去湖上接星光，或玩一局余辉配色的经典游戏。",
+    leadEn: "Guide a paper boat across a mountain lake or explore classic games inspired by afterglow imaging.",
+    leadZh: "在雪山下的湖面收集星光，或体验采用余辉成像色标的经典游戏。",
     cards: [
       {
         key: "starlake",
         kicker: `Canvas · ${GAME}`,
         en: "Starlake",
         zh: "雪夜拾光",
-        textEn: "Steer a paper boat under snowy peaks. Catch 20 gold stars in 60 seconds, collect blue shields and dodge the red ice.",
-        textZh: "在雪山下划一叶纸船，接住金星，收集青色护盾，躲开红冰晶。坚持 60 秒，集齐 20 颗星光就能过关。",
+        textEn: "Steer a paper boat for 60 seconds and collect at least 20 gold stars. Each turquoise shield protects the boat from one collision with red ice.",
+        textZh: "操控纸船，收集金星与青色护盾，避开红色冰晶。坚持 60 秒并接住至少 20 颗金星即可通关。",
       },
       {
         key: "snake",
         kicker: `Canvas · ${GAME}`,
         en: "Snake",
         zh: "贪吃蛇",
-        textEn: "Hot at the head and cooling along the body; the path behind it glows and fades, and a bonus orb cools down the colour table the longer you leave it.",
-        textZh: "蛇头最热，往后一路冷却；走过的格子亮一下再暗下去；不时出现的奖励光球会慢慢冷却，越早吃到分越高。",
+        textEn: "A fading trail reveals the path of the snake. Collect bonus orbs early to earn more points.",
+        textZh: "蛇身的颜色沿移动方向变化，尾迹逐渐消退。越早收集奖励光球，得分越高。",
       },
       {
         key: "tetris",
         kicker: `Canvas · ${GAME}`,
         en: "Tetris",
         zh: "俄罗斯方块",
-        textEn: "The falling piece is lit violet; once it lands it glows red-hot and cools towards blue, so the stack shows when each block arrived.",
-        textZh: "下落的方块被紫光照亮，落定后开始发余辉，从红色慢慢冷却成蓝色，越早落下的越冷。",
+        textEn: "Falling blocks glow violet. Once they land, their colors shift from red to blue, revealing the order in which they settled.",
+        textZh: "下落中的方块呈紫色，落定后由红色逐渐变为蓝色。通过颜色可以判断方块落定的先后顺序。",
       },
       {
         key: "2048",
         kicker: `HTML · ${GAME}`,
         en: "2048",
         zh: "2048",
-        textEn: "Merge equal tiles to reach 2048. The bigger a tile, the brighter it glows, from deep violet up through blue, green and yellow to red.",
-        textZh: "合并相同的方块，凑出 2048。方块越大越亮，颜色从深紫经过蓝、绿、黄一路走到红。",
+        textEn: "Merge matching tiles to reach 2048. As the values increase, the colors progress from violet through blue, green and yellow to red.",
+        textZh: "合并数值相同的方块，目标是得到 2048。随着数值增大，方块颜色从深紫色依次过渡到蓝、绿、黄和红色。",
       },
       {
         key: "minesweeper",
         kicker: `HTML · ${GAME}`,
         en: "Minesweeper",
         zh: "扫雷",
-        textEn: "Three levels, and the first click is always safe. The numbers glow in the radiance colours: the more mines around, the hotter.",
-        textZh: "三种难度，第一下不会踩雷。数字按辐射色标上色，周围的雷越多，颜色越热。",
+        textEn: "Choose one of three difficulty levels. The first move is always safe. Warmer colors indicate more neighboring mines.",
+        textZh: "可选三种难度，首次点击始终安全。数字颜色越接近暖色，相邻格中的地雷越多。",
       },
     ],
   },
@@ -984,24 +1000,24 @@ const PLAY_GROUPS = [
     id: "tools",
     en: "Tools",
     zh: "实用工具",
-    leadEn: "For writing papers and working with data. Everything runs in your browser.",
-    leadZh: "写论文、处理数据时用得上，全部在浏览器里运行。",
+    leadEn: "Fit luminescence decay curves or format references from DOIs in your browser.",
+    leadZh: "在浏览器中拟合余辉衰减曲线，或根据 DOI 生成参考文献。",
     cards: [
       {
         key: "decay-fit",
         kicker: bi("Tool", "工具"),
         en: "Afterglow decay fitting",
         zh: "余辉寿命拟合",
-        textEn: "Paste a decay curve and fit one to three exponentials: lifetimes with errors, the average lifetime and the residuals. Nothing is uploaded.",
-        textZh: "粘贴衰减曲线，单、双、三指数拟合，给出各个寿命、误差、平均寿命和残差图。数据不会上传。",
+        textEn: "Fit a decay curve with one, two or three exponential components. Review lifetimes, standard errors, the intensity-weighted mean lifetime and residuals. Data are processed locally.",
+        textZh: "选择单指数、双指数或三指数模型拟合衰减曲线，查看各组分的寿命及其标准误、强度加权平均寿命和残差图。数据仅在本地浏览器中处理。",
       },
       {
         key: "cite",
         kicker: bi("Tool", "工具"),
         en: "DOI to reference",
         zh: "DOI 转参考文献",
-        textEn: "Paste DOIs and get references in GB/T 7714, APA, ACS, BibTeX or RIS, from Crossref.",
-        textZh: "粘贴 DOI，一键生成 GB/T 7714、APA、ACS、BibTeX 或 RIS 格式的参考文献。",
+        textEn: "Retrieve publication metadata from Crossref using DOIs. Format references in GB/T 7714, APA or ACS style, or export BibTeX or RIS records.",
+        textZh: "根据 DOI 从 Crossref 获取文献信息，生成 GB/T 7714、APA 或 ACS 格式的参考文献，或导出 BibTeX、RIS 记录。",
       },
     ],
   },
@@ -1009,32 +1025,32 @@ const PLAY_GROUPS = [
     id: "art",
     en: "Simulations and animations",
     zh: "模拟与动画",
-    leadEn: "Things to watch: a simulation and two animations.",
-    leadZh: "看着就好玩的：一个模拟，两个动画。",
+    leadEn: "Explore cellular automata and interactive animations.",
+    leadZh: "通过交互式模拟和动画观察图案演化、物体运动与光影变化。",
     cards: [
       {
         key: "life",
         kicker: bi("Canvas · Simulation", "Canvas · 模拟"),
         en: "Game of Life",
         zh: "生命游戏",
-        textEn: "Conway's Game of Life where dying cells keep glowing, so gliders and spaceships leave trails. Draw your own, or pick a classic pattern.",
-        textZh: "康威的生命游戏，死去的格子会留一会儿余辉，滑翔机和飞船走过的路都看得见。可以自己画，也有经典图案。",
+        textEn: "Explore Conway’s Game of Life. Fading cells trace the paths of gliders and spaceships. Draw a pattern or choose a preset.",
+        textZh: "在康威生命游戏中，消亡的细胞会留下逐渐衰减的光迹，便于观察滑翔机等图案的移动路径。可自行绘制或选择预设图案。",
       },
       {
         key: "pelican",
         kicker: "3D · WebGL",
         en: "Pelican on a bicycle",
         zh: "鹈鹕骑车",
-        textEn: "A pelican in a red helmet and striped scarf pedals down a country road with a basket of fish — the classic “pelican on a bicycle” test for AI, built out in 3D. Ring the bell, or switch to dusk.",
-        textZh: "戴红头盔、围条纹围巾的鹈鹕沿着乡间小路蹬车，车筐里装着鱼 ——「鹈鹕骑自行车」这道考 AI 的老题，做成了 3D。可以按铃，也能切到黄昏。",
+        textEn: "Explore a 3D animation of a pelican cycling along a country road. Change the viewing angle, ring the bell or switch to dusk.",
+        textZh: "三维动画展示鹈鹕沿乡间小路骑行的场景。可调整视角和速度、按响车铃或切换至黄昏场景。",
       },
       {
         key: "eiffel",
         kicker: bi("Canvas · Animation", "Canvas · 动画"),
         en: "The Eiffel Tower at night",
         zh: "埃菲尔铁塔之夜",
-        textEn: "The tower draws itself from the ground up, the gold lighting comes on over the Seine, and then the whole lattice starts to sparkle.",
-        textZh: "铁塔从地面一层层自己长上去，塞纳河上的金色灯光依次亮起，然后整座铁塔开始闪烁。",
+        textEn: "Watch the Eiffel Tower take shape, then observe the nighttime lighting and its reflection in the Seine.",
+        textZh: "观看埃菲尔铁塔逐层建成的动画，欣赏夜间灯光及其在塞纳河中的倒影。",
       },
     ],
   },
@@ -1060,8 +1076,8 @@ ${pageHead({
   id: "page-title",
   en: "Playground",
   zh: "趣味",
-  leadEn: "Small things I made: toys from my research, classic games and a couple of tools. Each one is a single web page that runs in the browser — nothing to install.",
-  leadZh: "做着玩的小作品：和研究有关的小玩意、经典小游戏，还有两个实用工具。每个都是单独的一张网页，浏览器里直接跑，不用装任何东西。",
+  leadEn: "Explore interactive research demonstrations, games, data analysis tools and animations in your browser.",
+  leadZh: "这里收录了我制作的科研演示、小游戏、实用工具和交互动画，均可直接在浏览器中体验。",
 })}
 ${groups}
         </div>
@@ -1070,7 +1086,7 @@ ${groups}
     titleEn: `Playground | ${AUTHOR}`,
     titleZh: `趣味 | ${AUTHOR}`,
     ogTitle: `${AUTHOR} · Playground`,
-    description: "Small things Tianqi Zhao made: afterglow toys from the lab, classic games in afterglow colours, a decay-fitting tool, a DOI-to-reference tool, and two animations.",
+    description: "Interactive models of afterglow imaging and thermometry, decay fitting, reference formatting, games and animations by Tianqi Zhao.",
     url: `${ORIGIN}/playground/`,
     image: `${ORIGIN}/assets/img/play/lights-off.webp`,
     current: "playground",
@@ -1090,16 +1106,16 @@ const VIDEO_CATEGORIES = {
 
 function videosPage(videos) {
   const counts = new Map();
-  const entries = videos.data.map(v => {
+  const entries = videos.data.map((v, index) => {
     const isUpload = /^media\/[a-z0-9-]+\.(mp4|webm)$/i.test(v.file || "");
     if (!isUpload && !/^https:\/\//i.test(v.url || "")) return "";
     const source = isUpload ? "/videos/" + v.file : v.url;
     const category = Object.hasOwn(VIDEO_CATEGORIES, v.category) ? v.category : "";
     if (category) counts.set(category, (counts.get(category) || 0) + 1);
     return `<article class="video-entry" data-filter-values="${esc(JSON.stringify(category ? [category] : []))}">
-            <h2>${esc(v.title)}</h2>
-            <video controls playsinline preload="metadata" aria-label="${esc(v.title)}" src="${esc(source)}"></video>
-            ${v.description ? `<p>${esc(v.description)}</p>` : ""}
+            <h2 id="video-title-${index}">${v.title_en ? bi(esc(v.title_en), esc(v.title)) : esc(v.title)}</h2>
+            <video controls playsinline preload="metadata" aria-labelledby="video-title-${index}" src="${esc(source)}"></video>
+            ${v.description ? `<p>${v.description_en ? bi(esc(v.description_en), esc(v.description)) : esc(v.description)}</p>` : ""}
           </article>`;
   }).filter(Boolean);
   const categories = Object.entries(VIDEO_CATEGORIES)
@@ -1112,10 +1128,10 @@ ${headRibbon("blog")}
         <header class="page-head"><h1 class="section-title page-head__title" id="page-title">${bi("Videos", "视频")}</h1>
         </header>
         ${filters}
-        ${entries.length ? `<div class="video-grid" data-filter-list>${entries.join("\n")}</div>` : `<div class="page-empty">${bi("No videos published yet.", "暂无已发布的视频。")}</div>`}
+        ${entries.length ? `<div class="video-grid" data-filter-list>${entries.join("\n")}</div>` : `<div class="page-empty">${bi("No videos published yet.", "暂无公开视频。")}</div>`}
       </div>
     </section>`;
-  return page({titleEn: `Videos | ${AUTHOR}`, titleZh: `视频 | ${AUTHOR}`, description: `Videos by ${AUTHOR}.`,
+  return page({titleEn: `Videos | ${AUTHOR}`, titleZh: `视频 | ${AUTHOR}`, description: `Research and science communication videos by ${AUTHOR}.`,
     url: `${ORIGIN}/videos/`, current: "videos", bodyClass: "list-page", main,
     head: `    <meta name="content-version" content="${videos.version}">\n`});
 }
@@ -1135,7 +1151,7 @@ function updateSitemap(posts, news, photos) {
     entry("/videos/"),
     entry("/news/", latest(news.items, (n) => n.when.time)),
     entry("/blog/", latest(posts, (p) => (p.updated || p.date).time)),
-    ...POST_SECTIONS.map(s => entry(`/${s.key}/`, latest(posts.filter(p => p.tags.includes(s.zh)), p => (p.updated || p.date).time))),
+    ...POST_SECTIONS.map(s => entry(`/${s.key}/`, latest(posts.filter(p => p.tags.some(t => t === s.zh || t === s.legacyTag)), p => (p.updated || p.date).time))),
     entry("/photos/", latest(photos.items, (p) => (p.when ? p.when.time : 0))),
   ];
   posts.forEach((p) => lines.push(entry(`/blog/${p.slug}/`, (p.updated || p.date).time)));
@@ -1154,7 +1170,7 @@ function build() {
   for (const section of POST_SECTIONS) {
     const dir = path.join(SITE, section.key);
     fs.mkdirSync(dir, { recursive: true });
-    fs.writeFileSync(path.join(dir, "index.html"), blogPage(posts.filter(p => p.tags.includes(section.zh)), section));
+    fs.writeFileSync(path.join(dir, "index.html"), blogPage(posts.filter(p => p.tags.some(t => t === section.zh || t === section.legacyTag)), section));
   }
   fs.writeFileSync(
     path.join(BLOG, "posts.json"),

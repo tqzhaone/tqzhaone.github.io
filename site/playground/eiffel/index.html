@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>埃菲尔铁塔之夜</title>
+<meta name="description" content="通过动画观察埃菲尔铁塔逐层建成的过程、夜间灯光及其在塞纳河中的倒影。">
 <link rel="icon" href="../../assets/img/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="../../assets/img/apple-touch-icon.png">
 <style>
@@ -164,20 +165,20 @@
 </head>
 <body>
 <a class="backhome" href="../../" aria-label="返回 Tianqi Zhao 主页"><span aria-hidden="true">←</span>返回主页</a>
-<canvas id="scene" role="img" aria-label="动画：埃菲尔铁塔从地面一层层建起，入夜后亮起金色灯光，塔顶灯塔的光束扫过夜空，整点时全塔闪烁，塞纳河上映着倒影。"></canvas>
+<canvas id="scene" role="img" aria-label="动画展示埃菲尔铁塔逐层建成的过程。入夜后，金色灯光照亮塔身，塔顶的光束扫过夜空。整点时，塔身灯光闪烁，倒映在塞纳河中。"></canvas>
 
 <header class="title">
   <p class="eyebrow">巴黎 · 1889</p>
   <h1>埃菲尔铁塔</h1>
   <p class="fr">La Tour Eiffel</p>
-  <p class="fact">高 330 米 · 底边 125 米</p>
+  <p class="fact">塔高 330 米 · 塔基边长 125 米</p>
 </header>
 
 <div class="dock">
-  <p class="status" id="status">建造中 · 1887–1889</p>
+  <p class="status" id="status">建造过程 · 1887–1889</p>
   <div class="buttons">
-    <button type="button" id="sparkle" class="primary">开始闪烁</button>
-    <button type="button" id="replay">从头播放</button>
+    <button type="button" id="sparkle" class="primary">启动灯光秀</button>
+    <button type="button" id="replay">重新播放</button>
   </div>
 </div>
 
@@ -1005,10 +1006,10 @@
 
   // ---------- timeline ----------
   const STATUS = {
-    build: '建造中 · 1887–1889',
-    lights: '入夜 · 金色灯光亮起',
-    sparkle: '整点闪烁 · 两万盏灯',
-    night: '入夜后每逢整点闪烁 5 分钟'
+    build: '建造过程 · 1887–1889',
+    lights: '夜幕降临 · 塔身亮起金色灯光',
+    sparkle: '整点灯光秀 · 两万盏灯闪烁',
+    night: '入夜后，塔身灯光每逢整点闪烁 5 分钟'
   };
   const SPARK_DUR = 7.5;
   let t = reduced ? 9 : 0, clk = 0, last = 0, sparkleAt = -100, autoNext = 7.2;

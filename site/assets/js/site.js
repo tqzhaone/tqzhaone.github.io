@@ -18,7 +18,7 @@
 
   /* 1. Language ------------------------------------------------------------------------------- */
 
-  const TITLES = { en: "Tianqi Zhao | Afterglow materials", zh: "Tianqi Zhao | 余辉发光材料" };
+  const TITLES = { en: "Tianqi Zhao | Afterglow Materials", zh: "Tianqi Zhao | 余辉发光材料" };
   const currentLang = () => (root.getAttribute("data-lang") === "zh" ? "zh" : "en");
 
   function setLang(next, remember) {
@@ -147,7 +147,7 @@
     button.addEventListener("click", async () => {
       if (emailAddress && (await copyText(emailAddress))) {
         showDone(button);
-        announce("Email address copied", "已复制邮箱");
+        announce("Email address copied", "已复制邮箱地址");
       }
     });
   });

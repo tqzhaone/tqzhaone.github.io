@@ -51,13 +51,13 @@
     controls.setAttribute("aria-label",t("Switch to English","切换到中文"));
     $("best").hidden=!best;
     renderText("best",t("最高分  ","Best  ")+best);
-    renderText("tip",t("左右移动，接金星，躲红冰晶","Steer left and right. Catch gold, dodge red."));
+    renderText("tip",t("左右移动，接住金星，避开红冰晶","Catch gold stars and dodge red ice."));
     if (paused || run.outcome){
       renderText("result",paused?t("已暂停","Paused"):won?t("满载星光","A boat full of stars"):t("本局结束","Round over"));
-      const summary=paused?t("接住 20 颗金星，坚持到倒计时结束。","Catch 20 stars and stay afloat until time runs out."):
+      const summary=paused?t("接住至少 20 颗金星，坚持到倒计时结束。","Catch at least 20 stars and stay afloat until time runs out."):
         won?t("你守住了纸船，也接住了星光。","You brought the starlight home."):
-        run.hearts===0?t("三颗心用完了，试着接住青色护盾。","Out of hearts. A blue shield can save you."):
-        t("还差 "+(20-run.stars)+" 颗金星就能过关。","Just "+(20-run.stars)+" more stars to win.");
+        run.hearts===0?t("已失去三颗心。下次可拾取青色护盾抵挡撞击。","Out of hearts. Collect a turquoise shield to block a hit."):
+        t("还差 "+(20-run.stars)+" 颗金星就能过关。","Stars still needed to win — "+(20-run.stars)+".");
       renderText("summary",newRecord && !paused?t("刷新了最高分！","New personal best! ")+summary:summary);
       renderText("endScore",run.score);
       renderText("endStars",run.stars);
