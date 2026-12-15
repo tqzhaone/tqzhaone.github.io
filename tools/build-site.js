@@ -933,11 +933,19 @@ const PLAY_GROUPS = [
   },
   {
     id: "games",
-    en: "Classic games",
-    zh: "经典小游戏",
-    leadEn: "Familiar games in afterglow colours.",
-    leadZh: "熟悉的玩法，换成了余辉的配色。",
+    en: "Games",
+    zh: "小游戏",
+    leadEn: "Catch stars on the lake or try a classic in afterglow colours.",
+    leadZh: "去湖上接星光，或玩一局余辉配色的经典游戏。",
     cards: [
+      {
+        key: "starlake",
+        kicker: `Canvas · ${GAME}`,
+        en: "Starlake",
+        zh: "雪夜拾光",
+        textEn: "Steer a paper boat under snowy peaks. Catch 20 gold stars in 60 seconds, collect blue shields and dodge the red ice.",
+        textZh: "在雪山下划一叶纸船，接住金星，收集青色护盾，躲开红冰晶。坚持 60 秒，集齐 20 颗星光就能过关。",
+      },
       {
         key: "snake",
         kicker: `Canvas · ${GAME}`,

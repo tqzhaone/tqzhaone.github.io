@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="zh-CN" data-lang="zh" data-title-zh="雪夜拾光 · Tianqi Zhao" data-title-en="Starlake · Tianqi Zhao">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <title>雪夜拾光 · Starlake</title>
+  <meta name="theme-color" content="#041426">
+  <meta name="description" content="Steer a paper boat under the snowy peaks and catch falling stars in a 60-second game.">
+  <link rel="canonical" href="https://tqzhaone.github.io/playground/starlake/">
+  <meta property="og:title" content="雪夜拾光 · Starlake">
+  <meta property="og:url" content="https://tqzhaone.github.io/playground/starlake/">
+  <meta property="og:image" content="https://tqzhaone.github.io/assets/img/play/starlake.webp">
+  <link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="night.webp" as="image">
+  <link rel="stylesheet" href="/assets/css/play.css">
+  <link rel="stylesheet" href="lake.css">
+  <script src="/assets/js/play.js"></script>
+  <script src="audio.js" defer></script>
+  <script src="run.js" defer></script>
+  <script src="paint.js" defer></script>
+  <script src="game.js" defer></script>
+</head>
+<body class="is-stage" data-state="ready">
+  <main id="stage">
+    <canvas id="lake" aria-hidden="true"></canvas>
+    <header>
+      <a class="control back" href="/playground/">
+        <svg viewBox="0 0 24 24"><path d="M20 12H4m7-7-7 7 7 7"/></svg>
+        <span data-l="zh">趣味</span><span data-l="en">Playground</span>
+      </a>
+      <div class="lake-actions">
+        <button class="control" id="sound">
+          <svg viewBox="0 0 24 24"><path d="M3 9h4l5-4v14l-5-4H3Z"/><path class="on" d="M16 9q3 3 0 6m3-9q6 6 0 12"/><path class="off" d="m16 10 5 5m0-5-5 5"/></svg>
+        </button>
+        <button class="control" id="help" aria-haspopup="dialog">?</button>
+        <button class="control" data-langswitch><span data-l="zh">EN</span><span data-l="en">中</span></button>
+        <button class="control" id="pause" hidden><svg viewBox="0 0 24 24"><path stroke-width="4" d="M8 5v14M16 5v14"/></svg></button>
+      </div>
+    </header>
+    <section id="hud" hidden>
+      <div class="lake-stats">
+        <div class="points"><span class="num" id="score">0</span> <small><span data-l="zh">分</span><span data-l="en">pts</span></small></div>
+        <div class="caught"><i class="star"></i><span id="caught">0 / 20</span></div>
+        <div class="seconds"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 6v6l4 2"/></svg><span id="time">60</span></div>
+        <div id="lives"><span>♥</span><span>♥</span><span>♥</span></div>
+        <div class="track"><div id="remaining"></div></div>
+      </div>
+      <div id="bonus" hidden></div>
+    </section>
+    <section id="intro">
+      <div class="mast">
+        <h1><span data-l="zh">雪夜拾光</span><span data-l="en">Starlake</span></h1>
+        <div class="ornament"><span data-l="zh">STARLAKE</span><span data-l="en">雪夜拾光</span></div>
+        <p class="mission"><span data-l="zh">在湖上坚持 60 秒，接住 20 颗星光</span><span data-l="en">Stay afloat for 60 seconds and catch 20 stars</span></p>
+      </div>
+      <div class="launch">
+        <p id="best" hidden></p>
+        <button class="main-btn" id="start"><span data-l="zh">开始游戏</span><span data-l="en">Start game</span>
+          <svg viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg>
+        </button>
+        <p class="how"><span data-l="zh">左右滑动、移动鼠标或按 ← → 驾船</span><span data-l="en">Drag, move the mouse or use ← → to steer</span></p>
+      </div>
+    </section>
+    <div id="legend">
+      <div><i class="star"></i><span data-l="zh">接星光</span><span data-l="en">Catch</span></div>
+      <div><i class="shield"></i><span data-l="zh">拿护盾</span><span data-l="en">Shield</span></div>
+      <div><i class="ice"></i><span data-l="zh">躲冰晶</span><span data-l="en">Dodge</span></div>
+    </div>
+    <div id="tip" hidden></div>
+    <section class="veil" id="interlude" hidden>
+      <div class="sheet">
+        <div class="ornament">STARLAKE</div>
+        <h2 id="result" tabindex="-1"></h2>
+        <p id="summary"></p>
+        <div id="totals" hidden>
+          <div><strong id="endScore"></strong><span data-l="zh">得分</span><span data-l="en">Score</span></div>
+          <div><strong id="endStars"></strong><span data-l="zh">星光</span><span data-l="en">Stars</span></div>
+          <div><strong id="endBest"></strong><span data-l="zh">最高分</span><span data-l="en">Best</span></div>
+        </div>
+        <button class="main-btn" id="resume"><span data-l="zh">继续游戏</span><span data-l="en">Resume</span></button>
+        <button class="main-btn" id="restart"><span data-l="zh">再来一局</span><span data-l="en">Play again</span></button>
+        <button class="quiet" id="home"><span data-l="zh">返回标题</span><span data-l="en">Title screen</span></button>
+      </div>
+    </section>
+    <dialog class="sheet" id="rules" aria-labelledby="howTitle">
+      <h2 id="howTitle"><span data-l="zh">怎么玩</span><span data-l="en">How to play</span></h2>
+      <p data-l="zh">在湖上坚持 60 秒，接住至少 20 颗金星。左右滑动、移动鼠标，或用方向键和 A、D 驾船。</p>
+      <p data-l="en">Catch at least 20 gold stars and stay afloat for 60 seconds. Drag, move the mouse, or use ← → or A and D.</p>
+      <ul>
+        <li><i class="star"></i><span data-l="zh">每颗金星 10 分。连续接到 5 颗后得分翻倍，连续 10 颗后变成三倍。漏接或受伤会中断连击。</span><span data-l="en">Each star earns 10 points. Chain 5 for double points or 10 for triple. A miss or damage breaks the streak.</span></li>
+        <li><i class="shield"></i><span data-l="zh">青色护盾抵挡一次撞击。已有护盾时，再接一个可得 20 分。</span><span data-l="en">A blue shield blocks one hit. Pick up another while protected for 20 points.</span></li>
+        <li><i class="ice"></i><span data-l="zh">碰到红冰晶会损失一颗心。三颗心用完，游戏结束。</span><span data-l="en">Red ice costs one heart. Lose all three and the round ends.</span></li>
+      </ul>
+      <p data-l="zh">按空格或点暂停按钮休息。最高分保存在本机。</p>
+      <p data-l="en">Use Space or the pause button to rest. Your best score stays on this device.</p>
+      <form method="dialog"><button class="main-btn"><span data-l="zh">知道了</span><span data-l="en">Got it</span></button></form>
+    </dialog>
+    <span id="notice" class="sr-only" role="status"></span>
+  </main>
+</body>
+</html>
