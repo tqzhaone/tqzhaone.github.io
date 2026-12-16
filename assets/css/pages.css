@@ -1356,6 +1356,58 @@ html:has(.watch[open]) { overflow: hidden; }
 .watch p { margin: 0; white-space: pre-line; color: var(--haze); padding: 16px 20px 22px; }
 .watch [data-open-source] { display: block; padding: 12px 18px 0; }
 
+/* RSS subscription */
+body > .rss-panel:not(:target) { display: none; }
+body > .rss-panel:target,
+.rss-dialog {
+  width: min(460px, calc(100% - 32px));
+  margin: auto;
+  padding: 0;
+  border: 1px solid var(--line-strong);
+  border-radius: 18px;
+  background: var(--night);
+  color: var(--moon);
+  overscroll-behavior: contain;
+}
+.rss-dialog::backdrop { background: rgba(3, 5, 14, .7); }
+.rss-dialog .rss-panel,
+body > .rss-panel:target {
+  position: relative;
+  padding: clamp(20px, 5vw, 30px);
+}
+.rss-panel h2 { margin: 0 36px 12px 0; font: 600 24px/1.3 var(--title); }
+.rss-panel p { margin: 0; color: var(--haze); font-size: 15px; line-height: 1.65; }
+.rss-panel code {
+  display: block;
+  margin-top: 18px;
+  padding: 12px;
+  font: 14px/1.5 monospace;
+  overflow-wrap: anywhere;
+  user-select: all;
+  border: 1px solid var(--line-strong);
+  border-radius: 9px;
+}
+.rss-panel button { cursor: pointer; font: inherit; border: 0; border-radius: 24px; }
+.rss-panel [data-rss-copy] {
+  margin-top: 18px;
+  padding: 10px 20px;
+  background: var(--phosphor);
+  color: var(--night);
+  font-weight: 600;
+}
+.rss-panel [data-rss-close] {
+  position: absolute;
+  right: 12px;
+  top: 12px;
+  width: 40px;
+  height: 40px;
+  background: transparent;
+  color: inherit;
+  font: 25px/1 sans-serif;
+}
+.rss-panel [data-rss-close]:hover { background: var(--line); }
+.rss-panel [data-rss-result]:not(:empty) { margin-top: 10px; color: var(--phosphor); }
+
 /* Footer -------------------------------------------------------------------------------------------- */
 
 .footer__links {

@@ -21,7 +21,7 @@
     <link rel="preload" href="/assets/fonts/cardo-400.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="preload" href="/assets/fonts/fira-400.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="/assets/css/site.css?v=videos">
-    <link rel="stylesheet" href="/assets/css/pages.css?v=video-cards">
+    <link rel="stylesheet" href="/assets/css/pages.css?v=rss-subscribe">
     <link rel="stylesheet" href="/assets/css/theme.css?v=videos">
     <script src="/assets/js/theme.js"></script>
     <script>
@@ -102,7 +102,7 @@
               <button class="chip" type="button" data-filter="生活感悟" aria-pressed="false">生活感悟 <span class="chip__n">1</span></button>
               <button class="chip" type="button" data-filter="随笔" aria-pressed="false">随笔 <span class="chip__n">1</span></button>
             </div>
-            <div class="page-tools__actions"><a class="chip" href="/blog/feed.xml">RSS</a></div>
+            <div class="page-tools__actions"><a class="chip" href="#rss-subscribe">RSS</a></div>
           </div>
           <ol class="post-list" data-filter-list>
             <li class="post-card" data-filter-values="[&quot;随笔&quot;]">
@@ -145,9 +145,17 @@
       <div class="wrap footer__row">
         <span>© 2026 Tianqi Zhao</span>
         <span class="footer__visits" data-visits data-api="https://tqzhao-guestbook.netlify.app/.netlify/functions/twikoo" hidden></span>
-        <span class="footer__links"><a href="/publications/"><span data-l="en">Publications</span><span data-l="zh" lang="zh-CN">论文</span></a><a href="/news/"><span data-l="en">News</span><span data-l="zh" lang="zh-CN">新闻</span></a><a href="/blog/"><span data-l="en">Blog</span><span data-l="zh" lang="zh-CN">博客</span></a><a href="/photos/"><span data-l="en">Photos</span><span data-l="zh" lang="zh-CN">照片</span></a><a href="/talks/"><span data-l="en">Talks and Posters</span><span data-l="zh" lang="zh-CN">报告与海报</span></a><a href="/reading/"><span data-l="en">Reading Notes</span><span data-l="zh" lang="zh-CN">文献笔记</span></a><a href="/blog/feed.xml">RSS</a></span>
+        <span class="footer__links"><a href="/publications/"><span data-l="en">Publications</span><span data-l="zh" lang="zh-CN">论文</span></a><a href="/news/"><span data-l="en">News</span><span data-l="zh" lang="zh-CN">新闻</span></a><a href="/blog/"><span data-l="en">Blog</span><span data-l="zh" lang="zh-CN">博客</span></a><a href="/photos/"><span data-l="en">Photos</span><span data-l="zh" lang="zh-CN">照片</span></a><a href="/talks/"><span data-l="en">Talks and Posters</span><span data-l="zh" lang="zh-CN">报告与海报</span></a><a href="/reading/"><span data-l="en">Reading Notes</span><span data-l="zh" lang="zh-CN">文献笔记</span></a><a href="#rss-subscribe">RSS</a></span>
       </div>
     </footer>
+    <section id="rss-subscribe" class="rss-panel" aria-labelledby="rss-title">
+      <h2 id="rss-title"><span data-l="en">Subscribe to the blog</span><span data-l="zh" lang="zh-CN">订阅博客更新</span></h2>
+      <p><span data-l="en">Copy this address and paste it into your RSS reader to follow new updates.</span><span data-l="zh" lang="zh-CN">复制下方地址，在 RSS 阅读器中选择「添加订阅」，粘贴地址并确认。</span></p>
+      <code data-rss-url>https://tqzhaone.github.io/<wbr>blog/feed.xml</code>
+      <button type="button" data-rss-copy hidden><span data-l="en">Copy feed URL</span><span data-l="zh" lang="zh-CN">复制订阅地址</span></button>
+      <p data-rss-result role="status"></p>
+      <button type="button" data-rss-close hidden><span aria-hidden="true">×</span><span class="sr-only"><span data-l="en">Close</span><span data-l="zh" lang="zh-CN">关闭</span></span></button>
+    </section>
 
     <div class="lightbox" data-lightbox hidden>
       <div class="lightbox__stage" data-lightbox-stage>
@@ -163,7 +171,7 @@
     </div>
     <p class="sr-only" role="status" data-status></p>
     <script src="/assets/js/nav.js?v=videos" defer></script>
-    <script src="/assets/js/pages.js" defer></script>
+    <script src="/assets/js/pages.js?v=rss-subscribe" defer></script>
     <script src="/assets/js/weather.js" defer></script>
     <script src="/assets/js/visits.js" defer></script>
   </body>
