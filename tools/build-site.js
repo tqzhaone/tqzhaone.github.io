@@ -165,6 +165,7 @@ const UPDATES = [
   ["publications", "/publications/", "Publications", "论文", "Journal articles and BibTeX records", "期刊论文与 BibTeX 引文"],
   ["news", "/news/", "News", "新闻", "Publications, conferences and awards", "论文发表、学术会议与获奖信息"],
   ["blog", "/blog/", "Blog", "博客", "Research notes and personal essays", "研究札记与个人随笔"],
+  ["videos", "/videos/", "Videos", "视频", "Research and science videos", "科研与科普短片"],
   ["photos", "/photos/", "Photos", "照片", "Laboratory life and travel", "实验室日常与旅行记录"],
   ...POST_SECTIONS.map(s => [s.key, `/${s.key}/`, s.en, s.zh, s.hintEn, s.hintZh]),
 ];
@@ -195,7 +196,6 @@ function topbar(current) {
 ${link("/#research", "Research", "研究")}
 ${link("/#cv", "CV", "简历")}
 ${navGroup("nav-updates", "Updates", "动态", UPDATES, current, " nav__menu--two")}
-${link("/videos/", "Videos", "视频", "videos")}
 ${link("/#contact", "Contact", "联系")}
 ${link("/#guestbook", "Guestbook", "留言板")}
 ${link("/playground/", "Playground", "趣味", "playground")}
@@ -222,11 +222,12 @@ ${link("/playground/", "Playground", "趣味", "playground")}
 }
 
 function footer() {
+  const links = UPDATES.filter(([key]) => key !== "videos");
   return `    <footer class="footer">
       <div class="wrap footer__row">
         <span>© ${new Date().getFullYear()} ${AUTHOR}</span>
         <span class="footer__visits" data-visits data-api="${esc(API)}" hidden></span>
-        <span class="footer__links">${UPDATES.map(([, href, en, zh]) => `<a href="${href}">${bi(en, zh)}</a>`).join("")}<a href="/blog/feed.xml">RSS</a></span>
+        <span class="footer__links">${links.map(([, href, en, zh]) => `<a href="${href}">${bi(en, zh)}</a>`).join("")}<a href="/blog/feed.xml">RSS</a></span>
       </div>
     </footer>`;
 }
