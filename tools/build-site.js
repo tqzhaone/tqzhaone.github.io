@@ -13,7 +13,7 @@
  *   talks/index.html, reading/index.html (posts with the corresponding section tag)
  *   news/index.html
  *   photos/index.html
- *   videos/index.html
+ *   videos/index.html, videos/feed.xml
  *   publications/index.html (from papers.html and bibtex.json, which tools/build.py writes)
  *   playground/index.html (the Playground page, last in the top bar)
  *   sitemap.xml (the new pages are added)
@@ -245,7 +245,7 @@ function page(o) {
     <link rel="canonical" href="${esc(o.url)}">
     <link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
     <link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png">
-    <link rel="alternate" type="application/rss+xml" title="${AUTHOR} · Blog" href="/blog/feed.xml">
+    <link rel="alternate" type="application/rss+xml" title="${AUTHOR} · ${o.current === "videos" ? "Videos" : "Blog"}" href="/${o.current === "videos" ? "videos" : "blog"}/feed.xml">
     <meta property="og:type" content="${o.type || "website"}">
     <meta property="og:url" content="${esc(o.url)}">
     <meta property="og:title" content="${esc(o.ogTitle || o.titleEn)}">
@@ -255,7 +255,7 @@ function page(o) {
 ${o.head || ""}    <link rel="preload" href="/assets/fonts/cardo-400.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="preload" href="/assets/fonts/fira-400.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="/assets/css/site.css?v=videos">
-    <link rel="stylesheet" href="/assets/css/pages.css?v=video-tags">
+    <link rel="stylesheet" href="/assets/css/pages.css?v=video-cards">
     <link rel="stylesheet" href="/assets/css/theme.css?v=videos">
     <script src="/assets/js/theme.js"></script>
     <script>
@@ -286,7 +286,7 @@ ${footer()}
     </div>
     <p class="sr-only" role="status" data-status></p>
     <script src="/assets/js/nav.js?v=videos" defer></script>
-    <script src="/assets/js/pages.js${o.current === "videos" ? "?v=shared-tags" : ""}" defer></script>
+    <script src="/assets/js/pages.js${o.current === "videos" ? "?v=video-cards" : ""}" defer></script>
     <script src="/assets/js/weather.js" defer></script>
 ${o.scripts || ""}    <script src="/assets/js/visits.js" defer></script>
   </body>
@@ -1123,38 +1123,116 @@ ${groups}
 
 /* Videos ------------------------------------------------------------------------------------------ */
 
-function videosPage(videos) {
-  const aliases = Object.fromEntries(Object.entries(R.videoCategories).map(([key, names]) => [key, names[1]]));
-  const label = tag => {
-    const names = Object.values(R.videoCategories).find(([, zh]) => zh === tag);
-    return names ? bi(...names) : esc(tag);
-  };
-  const entries = videos.data.flatMap(v => {
-    const isUpload = /^media\/[a-z0-9-]+\.(mp4|webm)$/i.test(v.file || "");
-    if (!isUpload && !/^https:\/\//i.test(v.url || "")) return [];
-    const source = isUpload ? "/videos/" + v.file : v.url;
-    return [{ ...v, source, tags: R.videoTags(v) }];
+const videoHeading = {
+  id: "page-title", en: "Videos", zh: "视频",
+  leadEn: "Short videos on luminescent materials, afterglow imaging and the experiments behind them.",
+  leadZh: "用短片介绍发光材料、余辉成像及相关实验。",
+};
+
+function videoEntries(data) {
+  return data.flatMap((v, i) => {
+    const uploaded = /^media\/[a-z0-9-]+\.(mp4|webm)$/i.test(v.file || "");
+    if (!uploaded && !/^https:\/\//i.test(v.url || "")) return [];
+    const source = uploaded ? "/videos/" + v.file : v.url;
+    const poster = /^media\/[a-z0-9-]+\.(jpe?g|png|webp)$/i.test(v.poster || "") ? "/videos/" + v.poster : "";
+    const id = SLUG.test(v.id || "") ? v.id : `item-${i}`;
+    return [{ ...v, id, source, poster, date: parseDate(v.date), tags: R.videoTags(v) }];
   });
-  const card = (v, index) => `<article class="video-entry" data-filter-values="${esc(JSON.stringify(v.tags))}">
-            <h2 id="video-title-${index}">${v.title_en ? bi(esc(v.title_en), esc(v.title)) : esc(v.title)}</h2>
-            <video controls playsinline preload="metadata" aria-labelledby="video-title-${index}" src="${esc(v.source)}"></video>
-            ${v.description ? `<p>${v.description_en ? bi(esc(v.description_en), esc(v.description)) : esc(v.description)}</p>` : ""}
-            ${cardTags(v.tags, label, " video-entry__tags")}
-          </article>`;
-  const filters = tagFilters(entries, label);
-  const main = `<section class="section page blogpage" aria-labelledby="page-title">
+}
+
+function videoTagLabel(tag) {
+  const names = Object.values(R.videoCategories).find(([, zh]) => zh === tag);
+  return names ? bi(...names) : esc(tag);
+}
+
+function videoCard(v) {
+  const text = (zh, en) => en ? bi(esc(en), esc(zh || en)) : esc(zh || "");
+  const title = text(v.title, v.title_en);
+  const summary = s => String(s || "").trim().split(/\n\s*\n/)[0];
+  const pin = v.pinned ? `<span class="post-card__pin">${bi("Pinned", "置顶")}</span>` : "";
+  const date = v.date ? `<time datetime="${v.date.iso}">${dateBi(v.date)}</time>` : "";
+  const seconds = Math.round(v.duration);
+  const duration = seconds > 0 ? `${Math.floor(seconds / 60)}:${pad(seconds % 60)}` : "";
+  const shot = v.poster
+    ? `<img src="${esc(v.poster)}" alt="" loading="lazy" decoding="async">`
+    : `<video data-preview muted playsinline preload="metadata" tabindex="-1" src="${esc(v.source)}"></video>`;
+  const hasText = v.description || v.description_en;
+  return `            <li id="video-${v.id}" class="post-card video-entry" data-filter-values="${esc(JSON.stringify(v.tags))}">
+              <a class="post-card__link" href="${esc(v.source)}" aria-haspopup="dialog" aria-labelledby="title-${v.id}" data-watch>
+                <span class="post-card__shot" aria-hidden="true">
+                  ${shot}
+                  <span class="video-play"><svg viewBox="0 0 24 24"><path d="M7 4.5 20 12 7 19.5Z"/></svg></span>
+                </span>
+                <span class="post-card__body">
+                  <span class="post-card__meta">${pin}${date}<span data-duration>${duration}</span></span>
+                  <span class="post-card__title" id="title-${v.id}">${title}</span>
+                  ${hasText ? `<span class="post-card__summary">${text(summary(v.description), summary(v.description_en))}</span>` : ""}
+                  ${cardTags(v.tags, videoTagLabel)}
+                </span>
+              </a>
+              <dialog class="watch" aria-labelledby="watch-${v.id}">
+                <div class="watch__head">
+                  <h2 id="watch-${v.id}">${title}</h2>
+                  <button type="button" data-dismiss autofocus><span class="sr-only">${bi("Close", "关闭")}</span><span aria-hidden="true">×</span></button>
+                </div>
+                <video controls playsinline preload="none" aria-labelledby="watch-${v.id}"${v.poster ? ` poster="${esc(v.poster)}"` : ""}></video>
+                <a href="${esc(v.source)}" data-open-source hidden>${bi("Open the original video", "打开原视频")}</a>
+                ${hasText ? `<p>${text(v.description, v.description_en)}</p>` : ""}
+              </dialog>
+            </li>`;
+}
+
+function videosPage(videos, entries) {
+  const aliases = Object.fromEntries(Object.entries(R.videoCategories).map(([key, names]) => [key, names[1]]));
+  const filters = tagFilters(entries, videoTagLabel, '<a class="chip" href="/videos/feed.xml">RSS</a>');
+  const order = entries.slice().sort((a, b) => Number(!!b.pinned) - Number(!!a.pinned));
+  const main = `      <section class="section page blogpage" aria-labelledby="page-title">
 ${headRibbon("blog")}
-      <div class="wrap" data-category-tags="${esc(JSON.stringify(aliases))}">
-        <header class="page-head"><h1 class="section-title page-head__title" id="page-title">${bi("Videos", "视频")}</h1>
-        </header>
-        ${filters}
-        ${entries.length ? `<div class="video-grid" data-filter-list>${entries.map(card).join("\n")}</div>
-        <p class="page-none" data-filter-none hidden>${bi("No videos with this tag.", "该标签下暂无视频。")}</p>` : `<div class="page-empty">${bi("No videos published yet.", "暂无公开视频。")}</div>`}
-      </div>
-    </section>`;
-  return page({titleEn: `Videos | ${AUTHOR}`, titleZh: `视频 | ${AUTHOR}`, description: `Research and science communication videos by ${AUTHOR}.`,
+        <div class="wrap" data-category-tags="${esc(JSON.stringify(aliases))}">
+${pageHead(videoHeading)}
+${filters}
+${entries.length ? `          <ol class="post-list" data-filter-list>
+${order.map(videoCard).join("\n")}
+          </ol>
+          <p class="page-none" data-filter-none hidden>${bi("No videos with this tag.", "该标签下暂无视频。")}</p>` : `          <div class="page-empty">${bi("No videos published yet.", "暂无公开视频。")}</div>`}
+        </div>
+      </section>`;
+  return page({
+    titleEn: `Videos | ${AUTHOR}`, titleZh: `视频 | ${AUTHOR}`, description: videoHeading.leadEn,
     url: `${ORIGIN}/videos/`, current: "videos", bodyClass: "list-page", main,
-    head: `    <meta name="content-version" content="${videos.version}">\n`});
+    head: `    <meta name="content-version" content="${videos.version}">\n`,
+  });
+}
+
+function videoFeed(entries) {
+  const url = `${ORIGIN}/videos/`;
+  const items = entries.map(v => {
+    const link = `${url}#video-${v.id}`;
+    const file = v.source.startsWith("/videos/") ? path.join(SITE, v.source) : "";
+    const length = file && fs.statSync(file, { throwIfNoEntry: false })?.size;
+    const media = length ? `<enclosure url="${ORIGIN}${v.source}" length="${length}" type="video/${path.extname(file).slice(1).toLowerCase()}"/>` : "";
+    return `    <item>
+      <title>${esc(v.title)}</title>
+      <link>${link}</link>
+      <guid>${link}</guid>
+      ${v.date ? `<pubDate>${new Date(v.date.time).toUTCString()}</pubDate>` : ""}
+      <description>${esc(v.description || "")}</description>
+      ${v.tags.map(t => `<category>${esc(t)}</category>`).join("")}
+      ${media}
+    </item>`;
+  });
+  return `<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>${AUTHOR} · Videos</title>
+    <link>${url}</link>
+    <description>${videoHeading.leadZh}</description>
+    <language>zh-CN</language>
+    <atom:link href="${url}feed.xml" rel="self" type="application/rss+xml"/>
+${items.join("\n")}
+  </channel>
+</rss>
+`;
 }
 
 /* Sitemap ----------------------------------------------------------------------------------------- */
@@ -1210,7 +1288,10 @@ function build() {
   fs.writeFileSync(path.join(PHOTOS, "index.html"), photosPage(photos));
   const videos = path.join(SITE, "videos");
   fs.mkdirSync(videos, { recursive: true });
-  fs.writeFileSync(path.join(videos, "index.html"), videosPage(readJson(path.join(videos, "videos.json"), [])));
+  const manifest = readJson(path.join(videos, "videos.json"), []);
+  const entries = videoEntries(manifest.data);
+  fs.writeFileSync(path.join(videos, "index.html"), videosPage(manifest, entries));
+  fs.writeFileSync(path.join(videos, "feed.xml"), videoFeed(entries));
 
   fs.writeFileSync(path.join(SITE, "publications", "index.html"), publicationsPage());
   fs.writeFileSync(path.join(SITE, "playground", "index.html"), playgroundPage());
