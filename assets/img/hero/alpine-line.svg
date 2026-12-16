@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="2172" height="724" viewBox="0 0 2172 724" lang="zh">
+  <title>雪山双峰 · 五笔线描</title>
+  <style>
+    svg { color: #30536e }
+    .snow { stop-color: #f7fbff }
+    @media (prefers-color-scheme: dark) {
+      svg { color: #f3f8ff }
+      .snow { stop-color: #20315a }
+    }
+  </style>
+  <defs>
+    <linearGradient id="paper" x2="0" y2="1">
+      <stop class="snow" stop-opacity=".95"/>
+      <stop class="snow" offset="1" stop-opacity=".82"/>
+    </linearGradient>
+    <linearGradient id="ink" gradientUnits="userSpaceOnUse" x2="2172">
+      <stop stop-color="currentColor" stop-opacity="0"/>
+      <stop offset=".29" stop-color="currentColor" stop-opacity=".57"/>
+      <stop offset=".47" stop-color="currentColor"/>
+      <stop offset=".55" stop-color="currentColor"/>
+      <stop offset=".77" stop-color="currentColor" stop-opacity=".48"/>
+      <stop offset="1" stop-color="currentColor" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+  <path fill="url(#paper)" d="M0 525 Q193 510 332 488 T550 454 L655 428 703 425 Q763 412 810 392 L856 382 906 353 934 346 992 298 Q1002 290 1009 299 L1057 341 1079 348 1104 367 1161 317 Q1166 312 1173 319 L1205 349 1244 370 1270 394 Q1318 414 1366 424 L1414 445 1537 467 Q1670 461 1775 487 T2172 522 V724 H0Z"/>
+  <g fill="currentColor">
+    <path fill="url(#ink)" d="M0 525 Q193 510 332 488 T550 453 L655 427 703 424 Q763 411 810 390 L856 380 906 351 934 344 992 296 Q1002 287 1011 297 L1058 340 1080 347 1107 370 1078 350 1056 343 1008 302 Q1002 295 994 301 L935 349 907 355 857 384 811 393 Q763 414 703 426 L656 429 550 455 Q448 469 332 489 T0 525Z"/>
+    <path fill="url(#ink)" d="M926 467 Q1009 431 1052 395 L1081 380 1103 365 1160 315 Q1166 309 1175 317 L1206 347 1246 368 1271 392 Q1318 412 1367 423 L1414 444 1537 466 Q1670 460 1775 486 T2172 522 Q1880 514 1775 488 T1537 468 L1414 446 1365 425 Q1317 416 1269 396 L1242 372 1204 351 1171 321 Q1166 316 1162 320 L1105 369 1082 384 1054 398 Q1007 435 926 467Z"/>
+    <path opacity=".88" d="M1004 302 Q999 327 980 353 L968 357 Q951 383 931 393 L896 407 Q852 441 757 464 Q844 439 892 404 L929 389 Q948 377 965 353 L977 350 Q994 327 1004 302Z"/>
+    <path opacity=".8" d="M1167 320 Q1166 341 1156 357 L1133 378 1131 388 Q1104 417 1020 452 Q1100 414 1127 386 L1129 376 1153 355 Q1163 340 1167 320Z"/>
+    <path opacity=".64" d="M1192 363 Q1204 380 1223 392 L1241 398 Q1273 431 1318 443 Q1368 462 1449 474 Q1365 464 1317 446 Q1270 433 1239 401 L1221 395 Q1203 382 1192 363Z"/>
+  </g>
+</svg>
