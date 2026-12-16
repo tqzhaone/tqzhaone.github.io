@@ -210,7 +210,7 @@
     }
     if (!blob) throw new Error("图片处理失败，换一张试试");
     if (scale === 1 && file.size <= blob.size && EXT[file.type] && file.type !== "image/avif") {
-      return { blob: file, ext, w, h };
+      return { blob: file, ext: EXT[file.type], w, h };
     }
     return { blob, ext, w, h };
   }
@@ -935,7 +935,7 @@
           [
             "丢弃草稿",
             async () => {
-              if (!(await ask("丢弃草稿？", "线上文章不受影响。", "丢弃"))) return;
+              if (!(await ask("丢弃这份草稿？", "线上文章不受影响。", "丢弃"))) return;
               drafts.drop(slug);
               notice.hidden = true;
             },
@@ -957,7 +957,7 @@
     const before = body.value.slice(0, body.selectionStart);
     const after = body.value.slice(body.selectionEnd);
     const lead = !before || /\n\n$/.test(before) ? "" : /\n$/.test(before) ? "\n" : "\n\n";
-    const tail = !after ? "\n" : /^\n\n/.test(after) ? "\n" : /^\n/.test(after) ? "\n" : "\n\n";
+    const tail = !after ? "\n" : /^\n\n/.test(after) ? "" : /^\n/.test(after) ? "\n" : "\n\n";
     insertText(lead + text + tail);
   }
 
@@ -995,8 +995,8 @@
     bold: () => wrap("**", "**", "粗体文字"),
     italic: () => wrap("*", "*", "斜体文字"),
     quote: () => eachLine((l) => (/^>\s?/.test(l) ? l.replace(/^>\s?/, "") : `> ${l}`)),
-    ul: () => eachLine((l) => (/^-\s/.test(l) ? l.slice(2) : `- ${l.replace(/^\d+\.\s*/, "")}`)),
-    ol: () => eachLine((l, i) => (/^\d+\.\s/.test(l) ? `${i + 1}. ${l.replace(/^\d+\.\s*/, "")}` : `${i + 1}. ${l.replace(/^-\s*/, "")}`)),
+    ul: () => eachLine((l) => (/^-\s/.test(l) ? l.slice(2) : `- ${l.replace(/^\d+\.\s/, "")}`)),
+    ol: () => eachLine((l, i) => (/^\d+\.\s/.test(l) ? l.replace(/^\d+\.\s/, "") : `${i + 1}. ${l.replace(/^-\s/, "")}`)),
     link: () => {
       const s = body.selectionStart;
       const e = body.selectionEnd;
@@ -1106,9 +1106,9 @@
   });
   body.addEventListener("dragleave", () => body.classList.remove("is-drop"));
   body.addEventListener("drop", (event) => {
-    event.preventDefault();
+    body.classList.remove("is-drop");
     if (event.dataTransfer && event.dataTransfer.files.length) {
-      body.classList.remove("is-drop");
+      event.preventDefault();
       addImages(event.dataTransfer.files);
     }
   });
@@ -1514,7 +1514,7 @@
       say(uploadStatus, `正在处理 ${i + 1}/${files.length}……`);
       try {
         const [full, thumb, date] = await Promise.all([shrink(files[i], 2000, 0.85), shrink(files[i], 720, 0.8), takenOn(files[i])]);
-        photos.uploads.push({ id: uid("p-"), full, thumb, url: URL.createObjectURL(thumb.url), date, caption: "", caption_en: "", place: "", album: "" });
+        photos.uploads.push({ id: uid("p-"), full, thumb, url: URL.createObjectURL(thumb.blob), date, caption: "", caption_en: "", place: "", album: "" });
         renderUploads();
       } catch (error) {
         say(uploadStatus, `有一张没处理好：${error.message}`, "error");
@@ -1596,8 +1596,8 @@
       });
       const saved = result.json["site/photos/photos.json"];
       photos.items = saved.data;
-      if (news.editing && news.editing.id === item.id) resetNewsForm();
       renderShelf();
+      albums();
       toast("已删除，大约 1 分钟后从网站上消失。");
       announceLive("/photos/", hasVersion(saved.sha), "删除照片");
     } catch (error) {
