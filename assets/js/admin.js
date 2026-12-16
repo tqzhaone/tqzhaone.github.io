@@ -1644,6 +1644,7 @@
     if (item) {
       videoForm.videoTitle.value = item.title || "";
       videoForm.tags.value = MD.videoTags(item).join(", ");
+      videoForm.pinned.checked = item.pinned === true;
       videoForm.description.value = item.description || "";
       videoForm.source.value = keep.disabled ? "url" : "keep";
       videoForm.videoUrl.value = item.url || "";
@@ -1682,7 +1683,7 @@
       const current = items.find(v => v.id === previous.id);
       if (!current) throw new Error("这条视频已被删除，请刷新列表");
       const tagsChanged = JSON.stringify(MD.videoTags(current)) !== JSON.stringify(MD.videoTags(previous));
-      if (["title", "description", "file", "url"].some(key => current[key] !== previous[key]) || tagsChanged) {
+      if (["title", "description", "file", "url", "pinned"].some(key => current[key] !== previous[key]) || tagsChanged) {
         throw new Error("这条视频已有其他修改，请刷新后重新编辑");
       }
       const updated = next
@@ -1690,6 +1691,9 @@
         : items.filter(v => v !== current);
       if (uploadedVideo.test(current.file || "") && !updated.some(v => usesVideoFile(v, current.file))) {
         remove.push(`site/videos/${current.file}`);
+        if (current.poster === current.file.replace(/\.\w+$/, ".jpg") && !updated.some(v => v.poster === current.poster)) {
+          remove.push(`site/videos/${current.poster}`);
+        }
       }
       return updated;
     }
@@ -1732,7 +1736,7 @@
       videoList.append(el("li", { class: "row" }, [
         el("div", { class: "row__main" }, [
           el("span", { class: "row__title", text: item.title }),
-          el("span", { class: "row__meta", text: [tags, item.file ? "上传文件" : "视频直链"].join(" · ") }),
+          el("span", { class: "row__meta", text: [item.pinned && "置顶", tags, item.file ? "上传文件" : "视频直链"].filter(Boolean).join(" · ") }),
         ]),
         el("div", { class: "row__actions" }, [edit, remove]),
       ]));
@@ -1761,6 +1765,7 @@
     const tags = MD.normalizeTags(videoForm.tags.value);
     const item = {
       id: previous ? previous.id : pendingVideoId, title,
+      pinned: videoForm.pinned.checked || undefined,
       tags: tags.length ? tags : undefined,
       category: undefined,
       description: videoForm.description.value.trim(),
@@ -1782,6 +1787,10 @@
       item.file = previous.file;
     } else {
       return say(videoStatus, "请选择视频来源。", "error");
+    }
+    if (!previous) item.date = today();
+    if (previous && (previous.file !== item.file || previous.url !== item.url)) {
+      item.poster = item.duration = undefined;
     }
     videoList.inert = videoForm.inert = true;
     say(videoStatus, files.length ? "正在上传视频……" : "正在保存……");

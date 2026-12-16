@@ -85,7 +85,7 @@
       let shown = 0;
       items.forEach((item) => {
         const show = !value || valuesOf(item).indexOf(value) !== -1;
-        if (!show && !item.hidden) item.querySelector("video")?.pause();
+        if (!show && !item.hidden) item.querySelector("dialog[open]")?.close();
         item.hidden = !show;
         if (show) shown++;
       });
@@ -105,6 +105,47 @@
     const query = new URLSearchParams(location.search);
     const asked = query.get(param) ?? legacy?.[query.get("category")];
     if (asked && buttons.some((b) => b.dataset.filter === asked)) apply(asked, false);
+  });
+
+  // The video link still opens the source file in browsers without dialog support.
+  document.querySelectorAll("[data-watch]").forEach(link => {
+    const item = link.closest(".video-entry");
+    const dialog = item.querySelector("dialog");
+    const player = dialog.querySelector("video");
+    const preview = link.querySelector("[data-preview]");
+    const fallback = dialog.querySelector("[data-open-source]");
+    if (preview) {
+      const duration = () => {
+        if (!Number.isFinite(preview.duration)) return;
+        const s = Math.round(preview.duration);
+        item.querySelector("[data-duration]").textContent = Math.floor(s / 60) + ":" + String(s % 60).padStart(2, "0");
+      };
+      if (preview.readyState >= 1) duration();
+      else preview.addEventListener("loadedmetadata", duration, { once: true });
+    }
+    if (!dialog.showModal) return;
+    link.addEventListener("click", event => {
+      if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+      event.preventDefault();
+      fallback.hidden = true;
+      dialog.showModal();
+      if (!player.hasAttribute("src")) player.src = link.href;
+      player.play().catch(() => {
+        if (dialog.open && player.error) fallback.hidden = false;
+      });
+    });
+    player.addEventListener("error", () => { fallback.hidden = false; });
+    dialog.querySelector("[data-dismiss]").addEventListener("click", () => dialog.close());
+    dialog.addEventListener("click", event => {
+      if (event.target !== dialog) return;
+      const box = dialog.getBoundingClientRect();
+      if (event.clientX < box.left || event.clientX > box.right || event.clientY < box.top || event.clientY > box.bottom) dialog.close();
+    });
+    dialog.addEventListener("close", () => {
+      player.pause();
+      if (!item.hidden) link.focus({ preventScroll: true });
+    });
+    window.addEventListener("pagehide", () => { if (dialog.open) dialog.close(); });
   });
 
   /* 3. Pictures, full screen ---------------------------------------------------------------------- */

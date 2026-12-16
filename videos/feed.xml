@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>Tianqi Zhao · Videos</title>
+    <link>https://tqzhaone.github.io/videos/</link>
+    <description>用短片介绍发光材料、余辉成像及相关实验。</description>
+    <language>zh-CN</language>
+    <atom:link href="https://tqzhaone.github.io/videos/feed.xml" rel="self" type="application/rss+xml"/>
+    <item>
+      <title>余辉发光</title>
+      <link>https://tqzhaone.github.io/videos/#video-v-mxnek8lfa2c</link>
+      <guid>https://tqzhaone.github.io/videos/#video-v-mxnek8lfa2c</guid>
+      <pubDate>Mon, 14 Dec 2026 15:03:00 GMT</pubDate>
+      <description>停止激发后，一些有机材料仍能持续发光，这一现象称为有机余辉。余辉的强度和持续时间与分子结构、能量储存及释放过程密切相关。
+
+在生物成像中，组织自发荧光通常在停止光激发后迅速衰减。利用这一时间差采集余辉信号，有助于降低背景干扰，分辨较弱的探针信号。
+
+我的研究关注有机余辉探针的分子设计，并探索光激发和超声激活条件下的发光过程。</description>
+      <category>科研科普</category>
+      <enclosure url="https://tqzhaone.github.io/videos/media/v-mxnek8lfa2c.mp4" length="8362018" type="video/mp4"/>
+    </item>
+  </channel>
+</rss>
