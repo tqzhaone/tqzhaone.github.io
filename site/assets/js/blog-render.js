@@ -764,6 +764,18 @@
     return out.slice(0, 12);
   }
 
+  // Earlier video records and bookmarks used a single category key.
+  const videoCategories = {
+    science: ["Science Explained", "科研科普"],
+    lab: ["Lab Notes", "实验记录"],
+    academic: ["Academic Exchange", "学术交流"],
+    life: ["Daily Life", "生活随记"],
+  };
+  function videoTags(item) {
+    const legacy = Object.hasOwn(videoCategories, item.category) ? videoCategories[item.category][1] : "";
+    return normalizeTags(item.tags ?? legacy);
+  }
+
   const CJK = /[぀-ヿ㐀-鿿豈-﫿가-힯]/g;
 
   function readingMinutes(text) {
@@ -787,6 +799,8 @@
     parseFrontMatter,
     stringifyFrontMatter,
     normalizeTags,
+    videoTags,
+    videoCategories,
     readingMinutes,
     summarize,
     slugify,

@@ -255,7 +255,7 @@ function page(o) {
 ${o.head || ""}    <link rel="preload" href="/assets/fonts/cardo-400.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="preload" href="/assets/fonts/fira-400.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="/assets/css/site.css?v=videos">
-    <link rel="stylesheet" href="/assets/css/pages.css?v=videos">
+    <link rel="stylesheet" href="/assets/css/pages.css?v=video-tags">
     <link rel="stylesheet" href="/assets/css/theme.css?v=videos">
     <script src="/assets/js/theme.js"></script>
     <script>
@@ -286,7 +286,7 @@ ${footer()}
     </div>
     <p class="sr-only" role="status" data-status></p>
     <script src="/assets/js/nav.js?v=videos" defer></script>
-    <script src="/assets/js/pages.js${o.current === "videos" ? "?v=video-tags" : ""}" defer></script>
+    <script src="/assets/js/pages.js${o.current === "videos" ? "?v=shared-tags" : ""}" defer></script>
     <script src="/assets/js/weather.js" defer></script>
 ${o.scripts || ""}    <script src="/assets/js/visits.js" defer></script>
   </body>
@@ -557,18 +557,28 @@ ${comments(post.slug)}`;
   });
 }
 
+function tagFilters(entries, label = esc, actions = "") {
+  const counts = new Map();
+  entries.forEach(({ tags }) => tags.forEach(t => counts.set(t, (counts.get(t) || 0) + 1)));
+  const items = [...counts.entries()]
+    .sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0], "zh-CN"))
+    .map(([t, n]) => [t, label(t), n]);
+  return chips({ key: "tag", label: "Tags", total: entries.length, items, actions });
+}
+
+function cardTags(tags, label = esc, extraClass = "") {
+  return tags.length ? `<span class="post-card__tags${extraClass}">${tags.map(t => `<span>${label(t)}</span>`).join("")}</span>` : "";
+}
+
 function blogPage(posts, section) {
   const order = posts.slice().sort((a, b) => (b.pinned ? 1 : 0) - (a.pinned ? 1 : 0));
-  const counts = new Map();
-  posts.forEach((p) => p.tags.forEach((t) => counts.set(t, (counts.get(t) || 0) + 1)));
-  const tagItems = [...counts.entries()].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0], "zh-CN")).map(([t, n]) => [t, esc(t), n]);
 
   const card = (p) => {
     const shot = p.thumb
       ? `<span class="post-card__shot"><img src="/blog/${p.slug}/${esc(p.thumb)}" alt=""${dims(imageSize(path.join(p.dir, p.thumb)))} loading="lazy" decoding="async"></span>`
       : "";
     const pin = p.pinned ? `<span class="post-card__pin">${bi("Pinned", "置顶")}</span>` : "";
-    const tags = p.tags.length ? `<span class="post-card__tags">${p.tags.map((t) => `<span>${esc(t)}</span>`).join("")}</span>` : "";
+    const tags = cardTags(p.tags);
     return `            <li class="post-card${p.thumb ? "" : " post-card--text"}" data-filter-values="${esc(JSON.stringify(p.tags))}">
               <a class="post-card__link" href="/blog/${p.slug}/">
                 ${shot}<span class="post-card__body">
@@ -592,7 +602,7 @@ ${order.map(card).join("\n")}
           </div>`;
 
   const heading = section || { key: "blog", en: "Blog", zh: "博客", leadEn: "Research notes, essays on scientific practice and reflections on everyday life.", leadZh: "分享研究思路、实验体会与生活随笔。" };
-  const filters = section ? "" : chips({ key: "tag", label: "Tags", total: posts.length, items: tagItems, actions: '<a class="chip" href="/blog/feed.xml">RSS</a>' });
+  const filters = section ? "" : tagFilters(posts, esc, '<a class="chip" href="/blog/feed.xml">RSS</a>');
   const main = `      <section class="section page blogpage" aria-labelledby="page-title">
 ${headRibbon("blog")}
         <div class="wrap">
@@ -1045,6 +1055,14 @@ const PLAY_GROUPS = [
         textZh: "在康威生命游戏中，消亡的细胞会留下逐渐衰减的光迹，便于观察滑翔机等图案的移动路径。可自行绘制或选择预设图案。",
       },
       {
+        key: "pelican-coast",
+        kicker: "3D · WebGL",
+        en: "Pelican Ride · Along the Coast",
+        zh: "鹈鹕骑车 · 海岸漫游",
+        textEn: "Follow a pelican past sailboats and a lighthouse. Adjust the pace, look around or switch to dusk. Ring the bell for a wave.",
+        textZh: "跟随鹈鹕沿海岸骑行，途经帆船与灯塔。可调节车速、环视沿途景色或切换至黄昏。按响车铃，鹈鹕会挥翅致意。",
+      },
+      {
         key: "pelican",
         kicker: "3D · WebGL",
         en: "Pelican on a bicycle",
@@ -1106,30 +1124,31 @@ ${groups}
 /* Videos ------------------------------------------------------------------------------------------ */
 
 function videosPage(videos) {
-  const counts = new Map();
-  const entries = videos.data.map((v, index) => {
+  const aliases = Object.fromEntries(Object.entries(R.videoCategories).map(([key, names]) => [key, names[1]]));
+  const label = tag => {
+    const names = Object.values(R.videoCategories).find(([, zh]) => zh === tag);
+    return names ? bi(...names) : esc(tag);
+  };
+  const entries = videos.data.flatMap(v => {
     const isUpload = /^media\/[a-z0-9-]+\.(mp4|webm)$/i.test(v.file || "");
-    if (!isUpload && !/^https:\/\//i.test(v.url || "")) return "";
+    if (!isUpload && !/^https:\/\//i.test(v.url || "")) return [];
     const source = isUpload ? "/videos/" + v.file : v.url;
-    const tags = R.normalizeTags(v.tags);
-    tags.forEach((t) => counts.set(t, (counts.get(t) || 0) + 1));
-    const labels = tags.length ? `<div class="post-card__tags video-entry__tags">${tags.map((t) => `<span>${esc(t)}</span>`).join("")}</div>` : "";
-    return `<article class="video-entry" data-filter-values="${esc(JSON.stringify(tags))}">
+    return [{ ...v, source, tags: R.videoTags(v) }];
+  });
+  const card = (v, index) => `<article class="video-entry" data-filter-values="${esc(JSON.stringify(v.tags))}">
             <h2 id="video-title-${index}">${v.title_en ? bi(esc(v.title_en), esc(v.title)) : esc(v.title)}</h2>
-            <video controls playsinline preload="metadata" aria-labelledby="video-title-${index}" src="${esc(source)}"></video>
+            <video controls playsinline preload="metadata" aria-labelledby="video-title-${index}" src="${esc(v.source)}"></video>
             ${v.description ? `<p>${v.description_en ? bi(esc(v.description_en), esc(v.description)) : esc(v.description)}</p>` : ""}
-            ${labels}
+            ${cardTags(v.tags, label, " video-entry__tags")}
           </article>`;
-  }).filter(Boolean);
-  const tagItems = [...counts.entries()].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0], "zh-CN")).map(([t, n]) => [t, esc(t), n]);
-  const filters = chips({ key: "tag", label: "Tags", total: entries.length, items: tagItems });
+  const filters = tagFilters(entries, label);
   const main = `<section class="section page blogpage" aria-labelledby="page-title">
 ${headRibbon("blog")}
-      <div class="wrap">
+      <div class="wrap" data-category-tags="${esc(JSON.stringify(aliases))}">
         <header class="page-head"><h1 class="section-title page-head__title" id="page-title">${bi("Videos", "视频")}</h1>
         </header>
         ${filters}
-        ${entries.length ? `<div class="video-grid" data-filter-list>${entries.join("\n")}</div>
+        ${entries.length ? `<div class="video-grid" data-filter-list>${entries.map(card).join("\n")}</div>
         <p class="page-none" data-filter-none hidden>${bi("No videos with this tag.", "该标签下暂无视频。")}</p>` : `<div class="page-empty">${bi("No videos published yet.", "暂无公开视频。")}</div>`}
       </div>
     </section>`;

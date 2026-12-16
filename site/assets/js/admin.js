@@ -1643,7 +1643,7 @@
     videoForm.description.rows = item ? 7 : 3;
     if (item) {
       videoForm.videoTitle.value = item.title || "";
-      videoForm.tags.value = MD.normalizeTags(item.tags).join(", ");
+      videoForm.tags.value = MD.videoTags(item).join(", ");
       videoForm.description.value = item.description || "";
       videoForm.source.value = keep.disabled ? "url" : "keep";
       videoForm.videoUrl.value = item.url || "";
@@ -1681,7 +1681,7 @@
       if (!previous) return [next, ...items.filter(v => v.id !== next.id)];
       const current = items.find(v => v.id === previous.id);
       if (!current) throw new Error("这条视频已被删除，请刷新列表");
-      const tagsChanged = JSON.stringify(MD.normalizeTags(current.tags)) !== JSON.stringify(MD.normalizeTags(previous.tags));
+      const tagsChanged = JSON.stringify(MD.videoTags(current)) !== JSON.stringify(MD.videoTags(previous));
       if (["title", "description", "file", "url"].some(key => current[key] !== previous[key]) || tagsChanged) {
         throw new Error("这条视频已有其他修改，请刷新后重新编辑");
       }
@@ -1728,7 +1728,7 @@
           videoList.inert = videoForm.inert = false;
         }
       });
-      const tags = MD.normalizeTags(item.tags).join("、") || "未分类";
+      const tags = MD.videoTags(item).join("、") || "未分类";
       videoList.append(el("li", { class: "row" }, [
         el("div", { class: "row__main" }, [
           el("span", { class: "row__title", text: item.title }),
@@ -1762,6 +1762,7 @@
     const item = {
       id: previous ? previous.id : pendingVideoId, title,
       tags: tags.length ? tags : undefined,
+      category: undefined,
       description: videoForm.description.value.trim(),
       file: undefined, url: undefined,
     };

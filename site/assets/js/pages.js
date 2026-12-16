@@ -2,7 +2,7 @@
  * The News, Blog and Photos pages of tqzhaone.github.io.
  *
  * 1. Language switch, top bar and phone menu (the home page has its own copy in site.js).
- * 2. Filters: tags on the blog, kinds on the news, photo albums and video categories.
+ * 2. Filters: blog and video tags, news kinds and photo albums.
  * 3. Pictures open full screen; on the photos page and in a post you can go through them with the
  *    arrows, the keyboard or a swipe.
  * 4. Posts: reading progress, the contents list following the reader, copy link / share, and the
@@ -69,6 +69,7 @@
   document.querySelectorAll("[data-filterbar]").forEach((bar) => {
     const param = bar.dataset.filterbar;
     const scope = bar.closest(".wrap") || document;
+    const legacy = scope.dataset?.categoryTags ? JSON.parse(scope.dataset.categoryTags) : null;
     const items = Array.from(scope.querySelectorAll("[data-filter-values]"));
     const groups = Array.from(scope.querySelectorAll("[data-filter-group]"));
     const none = scope.querySelector("[data-filter-none]");
@@ -93,6 +94,7 @@
       if (none) none.hidden = shown > 0;
       if (remember) {
         const url = new URL(location.href);
+        if (legacy) url.searchParams.delete("category");
         if (value) url.searchParams.set(param, value);
         else url.searchParams.delete(param);
         history.replaceState(null, "", url);
@@ -100,7 +102,8 @@
       document.dispatchEvent(new CustomEvent("site:filter"));
     };
     buttons.forEach((b) => b.addEventListener("click", () => apply(b.dataset.filter, true)));
-    const asked = new URLSearchParams(location.search).get(param);
+    const query = new URLSearchParams(location.search);
+    const asked = query.get(param) ?? legacy?.[query.get("category")];
     if (asked && buttons.some((b) => b.dataset.filter === asked)) apply(asked, false);
   });
 

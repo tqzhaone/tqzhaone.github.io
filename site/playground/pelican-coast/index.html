@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="zh-CN" data-title-zh="鹈鹕骑车 · 海岸漫游" data-title-en="Pelican Ride · Along the Coast"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>鹈鹕骑车 · 海岸漫游</title>
+<link rel="canonical" href="https://tqzhaone.github.io/playground/pelican-coast/">
+<meta name="description" content="沿海岸跟随鹈鹕骑车，调节车速、环视帆船与灯塔，按响车铃或切换到黄昏。">
+<meta property="og:title" content="鹈鹕骑车 · 海岸漫游 | Pelican Ride · Along the Coast">
+<meta property="og:image" content="https://tqzhaone.github.io/assets/img/play/pelican-coast.webp">
+<meta property="og:url" content="https://tqzhaone.github.io/playground/pelican-coast/">
+<link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
+<link rel="preload" as="script" href="/assets/vendor/three.min.js">
+<script src="/assets/js/play.js"></script>
+<style>
+@font-face{font-family:Ride;src:url(/assets/fonts/zcool-kuaile-subset.woff2) format('woff2')}
+:root{--ink:#173b43;--shell:#fffbeeef;--sea:#185959;--g:clamp(18px,3.6vw,68px);--top:max(4.6vh,env(safe-area-inset-top));--bottom:max(5vh,env(safe-area-inset-bottom))}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;width:100%;height:100%;overflow:hidden;user-select:none;color:var(--ink);font-family:"PingFang SC","Microsoft YaHei",system-ui,sans-serif;background:linear-gradient(#71c7ed,#ffe8be)}
+canvas,#poster,.vignette{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none}
+canvas{cursor:grab;outline:none}canvas:active{cursor:grabbing}
+#poster{object-fit:cover;pointer-events:none}
+body.dusk{background:linear-gradient(#674681,#ffb874)}
+body.flat .toolbar{width:auto}body.flat #home{bottom:4px}
+body.flat .instructions{display:flex;bottom:calc(100% + 10px);left:50%;transform:translateX(-50%);white-space:nowrap;font-size:12px}
+@media(min-aspect-ratio:19/10){#poster{object-fit:contain}}
+.vignette{pointer-events:none;background:linear-gradient(180deg,#fffbdf1a,transparent 24%,transparent 76%,#4d312325);box-shadow:inset 0 0 150px #2d4d5b10}
+header{position:absolute;top:var(--top);right:var(--g);left:var(--g);pointer-events:none;display:flex;justify-content:space-between;align-items:flex-start}
+h1{font:normal clamp(32px,3.75vw,62px)/1 Ride,"YouYuan","STKaiti",sans-serif;letter-spacing:.055em;margin:0;text-shadow:0 2px 1px #fff3}
+.wordmark{transition:color .6s}.dusk .wordmark{color:#fff3d7;text-shadow:0 2px 9px #122a4688}
+.small{display:flex;align-items:center;gap:9px;font:bold 11px Georgia,serif;letter-spacing:.21em;margin-top:10px;text-transform:uppercase}
+.small svg{width:30px;height:14px;stroke-width:2.4;stroke:#e96736}
+button{display:flex;align-items:center;justify-content:center;flex-shrink:0;appearance:none;cursor:pointer;pointer-events:auto;border:0;border-radius:30px;background:transparent;color:inherit;line-height:1;font-family:inherit;font-size:15px;font-weight:500;transition:color .18s,background .18s,box-shadow .18s,transform .18s;touch-action:manipulation}
+button:active{transform:scale(.93)}
+button:focus-visible{outline:3px solid #fc923c;outline-offset:4px}
+button:hover{background-color:#fffdfa}
+svg{display:block;fill:none;width:22px;height:22px;stroke:currentColor;stroke-linecap:round;stroke-linejoin:round;stroke-width:1.75;flex-shrink:0}
+header aside{display:flex;gap:11px}
+.glass,aside button,.corner{background:var(--shell);border:1px solid #fff9e8bd;box-shadow:0 5px 18px #3a382827,inset 0 1px 2px #ffffffc7;backdrop-filter:blur(11px);-webkit-backdrop-filter:blur(11px)}
+aside button,.corner{width:46px;height:46px}
+#sunset{gap:7px;width:auto;padding:0 17px}
+#sunset[aria-pressed=true]{color:#fef6d9;background:#253655eb;border-color:#ffffff45}
+#sunset[aria-pressed=true] .moon,#sunset[aria-pressed=false] .sun,#mute[aria-pressed=true] .quiet,#mute[aria-pressed=false] .loud,#play[aria-pressed=true] .resume,#play[aria-pressed=false] .pause{display:none}
+footer{position:absolute;inset:auto var(--g) var(--bottom);display:flex;align-items:center;justify-content:center;pointer-events:none}
+.toolbar{display:flex;align-items:center;padding:8px 9px;gap:6px;border-radius:50px;pointer-events:auto}
+.toolbar button{height:45px;gap:7px;padding:0 16px}
+.toolbar .separator{height:21px;width:1px;background:#1a4b4933;margin:0 5px}
+#play{width:46px;height:46px;background:var(--sea);color:white;padding:0}
+#play svg{width:21px;fill:currentColor;stroke-width:1}
+#play:hover{background:#226e70}
+fieldset{display:flex;align-items:center;padding:0;margin:0;border:0;gap:1px}
+fieldset button{color:#44646a}
+fieldset button[aria-pressed=true],#orbit[aria-pressed=true]{background:#d7eae2;color:#134f50;font-weight:600}
+#bell{padding:0 22px;background:#ffc04e;box-shadow:0 2px 0 #d2832136;color:#603412;font-weight:600;position:relative}
+#bell:hover{background:#ffce6f}
+#bell svg{width:23px;height:23px}
+#bell.ring svg{animation:ring .64s ease forwards;transform-origin:55% 18%}
+@keyframes ring{10%,40%{transform:rotate(20deg)}25%,60%{transform:rotate(-20deg)}90%{transform:rotate(9deg)}}
+#orbit svg{width:24px}
+.instructions{position:absolute;left:0;color:#fffef3;background:#24352f73;backdrop-filter:blur(6px);border-radius:24px;padding:9px 16px;font-size:13px;letter-spacing:.065em;display:flex;gap:9px;align-items:center}
+#home{position:absolute;right:0}
+.dash{position:absolute;font:600 14px/1 Georgia,serif;bottom:calc(var(--bottom) + 84px);left:50%;transform:translateX(-50%);background:#143837d6;color:white;border-radius:28px;padding:11px 19px;pointer-events:none;transition:opacity .22s;opacity:0;white-space:nowrap}
+.dash.show{opacity:1}
+@media(max-width:1050px){.instructions{display:none}}
+@media(max-width:770px){aside button,.corner{width:39px;height:39px}header aside{gap:7px}.toolbar button{padding:0 11px;height:39px;font-size:14px}#bell{padding:0 13px}#play{width:40px;height:40px}h1{font-size:34px}.small{font-size:8px;margin-top:7px;gap:5px}.small svg{width:21px}.toolbar{gap:3px;padding:6px}.toolbar .separator{margin:0 2px}#sunset{font-size:13px;padding:0 12px}}
+@media(max-width:609px){:root{--g:16px;--bottom:max(4.2vh,20px,env(safe-area-inset-bottom))}.toolbar{width:100%;justify-content:space-between}.toolbar button{padding:0 9px;font-size:13px;gap:4px}.toolbar button svg{width:19px}.toolbar .separator{display:none}#orbit span{display:none}#orbit{width:34px;padding:0}#bell{padding:0 12px}#bell svg{width:20px}#home{bottom:66px;width:35px;height:35px}.small{letter-spacing:.16em}#full{display:none}#sunset{padding:0 13px}h1{font-size:31px}.dash{bottom:calc(var(--bottom) + 70px)}}
+@media(max-width:380px){:root{--g:10px}.toolbar button{padding:0 6px}#bell{padding:0 9px}.toolbar{gap:1px}#play{width:36px;height:36px}.small{font-size:8px}h1{font-size:27px}#sunset{padding:0 10px}}
+@media(max-height:520px){:root{--top:13px;--bottom:12px;--g:16px}.toolbar{padding:4px;width:auto;gap:3px}#play,aside button,.corner{width:33px;height:33px}#play svg,aside svg{width:17px}.toolbar button{font-size:12px;height:33px;padding:0 10px}h1{font-size:29px}.small{display:none}#home{bottom:4px}.toolbar button svg{width:18px}.dash{bottom:61px}}
+@media(max-height:520px) and (max-width:510px){#home{bottom:54px}.toolbar button{padding:0 7px}}
+.brand{display:flex;align-items:flex-start;gap:16px}
+.back-link{display:grid;place-items:center;border-radius:50%;width:46px;height:46px;pointer-events:auto;color:var(--ink)}
+.back-link:hover{background:white}
+[data-langswitch]{font-size:14px;font-weight:600}
+[data-lang=en] h1{font:bold clamp(28px,3.3vw,52px)/1.1 Georgia,serif;letter-spacing:-.04em}
+[data-lang=en] .small{letter-spacing:.115em}
+@media(max-width:770px){
+ .back-link{width:39px;height:39px}.brand{gap:9px}
+}
+@media(max-width:609px){
+ .brand{gap:7px}.back-link,aside button{width:34px;height:34px}
+ .back-link svg,aside svg{width:18px}
+ h1{font-size:27px}[data-lang=en] h1{font-size:24px}header aside{gap:5px}
+ [data-langswitch]{font-size:12px}
+ #sunset{gap:4px;padding:0 9px}
+ [data-lang=en] .toolbar button{padding:0 7px;font-size:12px}
+ [data-lang=en] #bell{padding:0 9px}
+}
+@media(max-width:380px){
+ .brand{gap:5px}.back-link,aside button{width:31px;height:31px}
+ h1{font-size:23px}[data-lang=en] h1{font-size:19px}.small{letter-spacing:.08em}
+ #sunset{padding:0 8px}header aside{gap:4px}
+ [data-lang=en] .toolbar button{padding:0 5px}
+ [data-lang=en] #bell{padding:0 7px}
+}
+@media(max-height:520px){
+ .back-link{width:33px;height:33px}.brand{gap:8px}[data-lang=en] h1{font-size:24px}
+}
+@media(max-width:340px){
+ #sunset span{display:none}#sunset{width:31px;padding:0}
+ [data-lang=en] .small svg{display:none}
+}
+@media(max-width:309px){
+ .wordmark{display:none}
+ #bell span{display:none}
+}
+
+</style></head>
+<body>
+<img id="poster" alt="" src="/assets/img/play/pelican-coast.webp">
+<canvas id="ride" aria-label="海岸公路上骑车的鹈鹕。拖动环视，双指或滚轮缩放，双击复位，空格按铃。" tabindex="0"></canvas>
+<div class="vignette"></div>
+<header>
+<div class="brand"><a class="back-link glass" href="/playground/#pg-art" aria-label="返回趣味" title="返回趣味"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H4m7-7-7 7 7 7"/></svg></a>
+<div class="wordmark"><h1>鹈鹕骑车</h1><div class="small"><svg viewBox="0 0 32 14"><path d="M1 4q4-4 8 0t8 0 8 0 6 0M1 10q4-4 8 0t8 0 8 0 6 0"/></svg>Pelican Ride</div></div>
+</div><aside>
+<button type="button" data-langswitch title="English">EN</button>
+<button id="sunset" aria-pressed="false" title="切换白天与黄昏"><svg class="moon" viewBox="0 0 24 24"><path d="M20.4 14.1A8.7 8.7 0 0 1 9.8 3.5a8.7 8.7 0 1 0 10.6 10.6ZM17 3v6m-3-3h6"/></svg><svg class="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.3"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.4 1.4m11.2 11.2L19 19M5 19l1.4-1.4M17.6 6.4 19 5"/></svg><span>黄昏</span></button>
+<button id="mute" aria-label="声音" title="声音" aria-pressed="true"><svg viewBox="0 0 24 24"><path d="M3 9h4l5-4v14l-5-4H3Z"/><path class="loud" d="M15.7 8.4a5 5 0 0 1 0 7.2M18.7 5.5a9 9 0 0 1 0 13"/><path class="quiet" d="m16 9 6 6m0-6-6 6"/></svg></button>
+<button id="full" title="全屏" aria-label="全屏"><svg viewBox="0 0 24 24"><path d="M9 4H4v5m11-5h5v5M4 15v5h5m11-5v5h-5"/></svg></button>
+</aside></header>
+<footer>
+<div class="instructions"><svg viewBox="0 0 24 24"><rect x="5" y="2" width="14" height="20" rx="7"/><path d="M12 6v4"/></svg><span>拖动环视 · 滚轮缩放</span></div>
+<div class="toolbar glass">
+<button id="play" aria-label="暂停" aria-pressed="true" title="暂停或继续骑行"><svg viewBox="0 0 24 24"><path class="resume" d="M7 4 20 12 7 20Z"/><path class="pause" d="M6 5h4v14H6zM14 5h4v14h-4z"/></svg></button>
+<fieldset aria-label="骑行速度"><button data-speed="1.75" aria-pressed="false">慢行</button><button data-speed="3.5" aria-pressed="true">巡航</button><button data-speed="6.2" aria-pressed="false">疾驰</button></fieldset>
+<div class="separator"></div>
+<button id="orbit" title="自动环绕" aria-label="自动环绕" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M17 6.1c3.1.9 5 2.5 5 4.3 0 2.9-4.4 5.2-10 5.2S2 13.3 2 10.4c0-1.8 2-3.5 5-4.3M9 13l3 2.6L9 19M12 4v5m0 9v2"/></svg><span>环绕</span></button>
+<button id="bell" title="按车铃（空格）"><svg viewBox="0 0 24 24"><path d="M4 17c2-2 2-4 2-7a6 6 0 1 1 12 0c0 3 0 5 2 7ZM10 20q2 3 4 0M12 2v2M3.5 4.9 2 8m18.5-3.1L22 8"/></svg><span>按铃</span></button>
+</div>
+<button class="corner" id="home" aria-label="恢复视角" title="恢复视角（双击画面）"><svg viewBox="0 0 24 24"><path d="M4 11a8 8 0 1 1 1.2 6M4 5v6h6"/></svg></button>
+</footer>
+<div class="dash" role="status"></div>
+<script src="/assets/vendor/three.min.js"></script>
+<script src="./model.js"></script>
+<script src="./bird.js"></script>
+<script src="./coast.js"></script>
+<script src="./inland.js"></script>
+<script src="./audio.js"></script>
+<script src="./app.js"></script>
+</body></html>

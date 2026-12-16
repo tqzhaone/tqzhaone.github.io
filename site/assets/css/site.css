@@ -3228,7 +3228,8 @@ a.gb-nick:hover {
   box-shadow: 0 22px 48px rgba(0, 0, 0, 0.38);
 }
 
-.play--pelican {
+.play--pelican,
+.play--pelican-coast {
   --accent: var(--phosphor);
 }
 
