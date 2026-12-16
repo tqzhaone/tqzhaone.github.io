@@ -47,11 +47,11 @@
             <ol>
               <li>打开 <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">GitHub 的「新建细粒度密钥」页面</a>（要先登录 GitHub）。</li>
               <li><b>Token name</b> 填「网站后台」；<b>Expiration</b> 选个期限，比如一年，到期后再生成一个。</li>
-              <li><b>Repository access</b> 选 <b>Only select repositories</b>，只勾 <b>tqzhaone.github.io</b>。</li>
+              <li>Repository access 选 <b>Only select repositories</b>，只勾 <b>tqzhaone.github.io</b>。</li>
               <li><b>Permissions → Repository permissions → Contents</b> 选 <b>Read and write</b>，其他都不用动。</li>
               <li>点最下面的 <b>Generate token</b>，复制以 <code>github_pat_</code> 开头的那串字符，粘贴到上面。</li>
             </ol>
-            <p class="muted">密钥只存在这台设备的浏览器里，不会上传到网站；它只能改这一个仓库。用完公用设备记得点右上角「退出」。万一怀疑泄露，到 GitHub 的 <a href="https://github.com/settings/personal-access-tokens" target="_blank" rel="noopener">密钥列表</a> 里删掉它，再生成一个。</p>
+            <p class="muted">密钥只存在这台设备的浏览器里，不会上传到网站；它只能改这一个仓库。用完公用设备记得点右上角「退出」。万一怀疑泄露，到 <a href="https://github.com/settings/personal-access-tokens" target="_blank" rel="noopener">密钥列表</a> 里删掉它，再生成一个新的。</p>
           </details>
         </div>
       </section>
@@ -119,9 +119,9 @@
             <button type="button" data-md="italic" title="斜体（Ctrl/⌘+I）"><i>斜</i></button>
             <button type="button" data-md="quote" title="引用">引用</button>
             <button type="button" data-md="ul" title="列表">列表</button>
-            <button type="button" data-md="ol" title="编号列表">编号</button>
+            <button type="button" data-md="ol" title="编号">编号</button>
             <button type="button" data-md="link" title="链接">链接</button>
-            <button type="button" data-md="image" title="插入图片">插图</button>
+            <button type="button" data-md="image" title="插图">插图</button>
             <button type="button" data-md="hr" title="分割线">分割线</button>
             <span class="toolbar__gap"></span>
             <span class="seg" role="group" aria-label="视图">
@@ -144,9 +144,9 @@
               <code>## 小标题</code><span>二级标题，会出现在文章目录里</span>
               <code>**粗体**　*斜体*　==高亮==</code><span>文字样式</span>
               <code>&gt; 引用</code><span>引用一段话</span>
-              <code>- 列表　1. 编号</code><span>列表</span>
-              <code>[文字](https://…)</code><span>链接</span>
-              <code>![图注](图片.webp)</code><span>图片单独一行时，方括号里是图注</span>
+              <code>- 列表　1. 编号</code><span>无序和有序列表</span>
+              <code>[文字](链接)</code><span>链接文字</span>
+              <code>![图注](图片.webp)</code><span>图片单独占一行时，方括号里的文字是图注</span>
               <code>![图注](图片.webp "wide")</code><span>加宽显示的大图</span>
               <code>H&lt;sub&gt;2&lt;/sub&gt;O　cm&lt;sup&gt;-1&lt;/sup&gt;</code><span>上下标</span>
               <code>[^1]　[^1]: 注释</code><span>脚注</span>
@@ -200,7 +200,7 @@
             <span class="field__label">配图 <small>选填</small></span>
             <div class="pick">
               <img class="pick__img" alt="" data-news-pic hidden>
-              <button class="btn" type="button" data-news-pick>选择图片</button>
+              <button class="btn btn--quiet" type="button" data-news-pick>选择图片</button>
               <button class="btn btn--quiet" type="button" data-news-unpick hidden>去掉配图</button>
             </div>
             <input type="file" accept="image/*" hidden data-news-input>
@@ -224,14 +224,8 @@
           <h2 class="card__title" data-video-title>发布视频</h2>
           <label class="field"><span class="field__label">标题</span><input class="input" name="videoTitle" maxlength="160" required></label>
           <div class="grid grid--2">
-            <label class="field"><span class="field__label">视频分类</span>
-              <select class="input" name="category">
-                <option value="">暂不分类</option>
-                <option value="science">科研科普</option>
-                <option value="lab">实验记录</option>
-                <option value="academic">学术交流</option>
-                <option value="life">生活随记</option>
-              </select>
+            <label class="field"><span class="field__label">标签</span>
+              <input class="input" name="tags" placeholder="用逗号分开，如：余辉, 科研科普">
             </label>
             <label class="field"><span class="field__label">视频来源</span>
               <select class="input" name="source">
@@ -274,7 +268,7 @@
           <div class="bulk">
             <span class="muted">统一设置：</span>
             <input class="input" list="album-list" placeholder="相册，比如：旅行" data-bulk-album>
-            <input class="input" type="date" data-bulk-date>
+            <input type="date" data-bulk-date>
             <button class="btn" type="button" data-bulk-apply>应用到全部</button>
           </div>
           <ul class="uploads__list" data-upload-list></ul>
@@ -304,6 +298,6 @@
     <div class="toast" data-toast role="status" hidden></div>
 
     <script src="/assets/js/blog-render.js" defer></script>
-    <script src="/assets/js/admin.js?v=video-categories" defer></script>
+    <script src="/assets/js/admin.js?v=video-tags" defer></script>
   </body>
 </html>
