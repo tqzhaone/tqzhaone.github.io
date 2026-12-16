@@ -5,7 +5,7 @@
  *   site/blog/<post>/index.md   one folder per post, its pictures next to it
  *   site/news/news.json         the news items
  *   site/photos/photos.json     the photos (the files are in site/photos/img/)
- *   site/videos/videos.json     videos with an optional category and an uploaded file or a media URL
+ *   site/videos/videos.json     videos with optional tags and an uploaded file or a media URL
  *
  * and writes, inside site/:
  *
@@ -286,7 +286,7 @@ ${footer()}
     </div>
     <p class="sr-only" role="status" data-status></p>
     <script src="/assets/js/nav.js?v=videos" defer></script>
-    <script src="/assets/js/pages.js${o.current === "videos" ? "?v=video-categories" : ""}" defer></script>
+    <script src="/assets/js/pages.js${o.current === "videos" ? "?v=video-tags" : ""}" defer></script>
     <script src="/assets/js/weather.js" defer></script>
 ${o.scripts || ""}    <script src="/assets/js/visits.js" defer></script>
   </body>
@@ -964,7 +964,7 @@ const PLAY_GROUPS = [
       },
       {
         key: "snake",
-        kicker: `Canvas · ${GAME}`,
+        kicker: bi("Canvas · ${GAME}", "Canvas · 小游戏"),
         en: "Snake",
         zh: "贪吃蛇",
         textEn: "A fading trail reveals the path of the snake. Collect bonus orbs early to earn more points.",
@@ -972,7 +972,7 @@ const PLAY_GROUPS = [
       },
       {
         key: "tetris",
-        kicker: `Canvas · ${GAME}`,
+        kicker: bi("Canvas · ${GAME}", "Canvas · 小游戏"),
         en: "Tetris",
         zh: "俄罗斯方块",
         textEn: "Falling blocks glow violet. Once they land, their colors shift from red to blue, revealing the order in which they settled.",
@@ -1041,7 +1041,7 @@ const PLAY_GROUPS = [
         kicker: bi("Canvas · Simulation", "Canvas · 模拟"),
         en: "Game of Life",
         zh: "生命游戏",
-        textEn: "Explore Conway’s Game of Life. Fading cells trace the paths of gliders and spaceships. Draw a pattern or choose a preset.",
+        textEn: "Explore Conway's Game of Life. Fading cells trace the paths of gliders and spaceships. Draw a pattern or choose a preset.",
         textZh: "在康威生命游戏中，消亡的细胞会留下逐渐衰减的光迹，便于观察滑翔机等图案的移动路径。可自行绘制或选择预设图案。",
       },
       {
@@ -1105,38 +1105,32 @@ ${groups}
 
 /* Videos ------------------------------------------------------------------------------------------ */
 
-const VIDEO_CATEGORIES = {
-  science: ["Science Explained", "科研科普"],
-  lab: ["Lab Notes", "实验记录"],
-  academic: ["Academic Exchange", "学术交流"],
-  life: ["Daily Life", "生活随记"],
-};
-
 function videosPage(videos) {
   const counts = new Map();
   const entries = videos.data.map((v, index) => {
     const isUpload = /^media\/[a-z0-9-]+\.(mp4|webm)$/i.test(v.file || "");
     if (!isUpload && !/^https:\/\//i.test(v.url || "")) return "";
     const source = isUpload ? "/videos/" + v.file : v.url;
-    const category = Object.hasOwn(VIDEO_CATEGORIES, v.category) ? v.category : "";
-    if (category) counts.set(category, (counts.get(category) || 0) + 1);
-    return `<article class="video-entry" data-filter-values="${esc(JSON.stringify(category ? [category] : []))}">
+    const tags = R.normalizeTags(v.tags);
+    tags.forEach((t) => counts.set(t, (counts.get(t) || 0) + 1));
+    const labels = tags.length ? `<div class="post-card__tags video-entry__tags">${tags.map((t) => `<span>${esc(t)}</span>`).join("")}</div>` : "";
+    return `<article class="video-entry" data-filter-values="${esc(JSON.stringify(tags))}">
             <h2 id="video-title-${index}">${v.title_en ? bi(esc(v.title_en), esc(v.title)) : esc(v.title)}</h2>
             <video controls playsinline preload="metadata" aria-labelledby="video-title-${index}" src="${esc(source)}"></video>
             ${v.description ? `<p>${v.description_en ? bi(esc(v.description_en), esc(v.description)) : esc(v.description)}</p>` : ""}
+            ${labels}
           </article>`;
   }).filter(Boolean);
-  const categories = Object.entries(VIDEO_CATEGORIES)
-    .filter(([key]) => counts.has(key))
-    .map(([key, names]) => [key, bi(...names), counts.get(key)]);
-  const filters = chips({ key: "category", label: "视频分类 / Video categories", total: entries.length, items: categories });
+  const tagItems = [...counts.entries()].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0], "zh-CN")).map(([t, n]) => [t, esc(t), n]);
+  const filters = chips({ key: "tag", label: "Tags", total: entries.length, items: tagItems });
   const main = `<section class="section page blogpage" aria-labelledby="page-title">
 ${headRibbon("blog")}
       <div class="wrap">
         <header class="page-head"><h1 class="section-title page-head__title" id="page-title">${bi("Videos", "视频")}</h1>
         </header>
         ${filters}
-        ${entries.length ? `<div class="video-grid" data-filter-list>${entries.join("\n")}</div>` : `<div class="page-empty">${bi("No videos published yet.", "暂无公开视频。")}</div>`}
+        ${entries.length ? `<div class="video-grid" data-filter-list>${entries.join("\n")}</div>
+        <p class="page-none" data-filter-none hidden>${bi("No videos with this tag.", "该标签下暂无视频。")}</p>` : `<div class="page-empty">${bi("No videos published yet.", "暂无公开视频。")}</div>`}
       </div>
     </section>`;
   return page({titleEn: `Videos | ${AUTHOR}`, titleZh: `视频 | ${AUTHOR}`, description: `Research and science communication videos by ${AUTHOR}.`,
