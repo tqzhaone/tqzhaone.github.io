@@ -964,7 +964,7 @@ const PLAY_GROUPS = [
       },
       {
         key: "snake",
-        kicker: bi("Canvas · ${GAME}", "Canvas · 小游戏"),
+        kicker: `Canvas · ${GAME}`,
         en: "Snake",
         zh: "贪吃蛇",
         textEn: "A fading trail reveals the path of the snake. Collect bonus orbs early to earn more points.",
@@ -972,7 +972,7 @@ const PLAY_GROUPS = [
       },
       {
         key: "tetris",
-        kicker: bi("Canvas · ${GAME}", "Canvas · 小游戏"),
+        kicker: `Canvas · ${GAME}`,
         en: "Tetris",
         zh: "俄罗斯方块",
         textEn: "Falling blocks glow violet. Once they land, their colors shift from red to blue, revealing the order in which they settled.",
