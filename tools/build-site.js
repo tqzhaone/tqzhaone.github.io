@@ -1029,6 +1029,14 @@ const PLAY_GROUPS = [
     leadZh: "通过交互式模拟和动画观察图案演化、物体运动与光影变化。",
     cards: [
       {
+        key: "songyin",
+        kicker: "3D · WebGL",
+        en: "Songyin Temple",
+        zh: "松隐寺",
+        textEn: "Explore the courtyard in winter snow, under cherry blossoms or among red maples. Ring the bell and watch birds take flight from the cedars.",
+        textZh: "环视山间寺院，切换冬雪、春樱与秋枫。敲响铜钟，雪松林中的鸟群由近及远依次飞起。",
+      },
+      {
         key: "life",
         kicker: bi("Canvas · Simulation", "Canvas · 模拟"),
         en: "Game of Life",
