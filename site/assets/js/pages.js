@@ -64,6 +64,52 @@
     if (status) status.textContent = lang() === "zh" ? zh : en;
   };
 
+  // Without dialog support the RSS links still reveal the address below the footer.
+  const panel = document.getElementById("rss-subscribe");
+  if (panel && window.HTMLDialogElement && HTMLDialogElement.prototype.showModal) {
+    const dialog = document.createElement("dialog");
+    dialog.className = "rss-dialog";
+    dialog.setAttribute("aria-labelledby", "rss-title");
+    panel.before(dialog);
+    dialog.append(panel);
+    const url = panel.querySelector("[data-rss-url]");
+    const copy = panel.querySelector("[data-rss-copy]");
+    const close = panel.querySelector("[data-rss-close]");
+    const result = panel.querySelector("[data-rss-result]");
+    copy.hidden = close.hidden = false;
+    const open = () => {
+      result.textContent = "";
+      dialog.showModal();
+    };
+    document.querySelectorAll('a[href="#rss-subscribe"]').forEach((link) => {
+      link.setAttribute("aria-haspopup", "dialog");
+      link.addEventListener("click", (event) => {
+        if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+        event.preventDefault();
+        open();
+      });
+    });
+    if (location.hash === "#rss-subscribe") open();
+    close.addEventListener("click", () => dialog.close());
+    dialog.addEventListener("click", (event) => {
+      if (event.target === dialog) dialog.close();
+    });
+    copy.addEventListener("click", async () => {
+      try {
+        await navigator.clipboard.writeText(url.textContent);
+        result.textContent = lang() === "zh" ? "已复制订阅地址" : "Feed URL copied.";
+      } catch {
+        if (!dialog.open) return;
+        const range = document.createRange();
+        range.selectNodeContents(url);
+        const selection = window.getSelection();
+        selection.removeAllRanges();
+        selection.addRange(range);
+        result.textContent = lang() === "zh" ? "请手动复制已选中的地址。" : "Please copy the selected address manually.";
+      }
+    });
+  }
+
   /* 2. Filters ------------------------------------------------------------------------------------ */
 
   document.querySelectorAll("[data-filterbar]").forEach((bar) => {

@@ -227,12 +227,25 @@ function footer() {
       <div class="wrap footer__row">
         <span>© ${new Date().getFullYear()} ${AUTHOR}</span>
         <span class="footer__visits" data-visits data-api="${esc(API)}" hidden></span>
-        <span class="footer__links">${links.map(([, href, en, zh]) => `<a href="${href}">${bi(en, zh)}</a>`).join("")}<a href="/blog/feed.xml">RSS</a></span>
+        <span class="footer__links">${links.map(([, href, en, zh]) => `<a href="${href}">${bi(en, zh)}</a>`).join("")}<a href="#rss-subscribe">RSS</a></span>
       </div>
     </footer>`;
 }
 
+function rssPanel(channel) {
+  const title = channel === "videos" ? bi("Subscribe to videos", "订阅视频更新") : bi("Subscribe to the blog", "订阅博客更新");
+  return `    <section id="rss-subscribe" class="rss-panel" aria-labelledby="rss-title">
+      <h2 id="rss-title">${title}</h2>
+      <p>${bi("Copy this address and paste it into your RSS reader to follow new updates.", "复制下方地址，在 RSS 阅读器中选择「添加订阅」，粘贴地址并确认。")}</p>
+      <code data-rss-url>${ORIGIN}/<wbr>${channel}/feed.xml</code>
+      <button type="button" data-rss-copy hidden>${bi("Copy feed URL", "复制订阅地址")}</button>
+      <p data-rss-result role="status"></p>
+      <button type="button" data-rss-close hidden><span aria-hidden="true">×</span><span class="sr-only">${bi("Close", "关闭")}</span></button>
+    </section>`;
+}
+
 function page(o) {
+  const channel = o.current === "videos" ? "videos" : "blog";
   const image = o.image || `${ORIGIN}/assets/img/og.png`;
   return `<!doctype html>
 <html lang="en" data-lang="en" data-title-en="${esc(o.titleEn)}" data-title-zh="${esc(o.titleZh)}">
@@ -246,7 +259,7 @@ function page(o) {
     <link rel="canonical" href="${esc(o.url)}">
     <link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
     <link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png">
-    <link rel="alternate" type="application/rss+xml" title="${AUTHOR} · ${o.current === "videos" ? "Videos" : "Blog"}" href="/${o.current === "videos" ? "videos" : "blog"}/feed.xml">
+    <link rel="alternate" type="application/rss+xml" title="${AUTHOR} · ${channel === "videos" ? "Videos" : "Blog"}" href="/${channel}/feed.xml">
     <meta property="og:type" content="${o.type || "website"}">
     <meta property="og:url" content="${esc(o.url)}">
     <meta property="og:title" content="${esc(o.ogTitle || o.titleEn)}">
@@ -256,7 +269,7 @@ function page(o) {
 ${o.head || ""}    <link rel="preload" href="/assets/fonts/cardo-400.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="preload" href="/assets/fonts/fira-400.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="/assets/css/site.css?v=videos">
-    <link rel="stylesheet" href="/assets/css/pages.css?v=video-cards">
+    <link rel="stylesheet" href="/assets/css/pages.css?v=rss-subscribe">
     <link rel="stylesheet" href="/assets/css/theme.css?v=videos">
     <script src="/assets/js/theme.js"></script>
     <script>
@@ -272,6 +285,7 @@ ${o.main}
     </main>
 
 ${footer()}
+${rssPanel(channel)}
 
     <div class="lightbox" data-lightbox hidden>
       <div class="lightbox__stage" data-lightbox-stage>
@@ -287,7 +301,7 @@ ${footer()}
     </div>
     <p class="sr-only" role="status" data-status></p>
     <script src="/assets/js/nav.js?v=videos" defer></script>
-    <script src="/assets/js/pages.js${o.current === "videos" ? "?v=video-cards" : ""}" defer></script>
+    <script src="/assets/js/pages.js?v=rss-subscribe" defer></script>
     <script src="/assets/js/weather.js" defer></script>
 ${o.scripts || ""}    <script src="/assets/js/visits.js" defer></script>
   </body>
@@ -603,7 +617,7 @@ ${order.map(card).join("\n")}
           </div>`;
 
   const heading = section || { key: "blog", en: "Blog", zh: "博客", leadEn: "Research notes, essays on scientific practice and reflections on everyday life.", leadZh: "分享研究思路、实验体会与生活随笔。" };
-  const filters = section ? "" : tagFilters(posts, esc, '<a class="chip" href="/blog/feed.xml">RSS</a>');
+  const filters = section ? "" : tagFilters(posts, esc, '<a class="chip" href="#rss-subscribe">RSS</a>');
   const main = `      <section class="section page blogpage" aria-labelledby="page-title">
 ${headRibbon("blog")}
         <div class="wrap">
@@ -1185,7 +1199,7 @@ function videoCard(v) {
 
 function videosPage(videos, entries) {
   const aliases = Object.fromEntries(Object.entries(R.videoCategories).map(([key, names]) => [key, names[1]]));
-  const filters = tagFilters(entries, videoTagLabel, '<a class="chip" href="/videos/feed.xml">RSS</a>');
+  const filters = tagFilters(entries, videoTagLabel, '<a class="chip" href="#rss-subscribe">RSS</a>');
   const order = entries.slice().sort((a, b) => Number(!!b.pinned) - Number(!!a.pinned));
   const main = `      <section class="section page blogpage" aria-labelledby="page-title">
 ${headRibbon("blog")}
