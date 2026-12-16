@@ -21,7 +21,7 @@
     <link rel="preload" href="/assets/fonts/cardo-400.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="preload" href="/assets/fonts/fira-400.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="/assets/css/site.css?v=videos">
-    <link rel="stylesheet" href="/assets/css/pages.css?v=videos">
+    <link rel="stylesheet" href="/assets/css/pages.css?v=video-tags">
     <link rel="stylesheet" href="/assets/css/theme.css?v=videos">
     <script src="/assets/js/theme.js"></script>
     <script>
@@ -89,13 +89,13 @@
     <main id="main">
 <section class="section page blogpage" aria-labelledby="page-title">
         <div class="backdrop backdrop--pagehead" aria-hidden="true"><img src="/assets/img/bg/ribbon-blog.webp" srcset="/assets/img/bg/ribbon-blog.webp 1x, /assets/img/bg/ribbon-blog@2x.webp 2x" width="1100" height="360" alt="" decoding="async"></div>
-      <div class="wrap">
+      <div class="wrap" data-category-tags="{&quot;science&quot;:&quot;科研科普&quot;,&quot;lab&quot;:&quot;实验记录&quot;,&quot;academic&quot;:&quot;学术交流&quot;,&quot;life&quot;:&quot;生活随记&quot;}">
         <header class="page-head"><h1 class="section-title page-head__title" id="page-title"><span data-l="en">Videos</span><span data-l="zh" lang="zh-CN">视频</span></h1>
         </header>
                   <div class="page-tools">
             <div class="filterbar" role="group" aria-label="Tags" data-filterbar="tag">
               <button class="chip" type="button" data-filter="" aria-pressed="true"><span data-l="en">All</span><span data-l="zh" lang="zh-CN">全部</span> <span class="chip__n">1</span></button>
-              <button class="chip" type="button" data-filter="科研科普" aria-pressed="false">科研科普 <span class="chip__n">1</span></button>
+              <button class="chip" type="button" data-filter="科研科普" aria-pressed="false"><span data-l="en">Science Explained</span><span data-l="zh" lang="zh-CN">科研科普</span> <span class="chip__n">1</span></button>
             </div>
             
           </div>
@@ -111,7 +111,7 @@ My research focuses on the molecular design of organic afterglow probes and expl
 在生物成像中，组织自发荧光通常在停止光激发后迅速衰减。利用这一时间差采集余辉信号，有助于降低背景干扰，分辨较弱的探针信号。
 
 我的研究关注有机余辉探针的分子设计，并探索光激发和超声激活条件下的发光过程。</span></p>
-            <div class="post-card__tags video-entry__tags"><span>科研科普</span></div>
+            <span class="post-card__tags video-entry__tags"><span><span data-l="en">Science Explained</span><span data-l="zh" lang="zh-CN">科研科普</span></span></span>
           </article></div>
         <p class="page-none" data-filter-none hidden><span data-l="en">No videos with this tag.</span><span data-l="zh" lang="zh-CN">该标签下暂无视频。</span></p>
       </div>
@@ -140,7 +140,7 @@ My research focuses on the molecular design of organic afterglow probes and expl
     </div>
     <p class="sr-only" role="status" data-status></p>
     <script src="/assets/js/nav.js?v=videos" defer></script>
-    <script src="/assets/js/pages.js?v=video-tags" defer></script>
+    <script src="/assets/js/pages.js?v=shared-tags" defer></script>
     <script src="/assets/js/weather.js" defer></script>
     <script src="/assets/js/visits.js" defer></script>
   </body>
