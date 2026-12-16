@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="zh-CN" data-lang="zh" data-title-zh="松隐寺 · Tianqi Zhao" data-title-en="Songyin Temple · Tianqi Zhao">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="theme-color" content="#c8ddea">
+<title>松隐寺 · 山间钟鸣</title>
+<link rel="canonical" href="https://tqzhaone.github.io/playground/songyin/">
+<meta name="description" content="环视三维山间寺院，切换冬雪、春樱与秋枫，敲响寺钟，听余音渐远，看鸟群从雪松林中飞起。">
+<meta property="og:title" content="松隐寺 · Songyin Temple">
+<meta property="og:url" content="https://tqzhaone.github.io/playground/songyin/">
+<meta property="og:image" content="https://tqzhaone.github.io/assets/img/play/songyin.webp">
+<link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="/assets/vendor/three.min.js" as="script">
+<script src="/assets/js/play.js"></script>
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+:root{--ink:#243f42;--gold:#ab8145;--edge:clamp(18px,3.6vw,62px);--top:max(env(safe-area-inset-top),clamp(22px,4.8vh,56px));--song:"Songti SC","STSong","FangSong","SimSun",serif}
+html,body{margin:0;width:100%;height:100%;overflow:hidden;color:var(--ink);background:linear-gradient(#bed9ec,#efebd9 43%,#687c7b);font-family:"PingFang SC","Microsoft Yahei",sans-serif;user-select:none}
+#scene,#still,.frame{position:absolute;display:block;inset:0;width:100%;height:100%;touch-action:none;outline:none}
+#still{object-fit:cover;pointer-events:none}
+#scene{visibility:hidden;cursor:grab}#scene:active{cursor:grabbing}
+.frame{pointer-events:none;background:linear-gradient(to bottom,rgba(244,248,240,.47),transparent 22%,transparent 69%,rgba(15,26,34,.065) 76%,rgba(10,25,31,.55));box-shadow:inset 0 0 150px #293f531c}
+header{position:absolute;top:var(--top);left:var(--edge);right:var(--edge);display:flex;align-items:center;justify-content:space-between;pointer-events:none}
+h1{font:600 clamp(27px,3.2vw,46px)/1 KaiTi,STKaiti,var(--song);letter-spacing:.11em;margin:0;display:flex;align-items:center;text-shadow:0 1px 9px #fff9}
+ .brand{position:relative}.brand:before{content:"";position:absolute;inset:-31px -50px;z-index:-1;background:radial-gradient(ellipse,#fff9e7bb 3%,transparent 68%)} .brand{isolation:isolate}.brand small{font:600 10px/1 Georgia,serif;letter-spacing:.27em;display:block;margin-top:10px;text-shadow:0 1px 7px white}
+.seal{font:13px/1.06 var(--song);letter-spacing:0;background:#a64232;color:#fff9e8;border-radius:4px;padding:4px 3px;margin-left:4px;outline:1px solid #ffdec494;outline-offset:-3px;text-shadow:none}
+button{display:inline-flex;align-items:center;justify-content:center;color:inherit;font:inherit;cursor:pointer;border:none;background:none;transition:background .17s,transform .2s,color .2s,box-shadow .25s;pointer-events:auto;touch-action:manipulation}
+button:focus-visible{outline:3px solid #e9ad58;outline-offset:4px}
+button:active{transform:scale(.945)}
+svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.65;stroke-linecap:round;stroke-linejoin:round}
+nav,.round{padding:5px;background:rgba(254,252,244,.87);border:1px solid #ffffffb5;border-radius:40px;box-shadow:0 5px 20px #18363520,0 1px 3px #1e31310e;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+nav{position:absolute;left:50%;top:0;transform:translateX(-50%);display:flex;gap:2px}
+nav button{gap:8px;width:clamp(84px,7.7vw,112px);height:41px;font-size:15px;font-weight:500;letter-spacing:.09em;border-radius:30px}
+nav button[aria-pressed=false]:hover{background:#e0e4dc}
+nav [aria-pressed=true]{background:#294746;color:#fffef4;box-shadow:0 2px 5px #092c2f22}
+nav button:nth-child(1) svg{color:#5087a8}nav button:nth-child(2) svg{color:#cc5d72}nav button:nth-child(3) svg{color:#c6532b}
+nav [aria-pressed=true] svg{color:#fff4df!important}
+.tools{display:flex;gap:12px}.round{width:45px;height:45px}.round:hover{background:#fffdf7;transform:translateY(-2px)}
+#sound[aria-pressed=true] .mute,#sound[aria-pressed=false] .on{display:none}
+footer{position:absolute;inset:auto var(--edge) max(env(safe-area-inset-bottom),5vh);height:64px;pointer-events:none;display:flex;align-items:center}
+#strike{background:linear-gradient(#fffbed,#f3e5ca);border:1px solid #fdf6e3;box-shadow:0 6px 21px #17242f42,inset 0 0 0 4px #f7ecd6,inset 0 0 0 5px #ae8a4fac;color:#553a24;border-radius:48px;position:absolute;left:50%;margin-left:-84px;width:168px;height:62px;gap:11px;font:600 23px/1 var(--song);letter-spacing:.22em;padding-left:12px}
+#strike:hover{background:#fff8e5;box-shadow:0 3px 22px #f5c27477,inset 0 0 0 4px #fffaef,inset 0 0 0 5px #ae8a4f}
+#strike svg{width:28px;height:28px;color:#98612e}
+#strike:after{content:"";position:absolute;border:1px solid #ffe7a3;border-radius:44px;inset:0;opacity:0}
+#strike.ring:after{animation:ripple 1.65s ease-out}
+@keyframes ripple{from{opacity:.79}to{opacity:0;transform:scale(1.35,1.8)}}
+.hints{display:flex;gap:22px;color:#fffdf4;letter-spacing:.08em;text-shadow:0 1px 5px #0008;font-size:13px}
+.hints span{display:flex;align-items:center;gap:8px}.hints svg{width:19px;height:19px}
+.touch{display:none}
+@media(pointer:coarse){.desktop{display:none}.touch{display:flex}}
+@media(max-width:850px){.hints{font-size:12px;gap:10px}.tools{gap:7px}.round{width:39px;height:39px}.brand small{font-size:8px;letter-spacing:.21em}.seal{font-size:10px}nav button{font-size:14px;height:36px;width:79px}}
+@media(max-width:690px) and (min-height:510px){nav{top:66px;width:max-content}nav button{width:88px}.hints{position:absolute;left:50%;bottom:-22px;transform:translateX(-50%);white-space:nowrap}.hints svg{width:16px}footer{bottom:max(8vh,46px)}#strike{width:150px;margin-left:-75px;height:57px}h1{font-size:31px}}
+@media(max-height:510px){:root{--top:14px;--edge:16px}.brand small,.hints,.seal{display:none}h1{font-size:23px}nav button{width:67px;gap:4px;height:30px;font-size:12px}nav{padding:3px}nav svg{width:17px}footer{height:46px;bottom:14px}#strike{font-size:18px;height:45px;width:122px;margin-left:-61px}#strike svg{width:21px}.round{width:34px;height:34px}.tools{gap:6px}}
+@media(max-width:510px) and (max-height:510px){.brand,#full{display:none}header{justify-content:flex-end}nav{left:0;transform:none}}
+@media(max-height:260px){footer{bottom:6px}:root{--top:6px}#strike{height:38px}}
+.brand{display:flex;align-items:center;gap:10px}
+.home{display:inline-flex;align-items:center;justify-content:center;color:inherit;text-decoration:none;pointer-events:auto;width:36px;height:36px;border-radius:50%;background:#fffdf0ba;box-shadow:0 3px 15px #19353216}
+.home:hover,.home:focus-visible{background:#fffdf1;outline:2px solid #876235}
+[data-langswitch]{font-weight:600;font-size:14px}
+[data-lang="en"] nav button{font-size:14px;letter-spacing:0;gap:5px;width:clamp(101px,8vw,116px)}
+[data-lang="en"] #strike{letter-spacing:.01em;font:600 18px Georgia,serif;padding:0;gap:8px}
+[data-lang="en"] .hints{letter-spacing:0}
+@media(max-width:970px){.tools{gap:6px}.round{width:37px;height:37px}.brand{gap:5px}h1{font-size:27px}.home{width:33px;height:33px}}
+@media(max-width:790px) and (min-height:511px){nav{top:62px;width:max-content}.hints{position:absolute;left:50%;bottom:-22px;transform:translateX(-50%);white-space:nowrap}footer{bottom:max(8vh,46px)}}
+@media(max-width:388px){:root{--edge:11px}.home{width:30px;height:30px}.round{width:33px;height:33px}.tools{gap:4px}.brand{gap:5px}h1{font-size:24px}.seal{font-size:9px}}
+@media(max-width:359px){[data-lang="en"] nav button{width:91px;font-size:12px}nav svg{width:16px}}
+@media(max-height:510px){[data-lang="en"] nav button{width:76px;font-size:12px}h1{font-size:21px}.tools{gap:4px}.round{width:31px;height:31px}.home{width:30px;height:30px}}
+@media(max-width:626px) and (max-height:510px){.brand{display:flex}.brand>div{display:none}nav{left:42%;transform:translateX(-50%)}}
+@media(max-width:510px) and (max-height:510px){:root{--edge:9px}header{justify-content:space-between}nav{left:43px;transform:none}#full{display:none}}
+@media(max-width:417px) and (max-height:510px){nav{left:50%;transform:translateX(-50%);top:40px}.brand>div{display:block}}
+@media(max-width:300px){.seal,#full{display:none}nav button,[data-lang="en"] nav button{width:82px;font-size:12px}nav button svg{width:14px}}
+</style>
+</head>
+<body>
+<img id="still" alt="" src="winter.jpg">
+<canvas id="scene" tabindex="0" aria-label="松隐寺三维庭院。拖动环视，滚轮或双指缩放，点铜钟或按空格敲钟。"></canvas>
+<div class="frame"></div>
+<header>
+<div class="brand"><a class="home" href="/playground/#pg-art" title="返回趣味" aria-label="返回趣味"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H4m7-7-7 7 7 7"/></svg></a><div><h1 lang="zh-CN">松隐寺<span class="seal">山<br>居</span></h1><small>SONGYIN TEMPLE</small></div></div>
+<nav aria-label="切换季节">
+<button type="button" data-season="winter" aria-pressed="true"><svg viewBox="0 0 24 24"><path d="M12 2v20M3.34 7l17.32 10M3.34 17 20.66 7M9 4l3 3 3-3M9 20l3-3 3 3M3.6 10.6l4.1-1.1-1.1-4.1M20.4 13.4l-4.1 1.1 1.1 4.1M3.6 13.4l4.1 1.1-1.1 4.1M20.4 10.6l-4.1-1.1 1.1-4.1"/></svg>雪景</button>
+<button type="button" data-season="spring" aria-pressed="false"><svg viewBox="0 0 24 24" stroke-width="1.3"><path d="M12 3C8-1 6.6 5.1 8.5 8 4 5 0 8 3 10.9c-2 3.5 2 4.6 5.8 3.1-3.3 2.5-3.6 7.6.4 6.7 2 3.2 4.5-1.3 3.5-5.1 2.1 4.6 6.2 6 6.4 1.8 3.8-1.7.3-5.3-4-5 4.5-.1 8.1-3.5 4.8-5.6.3-4.4-4.4-2.2-5.3.6.7-2.6.5-6.2-2.6-4.4Z" fill="currentColor" fill-opacity=".2"/><circle cx="12" cy="11.5" r="1.7"/></svg>樱花</button>
+<button type="button" data-season="autumn" aria-pressed="false"><svg viewBox="0 0 24 24" stroke-width="1.4"><path d="m12 2 2.1 4.5 2-1-.9 6 3.9-3-.1 2.3 3.1.1-1.9 3 1.4 1.2-5.3 2.1.8 2.1-5.1-1-5 1 .8-2.1-5.4-2.1L4 14l-2.2-3 3.1-.1L5 8.6l3.9 2.9-.9-6 2 1Z" fill="currentColor" fill-opacity=".28"/><path d="M12 22V10"/></svg>红枫</button>
+</nav>
+<div class="tools">
+<button class="round" type="button" title="English" aria-label="English" data-langswitch>EN</button>
+<button id="sound" class="round" title="切换声音" aria-label="声音" aria-pressed="true"><svg viewBox="0 0 24 24"><path d="M3 9h4l5-4v14l-5-4H3Z"/><path class="on" d="M15.7 8.4a5 5 0 0 1 0 7.2M18.7 5.5a9 9 0 0 1 0 13"/><path class="mute" d="m16 9 6 6m0-6-6 6"/></svg></button>
+<button id="resetView" class="round" title="恢复初始视角" aria-label="恢复初始视角"><svg viewBox="0 0 24 24"><path d="M4 11a8 8 0 1 1 1.2 6M4 5v6h6"/></svg></button>
+<button id="full" class="round" title="切换全屏" aria-label="切换全屏"><svg viewBox="0 0 24 24"><path d="M9 4H4v5m11-5h5v5M4 15v5h5m11-5v5h-5"/></svg></button>
+</div>
+</header>
+<footer>
+<div class="hints desktop"><span><svg viewBox="0 0 24 24"><path d="M12 2v20M2 12h20M9 5l3-3 3 3m-6 14 3 3 3-3M5 9l-3 3 3 3M19 9l3 3-3 3"/></svg>拖动环视</span><span><svg viewBox="0 0 24 24"><rect x="5" y="2" width="14" height="20" rx="7"/><path d="M12 6v4"/></svg>滚轮缩放</span></div>
+<div class="hints touch">单指环视　·　双指缩放</div>
+<button id="strike" type="button" aria-label="敲钟"><svg viewBox="0 0 28 28"><path d="M8 11q0-5 6-5t6 5l1.2 8H6.8ZM7 19l-2 3h18l-2-3M12.6 6Q11 2 14 2t1.4 4M8 12h12M7 17h14M12 24q2 3 4 0M4 8q-2 2.4-1.8 6M24 8q2 2.4 1.8 6"/></svg>敲钟</button>
+</footer>
+<script src="/assets/vendor/three.min.js"></script>
+<script>(function(){
+ const texts=[
+  ['.home','返回趣味','Back to Playground'],
+  ['#scene','松隐寺三维庭院。拖动环视，滚轮或双指缩放，点铜钟或按空格敲钟。','Songyin Temple. Drag to look around, scroll or pinch to zoom, and tap the bell or press Space to ring it.'],
+  ['nav','切换季节','Choose a season'],
+  ['#sound','声音','Sound'],
+  ['#resetView','恢复初始视角','Reset view'],
+  ['#full','切换全屏','Toggle full screen'],
+  ['[data-langswitch]','English','中文']
+ ];
+ const captions=[
+  ['[data-season="winter"]','雪景','Snow'],
+  ['[data-season="spring"]','樱花','Blossoms'],
+  ['[data-season="autumn"]','红枫','Maples'],
+  ['#strike','敲钟','Ring bell'],
+  ['.desktop span:first-child','拖动环视','Drag to look around'],
+  ['.desktop span:last-child','滚轮缩放','Scroll to zoom'],
+  ['.hints.touch','单指环视　·　双指缩放','Drag to look around · Pinch to zoom'],
+  ['[data-langswitch]','EN','中']
+ ];
+ function translate(language){
+  const key=language==='en'?2:1;
+  for(const row of texts){
+   const el=document.querySelector(row[0]);
+   el.setAttribute('aria-label',row[key]);if(el.hasAttribute('title'))el.title=row[key];
+  }
+  for(const row of captions){
+   const el=document.querySelector(row[0]);el.lastChild.textContent=row[key];
+   if(el.id==='strike')el.setAttribute('aria-label',row[key])
+  }
+ }
+ if(window.Play){Play.onLang(translate);translate(Play.lang)}
+})();</script>
+<script src="bell-sound.js"></script>
+<script src="flock.js"></script>
+<script src="courtyard.js"></script>
+</body></html>
