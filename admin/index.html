@@ -121,7 +121,7 @@
             <button type="button" data-md="ul" title="列表">列表</button>
             <button type="button" data-md="ol" title="编号">编号</button>
             <button type="button" data-md="link" title="链接">链接</button>
-            <button type="button" data-md="image" title="插图">插图</button>
+            <button type="button" data-md="image" title="插入图片">插图</button>
             <button type="button" data-md="hr" title="分割线">分割线</button>
             <span class="toolbar__gap"></span>
             <span class="seg" role="group" aria-label="视图">
@@ -200,7 +200,7 @@
             <span class="field__label">配图 <small>选填</small></span>
             <div class="pick">
               <img class="pick__img" alt="" data-news-pic hidden>
-              <button class="btn btn--quiet" type="button" data-news-pick>选择图片</button>
+              <button class="btn" type="button" data-news-pick>选择图片</button>
               <button class="btn btn--quiet" type="button" data-news-unpick hidden>去掉配图</button>
             </div>
             <input type="file" accept="image/*" hidden data-news-input>
@@ -268,7 +268,7 @@
           <div class="bulk">
             <span class="muted">统一设置：</span>
             <input class="input" list="album-list" placeholder="相册，比如：旅行" data-bulk-album>
-            <input type="date" data-bulk-date>
+            <input class="input" type="date" data-bulk-date>
             <button class="btn" type="button" data-bulk-apply>应用到全部</button>
           </div>
           <ul class="uploads__list" data-upload-list></ul>
